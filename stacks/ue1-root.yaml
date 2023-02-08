@@ -1,0 +1,34 @@
+import:
+  - catalog/globals
+vars:
+  region: us-east-1
+  environment: ue1
+  stage: root
+components:
+  terraform:
+    tfstate-backend:
+      backend:
+        s3:
+          workspace_key_prefix: "tfstate-backend"
+      vars:
+        enable_server_side_encryption: true
+        enabled: true
+        force_destroy: false
+        name: tfstate
+        prevent_unencrypted_uploads: true
+        access_roles:
+          default: &tfstate-access-template
+            write_enabled: true
+            allowed_roles:
+              identity: ["admin", "cicd", "poweruser", "terraform"]
+            denied_roles: {}
+            allowed_permission_sets:
+              identity: ["AdministratorAccess"]
+            denied_permission_sets: {}
+            allowed_principal_arns: []
+            denied_principal_arns: []
+          ro:
+            <<: *tfstate-access-template
+            write_enabled: false
+            allowed_roles:
+              identity: ["admin", "cicd", "poweruser", "terraform", "reader", "support"]

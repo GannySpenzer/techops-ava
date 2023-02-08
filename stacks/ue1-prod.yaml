@@ -1,0 +1,10 @@
+import:
+  - catalog/globals
+  - catalog/ue1-globals
+vars:
+  stage: prod
+components:
+  terraform:
+    s3-bucket:
+      vars:
+        name: prod
