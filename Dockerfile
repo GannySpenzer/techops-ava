@@ -31,7 +31,8 @@ RUN apk update && apk add --no-cache \
     curl \
     bash \
     jq \
-    git
+    git \
+    make
 
 # install terraform
 ARG TERRAFORM_VERSION
