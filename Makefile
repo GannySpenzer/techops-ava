@@ -43,3 +43,4 @@ assume-root:
 
 assume-sandbox:
 	@echo source ./scripts/aws.sh "cicd-sandbox"
+	
