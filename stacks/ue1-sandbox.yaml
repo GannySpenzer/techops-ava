@@ -13,4 +13,3 @@ components:
         name: template-test
         versioning_configuration: Enabled
         acl: private
-        
