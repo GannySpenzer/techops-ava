@@ -1,0 +1,16 @@
+import:
+  - catalog/globals
+  - catalog/ue1-globals
+vars:
+  stage: sandbox
+components:
+  terraform:
+    template-bucket:
+      metadata:
+        component: s3-buckets
+      vars:
+        enabled: true
+        name: template-test
+        versioning_configuration: Enabled
+        acl: private
+        

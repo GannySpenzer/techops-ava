@@ -1,0 +1,15 @@
+{
+   "terraform": {
+      "backend": {
+         "s3": {
+            "acl": "bucket-owner-full-control",
+            "bucket": "opx-ue1-root-tfstate",
+            "dynamodb_table": "opx-ue1-root-tfstate-lock",
+            "encrypt": true,
+            "key": "terraform.tfstate",
+            "region": "us-east-1",
+            "workspace_key_prefix": "tfstate-backend"
+         }
+      }
+   }
+}
