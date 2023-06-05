@@ -1,5 +1,6 @@
 SHELL := /bin/bash
 
+export UBUNTU_VERSION=22.04
 export ALPINE_VERSION=3.17
 export AWS_CLI_VERSION=2.10.0
 export ATMOS_VERSION=1.29.0
@@ -12,21 +13,35 @@ export CONTAINER_NAME ?= local-atmos
 
 
 
-all: init deps build run
+all: deps build run
 	@exit 0
 
 ## Install dependencies (if any)
 deps:
 	@exit 0
 
-## Build docker image
-build:
-	@docker build . --build-arg ALPINE_VERSION=${ALPINE_VERSION} \
+## Build docker alpine image
+build_alpine:
+	@docker build . -f Dockerfile_alpine \
+					--build-arg ALPINE_VERSION=${ALPINE_VERSION} \
 	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
 					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
 					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION}  \
 					--build-arg PYTHON_VERSION=${PYTHON_VERSION} \
 					-t ${DOCKER_IMAGE_NAME}
+
+## Build docker ubuntu image
+build_ubuntu:
+	@docker build . -f Dockerfile_ubuntu \
+					--build-arg UBUNTU_VERSION=${UBUNTU_VERSION} \
+	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
+					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
+					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION}  \
+					-t ${DOCKER_IMAGE_NAME}
+
+## Builds default docker image (ubuntu)
+build:
+	@make build_ubuntu
 
 run:
 	@docker run -it \
