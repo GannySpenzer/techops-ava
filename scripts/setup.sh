@@ -14,9 +14,9 @@ FIRST_NAME=""
 LAST_NAME=""
 GITHUB_USERNAME=""
 FLAGS=""
-GPG_KEY_NOT_DELETED=2
 SSH_FILE="$HOME/.ssh/operix_github_id_ed25519"
-
+ONE_PASSWORD_PATH="/Applications/1Password.app"
+ESC="\033"
 
 
 exit_invalid() {
@@ -25,15 +25,15 @@ exit_invalid() {
     echo -e "  [ -a '< Github Username > < Github Email > < First Name > < Last Name >' ]" 1>&2 
     echo -e "\t# Performs all setup (including SSH and GPG Key Generation)" 1>&2 
     echo -e "  [ -s '< Github Email >' ]" 1>&2 
-    echo -e "\t# Rotates an SSH Key (deletes old and creates new)" 1>&2 
-    echo -e "  [ -g '< Github Email > < First Name > < Last Name >' ]" 1>&2 
-    echo -e "\t# Rotates a GPG Key (deletes old and creates new))" 1>&2 
-
+    echo -e "\t# Rotates an SSH Key (deletes old and creates new)" 1>&2
+    echo -e "  [ -g ]" 1>&2 
+    echo -e "\t# Rotates a GPG Key (renews key and rotates passphrase)" 1>&2 
     exit 1
 }
 
 handle_command_line() {
-    while getopts ":a:s:g:" options; do
+    while getopts ":a:s:g" options; do
+
         case "${options}" in
             a)
                 FLAGS+=a
@@ -59,14 +59,8 @@ handle_command_line() {
                 ;;
             g)
                 FLAGS+=g
-                local optargArr=()
-                read -r -a optargArr -d '' <<< "$OPTARG"
-                GITHUB_EMAIL=${optargArr[0]}
-                FIRST_NAME=${optargArr[1]}
-                LAST_NAME=${optargArr[2]}
-                extra=${optargArr[3]}
-                if [[ "$LAST_NAME" == "" || "$extra" != "" ]]; then
-                    echo "Error: -g flag needs 3 arguments" 1>&2
+                if [[ "$OPTARG" != "" ]]; then
+                    echo "Error: -g flag needs no arguments" 1>&2
                     exit_invalid
                 fi
                 ;;
@@ -132,6 +126,8 @@ echo " Failed to install Github CLI - rerun 'brew install gh'"
 
 git config --global user.name "\$GITHUB_USERNAME";
 git config --global user.email "\$GITHUB_EMAIL";
+touch "\$HOME/.zshrc"
+echo -e "\nGPG_TTY=\\\$(tty)\nexport GPG_TTY" >> "\$HOME/.zshrc"
 
 brew install gnupg >& /dev/null &&
 echo " Successfully installed GNU Privacy Guard (for GPG Key Generation)" ||
@@ -201,27 +197,6 @@ read_ssh_key_name() {
 }
 
 
-get_gpg_key_info() {
-    local keyListOutput
-    keyListOutput=$(gpg --list-secret-keys --keyid-format=long 2> /dev/null)
-    local keyListOutputArr=()
-    read -r -a keyListOutputArr -d '' <<< "$keyListOutput"
-
-
-    # Get the key ID for the GPG Key which has Operix in it
-    local count
-    count=0
-    for word in "${keyListOutputArr[@]}"
-    do
-        if [[ "$word" == "Operix" ]]; then
-            GPG_KEY_ID=${keyListOutputArr[$((count - 12))]:(8)}
-            GPG_KEY_FINGERPRINT=${keyListOutputArr[$((count - 7))]}
-        fi
-        count=$((count + 1))
-    done
-}
-
-
 optional_installs() {
     
     user_log_message "Beginning optional installations"
@@ -234,49 +209,61 @@ optional_installs() {
     check_user_decision "Would you like to install VSCode? [y/n]"
     # shellcheck disable=SC2153
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install --cask visual-studio-code --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install --cask visual-studio-code >& /dev/null
+        echo -e "{\n    \"git.enableCommitSigning\": true\n}" >> "$HOME/Library/Application Support/Code/User/settings.json"
         OPTIONAL_SOFTWARE+=("VSCode")
+        echo "Installed"
     fi
 
 
     user_log_message "(Optional) ZSH Installation"
     check_user_decision "Would you like to install ZSH? [y/n]"
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install zsh --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install zsh >& /dev/null
         OPTIONAL_SOFTWARE+=("zsh")
-
+        echo "Installed"
     fi
 
 
     user_log_message "(Optional) JetBrains Toolbox Installation"
     check_user_decision "Would you like to install JetBrains Toolbox? [y/n]"
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install --cask jetbrains-toolbox --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install --cask jetbrains-toolbox >& /dev/null
         OPTIONAL_SOFTWARE+=("JetBrains Toolbox")
+        echo "Installed"
     fi
 
 
     user_log_message "(Optional) iTerm2 Installation"
     check_user_decision "Would you like to install iTerm2? [y/n]"
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install --cask iterm2 --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install --cask iterm2 >& /dev/null
         OPTIONAL_SOFTWARE+=("iTerm2")
+        echo "Installed"
     fi
 
 
     user_log_message "(Optional) Sublime Text Installation"
     check_user_decision "Would you like to install Sublime Text? [y/n]"
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install --cask sublime-text --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install --cask sublime-text >& /dev/null
         OPTIONAL_SOFTWARE+=("Sublime Text")
+        echo "Installed"
     fi
 
 
     user_log_message "(Optional) Firefox Installation"
     check_user_decision "Would you like to install Firefox? [y/n]"
     if [[ "$INPUT" == "y" ]]; then
-        nohup sh -c 'brew install --cask firefox --quiet' >& /dev/null &
+        echo "Installing..."
+        brew install --cask firefox >& /dev/null
         OPTIONAL_SOFTWARE+=("Firefox")
+        echo "Installed"
     fi
 }
 
@@ -304,19 +291,20 @@ print_summary() {
 
         user_log_message "Welcome to Operix"
 
-        echo -e "\033[1mPlease do not close this terminal until all software has finished installing\033[0m"
+        echo -e "${ESC}[1mPlease do not close this terminal until all software has finished installing${ESC}[0m"
         echo "Running command tail -f final_installs.txt to watch progress of final installs:"
         tail -f final_installs.txt
 
     elif [[ "$FLAGS" == *"s"* ]]; then
-        echo -e "Github SSH key was successfully updated (passphrase stored in 1Password)\n"
+        echo -e "Github SSH key was successfully updated (new passphrase stored in 1Password)\n"
         echo "Note:"
         echo "This SSH Key will need to be updated in 120 days, so on:"
         date -v "+120d"
+        echo ""
     fi
 
     if [[ "$FLAGS" == *"g"* ]]; then
-        echo -e "\n\nGithub GPG key was successfully updated (passphrase stored in 1Password)\n"
+        echo -e "\n\nGithub GPG key was successfully updated (new passphrase stored in 1Password)\n"
         echo "Note:"
         echo "This GPG Key will need to be updated in 120 days, so on:"
         date -v "+120d"
@@ -333,11 +321,10 @@ initial_manual_installs() {
     echo "foreground. Press [Enter/Return] to continue:"
     read -r _
 
-
-
     echo "You will be asked for your computer password once and never again."
-    echo -e "Note: \033[1mTry to enter your password right on the first try. If not, this"
-    echo -e "program may fail ungracefully...\033[0m"
+    echo -e "Note: ${ESC}[1mTry to enter your password right on the first try. If not, this"
+    echo -e "program may fail ungracefully...${ESC}[0m"
+
 
     # User MUST enter the password right on the first try - otherwise program fails
     # ungracefully
@@ -358,7 +345,7 @@ initial_manual_installs() {
     echo -n "$PASSWORD" | pbcopy
     read -r _
     browser_open_link "https://www.synaptics.com/products/displaylink-graphics/downloads/macos"
-    echo -e "\033[1mMake sure to give DisplayLink Manager Screen Recording Access\033[0m"
+    echo -e "${ESC}[1mMake sure to give DisplayLink Manager Screen Recording Access${ESC}[0m"
     echo "When finished, press [Enter/Return] to continue:"
     read -r _
 
@@ -376,20 +363,20 @@ initial_manual_installs() {
     echo "Please sign into your 1Password account"
     echo "Press [Enter/Return] to open 1Password Desktop"
     read -r _
-    open /Applications/1Password.app
+    open "$ONE_PASSWORD_PATH"
     echo "When finished, return to your terminal and press [Enter/Return]:"
     read -r _
 
 
-    user_log_message "Complete steps 1 and 2 from the link which opens"
+    user_log_message "Complete steps 1 and 2 to configure 1Password CLI from the link which opens"
     echo -e "Press [Enter/Return] to open the instructions and 1Password Desktop:"
     read -r _
     browser_open_link https://developer.1password.com/docs/cli/app-integration/
-    open /Applications/1Password.app
+    open "$ONE_PASSWORD_PATH"
     echo -e "When finished, return to your terminal and press [Enter/Return]:"
     read -r _
     echo -e "When prompted, \"Allow Access\" for 1Password to authorize CLI access"
-    op signin
+    eval "$(op signin)"
 }
 
 
@@ -397,28 +384,18 @@ delete_ssh_key_github() {
 
     user_log_message "Deleting old SSH Key"
     echo -e "If you already deleted your SSH Key from Github, or never had one "
-    echo -e "in the first place, enter the character: \033[1ma\033[0m"
+    echo -e "in the first place, enter the phrase: ${ESC}[1mDELETED${ESC}[0m"
     echo -e "Otherwise, enter any other letter (or simply press [Enter/Return]) to delete"
     echo -e "your SSH Key from Github"
     local input
     read -r input
-    if [[ "$input" == "a" ]]; then
+    if [[ "$input" == "DELETED" ]]; then
         echo -e "\nSSH Key must be deleted manually. If you already manually deleted the key, you"
-        echo -e "may continue as normal. Otherwise, please refer to Readme.md for more info"
+        echo -e "may continue as normal. Otherwise, please refer to README.md for more info"
         echo -e "on how to delete your SSH Key"
         return 0
     fi
     echo "SSH Key is about to be deleted"
-
-
-    echo "Authorizing Github CLI scopes"
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-    gh auth login -p ssh
-    gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key
-
-    echo "Signing in to 1Password CLI, please allow access"
-    op signin
-
 
     echo "Attempting to find the SSH Key in 1Password..."
     
@@ -436,8 +413,7 @@ delete_ssh_key_github() {
     publicKeyArr=()
     read -r -a publicKeyArr -d '' <<< "${PUBLIC_KEY}"
     PUBLIC_KEY=${publicKeyArr[1]}
-
-    count=0
+    
     local count
     local sshKeyOutput
     local sshKeyOutputArr
@@ -455,8 +431,23 @@ delete_ssh_key_github() {
         count=$((count + 1))
     done
     
-    rm -f "$SSH_FILE"
-    rm -f "$SSH_FILE.pub"
+    local ssh_file_to_remove
+    if [[ -f $SSH_FILE ]]; then
+        ssh_file_to_remove="$SSH_FILE"
+    else
+        while [[ ! -f "$ssh_file_to_remove" ]];
+        do
+            echo "Couldn't find existing ssh key file."
+            echo -e "Please enter the name of your SSH key file (${ESC}[1mwithout .pub${ESC}[0m). Options are listed:"
+            # List all private key files with ed25519 in it
+            find "$HOME/.ssh" -name "*ed25519*" | sed 's+.pub++' | sort | uniq    
+            read -r ssh_file_to_remove
+        done
+    fi
+
+    mv "$ssh_file_to_remove" "$(dirname "$ssh_file_to_remove")/OLD-$(basename "$ssh_file_to_remove")-$(date "+%m-%d-%y")"
+    mv "$ssh_file_to_remove.pub" "$(dirname "$ssh_file_to_remove")/OLD-$(basename "$ssh_file_to_remove")-$(date "+%m-%d-%y").pub"
+    echo "$ssh_file_to_remove(.pub) was renamed to $(dirname "$ssh_file_to_remove")/OLD-$(basename "$ssh_file_to_remove")-$(date "+%m-%d-%y")(.pub)"
     gh ssh-key delete "$sshKeyID" -y &&
     echo "SSH Key was successfully deleted" ||
     echo "There was an issue deleting your Github SSH Key, please manually delete it on github.com/settings/keys"
@@ -489,37 +480,45 @@ generate_ssh_key_github() {
     op read "op://Private/Operix Github SSH Key Passphrase/password" | pbcopy
     echo "When prompted for the passphrase, simply paste"
     eval "$(ssh-agent -s)" > /dev/null
-    if [[ "$FLAGS" == *"a"* ]]; then
+    if ! grep -q "Host github.com" "$HOME/.ssh/config" 2> /dev/null; then
         echo -e "Host github.com \n  AddKeysToAgent yes\n  UseKeychain yes\n\
   IdentityFile $SSH_FILE" >> "$HOME/.ssh/config"
+    # Replace the IdentityHost line in ~/.ssh/config with the correct filename
+    else
+        local line_num
+        local text_to_insert
+        line_num=$(grep -in -A 5 "Host github.com" ~/.ssh/config | grep IdentityFile | sed -r 's/^[^0-9]*([0-9]+).*$/\1/')
+        text_to_insert="  IdentityFile $SSH_FILE"
+        sed "${line_num}s+.*+${text_to_insert}+g" ~/.ssh/config > test.out && mv test.out ~/.ssh/config
     fi
-    ssh-add --apple-use-keychain "$SSH_FILE"
-    
 
-    if [[ "$FLAGS" == *"a"* ]]; then
+    ssh-add --apple-use-keychain "$SSH_FILE"
+    check_user_decision "Do you currently have an SSH Key item stored in 1Password? [y/n]"
+
+    if [[ "$INPUT" == "n" ]]; then
         echo -e "\n\nFollow the directions in the link which opens to import an SSH Key to 1Password"
-        echo -e "1) Import ${SSH_FILE:(-24):(24)} into private key \033[1m(without .pub)\033[0m"
+        echo -e "1) Import ${SSH_FILE:(-24):(24)} into private key ${ESC}[1m(without .pub)${ESC}[0m"
         echo -e "2) When prompted for the passphrase, simply paste"
-        echo -e "3) \033[1mPlease name the key 'Operix Github SSH Key' in 1Password\033[0m"
+        echo -e "3) ${ESC}[1mPlease name the key 'Operix Github SSH Key' in 1Password${ESC}[0m"
         echo "Press [Enter/Return] to open link to see full instructions:"
         read -r _
         browser_open_link "https://developer.1password.com/docs/ssh/manage-k\
 eys/?utm_source=google&utm_medium=cpc&utm_campaign=18388341772&utm_content=&u\
 tm_term=&gclid=Cj0KCQjwmZejBhC_ARIsAGhCqnee_pNsWDWYhk1LVdXB9PCPnEZ_LF0OIY0iue\
 _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
-        open /Applications/1Password.app
+        open "$ONE_PASSWORD_PATH"
         echo "When finished, press [Enter/Return] to continue:"
         read -r _
 
     else
         echo -e "\n\nFollow the directions on 1Password Desktop to update your SSH Key in 1Password"
         echo -e "\nWhen prompted for the passphrase, simply paste"
-        echo -e "Open your \033[1m$SSH_KEY_NAME\033[0m item in 1Password"
-        echo "Click edit, then 'Replace Private Key', then 'Import a Key File' and select"
-        echo -e "${SSH_FILE:(-24):(24)} \033[1m(without .pub)\033[0m"
+        echo -e "Open your SSH Key item in 1Password"
+        echo -e "Click edit, then 'Replace Private Key', then 'Import a Key File' and select"
+        echo -e "${SSH_FILE:(-24):(24)} ${ESC}[1m(without .pub)${ESC}[0m"
         echo -e "Press [Enter/Return] to open 1Password Desktop"
         read -r _
-        open /Applications/1Password.app
+        open "$ONE_PASSWORD_PATH"
         echo "When finished, press [Enter/Return] to continue:"
         read -r _
     fi
@@ -532,7 +531,7 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
         echo "2) Select $SSH_FILE.pub"
         echo "3) Name your key"
         echo "4) Authenticate by logging in with a web browser"
-        gh auth login -p ssh
+        gh auth login -p ssh -h github.com -s admin:public_key,admin:ssh_signing_key,admin:gpg_key -w
         gh config set -h github.com git_protocol ssh
         echo "When finished, return to the terminal and press [Enter/Return]:"
         read -r _
@@ -553,34 +552,92 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
     
 }
 
+renew_gpg_key_github() {
 
-delete_gpg_key_github() {
+    user_log_message "Renewing expired GPG Key"
 
-    user_log_message "Deleting old GPG Key"
-    echo -e "If you already deleted your GPG Key from Github, or never had one"
-    echo -e "in the first place enter the character: \033[1ma\033[0m"
-    echo -e "Otherwise, enter any other letter (or simply press [Enter/Return]) to delete"
-    echo -e "your GPG Key from Github"
-    local input
-    read -r input
-    if [[ "$input" == "a" ]]; then
-        echo "GPG Key has already been deleted, moving on to GPG Key creation"
-        return $GPG_KEY_NOT_DELETED
+    if ! grep -q "export GPG_TTY" "$HOME/.zshrc"; then
+        if ! grep -q "export GPG_TTY" "$HOME/.zprofile"; then
+            touch "$HOME/.zshrc"
+            echo -e "\nGPG_TTY=\$(tty)\nexport GPG_TTY" >> "$HOME/.zshrc"
+        fi
     fi
-    echo "GPG Key is about to be deleted"
 
-    get_gpg_key_info
-    gpg --batch --yes --delete-secret-key "$GPG_KEY_FINGERPRINT" ||
-    (echo "Failed to delete GPG Key - was it not created with this script in the" &&
-    echo "1st place? Please manually delete your GPG Key from your computer")
-    echo "Authorizing Github CLI scopes"
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-    gh auth login -p ssh
-    gh auth refresh -h github.com -s admin:public_key,admin:gpg_key
-    gh gpg-key delete "$GPG_KEY_ID" ||
-    (echo "Failed to delete GPG Key from Github - was it not created with this script" &&
-    echo "in the 1st place? Please manually delete your GPG Key from Github")
+    if ! get_gpg_key_info; then
+        echo "Generating new GPG Key"
+        echo -n "Please enter your Github email: "
+        read -r GITHUB_EMAIL
+        echo -ne "\nPlease enter your first name: "
+        read -r FIRST_NAME
+        echo -ne "\nPlease enter your last name: "
+        read -r LAST_NAME
+        generate_gpg_key
+        return 0
+    fi
 
+    passphrase=$(op read "op://Private/Operix Github GPG Key Passphrase/password" 2> /dev/null) ||
+    { echo -n "GPG Key passphrase not found in 1Password. Please enter it here: " &&
+    read -rs passphrase 
+    }
+    while gpg --dry-run --batch --pinentry-mode loopback --passphrase-fd 3 \
+        --passwd "$GPG_KEY_ID" 3<<< "$passphrase" 2>&1 | grep -q 'error'
+    do
+        echo -ne "\n\nGPG Key passphrase entered was incorrect. Please try again: " &&
+        read -rs passphrase 
+    done
+
+    echo -e "\nRemoving expired key from Github"
+    gh gpg-key delete "$GPG_KEY_ID" --yes ||
+    (echo "Failed to delete GPG Key from Github - are you sure you entered the Key ID of" &&
+    echo "your Operix GPG Key? Please rerun the script and try again." && exit_invalid)
+    
+    echo "Renewing your GPG Key's expiration date"
+    { echo -e "expire\n120d\nsave\n" | gpg --batch --pinentry-mode loopback \
+         --passphrase-fd 3 --command-fd 0 --edit-key "$GPG_KEY_ID" \
+        3<<< "$passphrase"
+    } >& /dev/null
+
+
+    echo -e "Rotating your GPG Key's passphrase in 1Password\n"
+    op item edit "Operix Github GPG Key Passphrase" \
+            --vault "Private" \
+            --generate-password 2> /dev/null ||
+    op item create \
+            --category password \
+            --title "Operix Github GPG Key Passphrase" \
+            --vault "Private" \
+            --generate-password
+
+    echo -e "$passphrase\n$(op read "op://Private/Operix Github GPG Key Passphrase/password")" | 
+    gpg --command-fd 0 --pinentry-mode loopback --change-passphrase "$GPG_KEY_ID" >& /dev/null
+
+    gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$GPG_KEY_ID" 2>&1 /dev/null
+    
+
+    echo -n "Please enter the name for your GPG Key on Github: "
+    local gpg_title
+    read -r gpg_title
+    { gh gpg-key add "$HOME/__gpg_exported__.txt" -t "$gpg_title" &&
+    user_log_message "Successfully renewed Github GPG Key"
+    } ||
+    { echo "Unable to readd your GPG Key to Github. Please enter:" &&
+    echo "gpg --armor --export $GPG_KEY_ID"
+    echo "and paste the output into the webpage: https://github.com/settings/gpg/new"
+    }
+    rm "$HOME/__gpg_exported__.txt" 
+    
+    echo "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    read -r _
+    op read -n "op://Private/Operix Github GPG Key Passphrase/password" | pbcopy
+    GPG_TTY=$(tty)
+    export GPG_TTY
+    local tmp_input
+    local tmp_output
+    tmp_input=$(mktemp -q "/tmp/test_input.XXXXXX" || exit 1)
+    tmp_output=$(mktemp -qu "/tmp/test_output.XXXXXX" || exit 1)
+    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
+    rm "$tmp_input" && rm "$tmp_output"
+    
 }
 
 
@@ -629,23 +686,152 @@ EOF
 
     gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$GPG_KEY_ID" 2>&1 /dev/null
 
-    if [[ "$FLAGS" == *"a"* || "$DELETED_GPG_KEY" == "$GPG_KEY_NOT_DELETED" ]]; then
+    if [[ "$FLAGS" == *"a"* ]]; then
         gh auth refresh -h github.com -s admin:public_key,admin:gpg_key
     fi
+
     gh gpg-key add "$HOME/__gpg_exported__.txt" -t "$gpg_title"
     rm "$HOME/__gpg_exported__.txt"
 
     git config --global commit.gpgsign true
+    git config --global tag.gpgsign true
     git config --global user.signingkey "$GPG_KEY_ID"
+    
+    echo "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    read -r _
+    op read -n "op://Private/Operix Github GPG Key Passphrase/password" | pbcopy
+    GPG_TTY=$(tty)
+    export GPG_TTY
+    local tmp_input
+    local tmp_output
+    tmp_input=$(mktemp -q "/tmp/test_input.XXXXXX" || exit 1)
+    tmp_output=$(mktemp -qu "/tmp/test_output.XXXXXX" || exit 1)
+    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
+    rm "$tmp_input" && rm "$tmp_output"
+    
+}
 
+
+check_prereqs() {
+
+    echo "Checking prerequisites..."
+
+    if ! brew --version >& /dev/null; then
+        eval "$(/opt/homebrew/bin/brew shellenv >& /dev/null)" >& /dev/null || 
+        { echo "Error: Homebrew is unavaiable or may not have been installed. Please install" && 
+        echo "homebrew and rerun the script" && 
+        exit_invalid 
+        }
+        
+        if ! brew --version >& /dev/null; then
+            echo "Error: Homebrew is unavaiable or may not have been installed. Please install homebrew"
+            echo "and rerun the script"
+            exit_invalid
+        fi
+    fi
+
+    if ! git --version >& /dev/null; then
+        echo "Error: Git is unavaiable or may not have been installed. Please install git with"
+        echo "'brew install git'"
+        echo "and rerun the script"
+        exit_invalid
+    fi
+
+    if ! op --version >& /dev/null; then
+        echo "Error: 1Password CLI may not be installed. Please install 1Password CLI with"
+        echo "'brew install --cask 1password-cli'";
+        exit_invalid
+    fi
+
+    while [[ ! -e "$ONE_PASSWORD_PATH" ]]; 
+    do
+        echo "Couldn't find 1Password Desktop. If uninstalled, please press [Enter/Return]"
+        echo "and install with 'brew install --cask 1password'"
+        echo "If installed, please enter the file path to 1Password Desktop"
+        echo -n "(path should be something like: $ONE_PASSWORD_PATH): "
+        read -r ONE_PASSWORD_PATH
+        if [[ $ONE_PASSWORD_PATH == "" ]]; then
+            exit_invalid
+        fi
+    done
+
+    if ! gh --version >& /dev/null; then
+        echo "Error: Github CLI may not be installed. Please install Github CLI with"
+        echo "'brew install gh'";
+        exit_invalid
+    fi
+
+    if [[ $FLAGS == *"g"* ]]; then
+        if ! gpg --version >& /dev/null; then
+            echo "Error: GPG may not be installed. Please install GPG with"
+            echo "'brew install gnupg'";
+            exit_invalid
+        fi
+    fi
+
+    echo "Prerequisites met, authorizing Github CLI scopes"
+    echo "Please reauthenticate even if already logged in"
+    echo -e "Please ${ESC}[1mdo not${ESC}[0m generate a new SSH key to add to your Github account"
+    echo "Select 'Skip' instead"
+    gh auth login -p ssh -h github.com -s admin:public_key,admin:ssh_signing_key,admin:gpg_key -w
+
+    while ! op account list | grep -q operix >& /dev/null; 
+    do
+        echo "Operix 1Password account not configued. Please press [Enter/Return] to open"
+        echo "directions on how to configure 1Password CLI (follow steps 1 and 2)"
+        read -r _
+        open "$ONE_PASSWORD_PATH"
+        browser_open_link https://developer.1password.com/docs/cli/app-integration/
+        echo "Press [Enter/Return] when finished configuring 1Password CLI"
+        read -r _
+    done
+    echo "Signing in to 1Password CLI, please allow access"
+    eval "$(op signin)"
+
+
+
+}
+
+get_gpg_key_info() {
+
+    if [[ $(gpg --list-secret-keys --with-colons 2> /dev/null | grep -c "sec") == 1 ]]; then
+        GPG_KEY_ID=$(cut -d ':' -f5 <<< "$(gpg --list-secret-keys --with-colons 2> /dev/null | grep 'sec')")
+    elif [[ $(gpg --list-secret-keys --with-colons 2> /dev/null | grep -c "sec") == 0 ]]; then
+        echo "No GPG Keys found on this computer"
+        return 1
+    else 
+        echo "Multiple GPG Keys found on this computer"
+        echo "Please enter the GPG Key ID of your Operix GPG Key. The Key ID will look"
+        echo "like:     rsa4096/[YOUR-KEY-ID-HERE]"
+        echo -n "Press [Enter/Return] to see GPG Keys on this computer:"
+        read -r _
+        echo -e "\n"
+        gpg --list-secret-keys --keyid-format=long 2> /dev/null
+        read -r GPG_KEY_ID
+        while ! gpg --list-secret-keys "$GPG_KEY_ID" >& /dev/null
+        do
+            echo "GPG Key with ID: $GPG_KEY_ID not found. Please re-enter the GPG Key ID"
+            echo "The Key ID will look like:     rsa4096/[YOUR-KEY-ID-HERE]"
+            gpg --list-secret-keys --keyid-format=long 2> /dev/null
+            read -r GPG_KEY_ID
+        done
+    fi
+    return 0
 }
 
 
 main() {
 
-    source "./utilities.sh"
+    # shellcheck disable=SC1091
+    source "$(dirname "$0")/utilities.sh" || 
+    (echo "Failed to source utilities.sh, is $0 located in the same directory as utilities.sh?" &&
+    exit_invalid)
 
     handle_command_line "$@"
+
+    if [[ "$FLAGS" == *"g"* || "$FLAGS" == *"s"* ]]; then
+        check_prereqs
+    fi
 
     if [[ "$FLAGS" == *"a"* ]]; then 
         initial_manual_installs
@@ -660,11 +846,10 @@ main() {
     fi
 
     if [[ "$FLAGS" == *"g"* ]]; then
-        delete_gpg_key_github
-        DELETED_GPG_KEY=$?
+        renew_gpg_key_github
     fi
 
-    if [[ "$FLAGS" == *"a"* || "$FLAGS" == *"g"* ]]; then
+    if [[ "$FLAGS" == *"a"* ]]; then
         generate_gpg_key
     fi
 

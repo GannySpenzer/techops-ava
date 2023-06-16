@@ -33,7 +33,15 @@ For security reasons, you are _**required**_ to rotate your Github SSH and GPG k
 
 ## MacOS
 The `scripts/setup.sh` script's `-s` and `-g` flags can be used to rotate Github SSH and GPG Keys respectively.
-**The** `-g` **flag is currently unsupported, only the** `-s` **flag is currently supported**
+
+### Prerequisites
+You must have installed
+- Git
+- Github CLI
+- 1Password CLI & 1Password Desktop
+- GNUPG (for `-g` flag only)
+
+If any of these software are not installed, the script will prompt you to install them
 
 ### Usage
 Clone the techops directory and navigate to the scripts folder. Then, type
@@ -46,23 +54,17 @@ To give the setup.sh script executable permissions. To run the script, enter
   options:
       [ -s '< Github Email >' ] 
           # Rotates an SSH Key (deletes old and creates new) 
-      [ -g '< Github Email > < First Name > < Last Name >' ] 
-          # Rotates a GPG Key (deletes old and creates new)
+      [ -g ] 
+          # Rotates a GPG Key (renews key and rotates passphrase)
 ```
-*Note: The single quotes around the arguments for each flag are neccessary. The* `-s` *and* `-g` *flags can be specified together.*
+*Note: The* `-s` *and* `-g` *flags can be specified together.*
 
 ### First time use
-If this is your first time using the script for SSH and GPG key rotation but you previously had SSH and GPG keys through Github, you must manually delete your SSH and GPG Keys both from Github and locally before running the script. Deleting the keys from Github can be done easily through [settings](https://github.com/settings/keys). To delete SSH keys locally, simply navigate to your `~/.ssh` directory and remove the files corresponding to your Github SSH key. To delete GPG Keys locally, you'll want to use the
-```
-gpg --list-secret-keys --keyid-format=long
-```
-command to list all of your keys (if you get a message about corrupted trustdb, run the commands suggested by gpg). Then, copy the 64-character key fingerprint (the line below the `sec` line) and then type the command
-```
-gpg --batch --yes --delete-secret-key [YOUR-KEY-FINGERPRINT-HERE]
-```
-  replacing `[YOUR-KEY-FINGERPRINT-HERE]` with your key fingerprint. If you have trouble with this, this [website](https://linuxhint.com/delete-gpg-keys-linux/) can help.
+If this is your first time using the script for SSH key rotation but you previously had SSH keys through Github, you must manually delete your SSH key both from Github and locally before running the script. Deleting the key from Github can be done easily through [settings](https://github.com/settings/keys). To delete SSH keys locally, simply navigate to your `~/.ssh` directory and remove or rename the files corresponding to your Github SSH key.
 
-Once all keys are deleted, you can safely run the `-s` and `-g` options to generate new keys, and enter **a** when the script prompts you to to indicate that you have already deleted your keys.
+Once your SSH key is deleted, you can safely run the `-s` option to generate new SSH keys, and enter **DELETED** when the script prompts you to indicate that you have already deleted your key.
+
+For GPG Key rotation, the script should be able to handle renewal and creation of GPG keys without any prior inputs.
 
 **Please use this script to rotate your keys every 120 days**
 
