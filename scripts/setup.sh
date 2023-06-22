@@ -192,8 +192,9 @@ read_ssh_key_name() {
     echo "Unable to locate SSH Key. Please enter the name\
  of your SSH Key in 1Password:"
     read -r SSH_KEY_NAME
-    (PUBLIC_KEY=$(op read "op://Private/$SSH_KEY_NAME/public key" 2> /dev/null) &&
-    echo "Success") || read_ssh_key_name
+    { PUBLIC_KEY=$(op read "op://Private/$SSH_KEY_NAME/public key" 2> /dev/null) &&
+    echo "Success" 
+    } || read_ssh_key_name
 }
 
 
@@ -635,7 +636,7 @@ renew_gpg_key_github() {
     local tmp_output
     tmp_input=$(mktemp -q "/tmp/test_input.XXXXXX" || exit 1)
     tmp_output=$(mktemp -qu "/tmp/test_output.XXXXXX" || exit 1)
-    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
+    gpg --local-user "$GPG_KEY_ID" --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
     rm "$tmp_input" && rm "$tmp_output"
     
 }
@@ -706,7 +707,7 @@ EOF
     local tmp_output
     tmp_input=$(mktemp -q "/tmp/test_input.XXXXXX" || exit 1)
     tmp_output=$(mktemp -qu "/tmp/test_output.XXXXXX" || exit 1)
-    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
+    gpg --local-user "$GPG_KEY_ID" --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
     rm "$tmp_input" && rm "$tmp_output"
     
 }
