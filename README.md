@@ -32,14 +32,15 @@ Additionally, passphrases for SSH and GPG keys will be placed in 1Password.
 For security reasons, you are _**required**_ to rotate your Github SSH and GPG keys every 120 days. Luckily, this can be done easily on MacOS and Windows with a single script each. Read on for details of how to run these scripts
 
 ## MacOS
-The `scripts/setup.sh` script's `-s` and `-g` flags can be used to rotate Github SSH and GPG Keys respectively.
+The `scripts/setup.sh` script's `-r` flag can be used to rotate Github SSH and GPG Keys.
 
 ### Prerequisites
 You must have installed
-- Git
-- Github CLI
-- 1Password CLI & 1Password Desktop
-- GNUPG (for `-g` flag only)
+- Git - install with `brew install git`
+- Github CLI - install with `brew install gh`
+- 1Password CLI - install with `brew install --cask 1password-cli`
+- 1Password Desktop - install with `brew install --cask 1password`
+- GNUPG - install with `brew install gnupg`
 
 If any of these software are not installed, the script will prompt you to install them
 
@@ -52,21 +53,33 @@ To give the setup.sh script executable permissions. To run the script, enter
 ```
 ./setup.sh [options] 
   options:
-      [ -s '< Github Email >' ] 
-          # Rotates an SSH Key (deletes old and creates new) 
-      [ -g ] 
-          # Rotates a GPG Key (renews key and rotates passphrase)
+      [ -r < Github Email > ] 
+          # Rotates SSH and GPG Keys 
 ```
-*Note: The* `-s` *and* `-g` *flags can be specified together.*
 
 ### First time use
-If this is your first time using the script for SSH key rotation but you previously had SSH keys through Github, you must manually delete your SSH key both from Github and locally before running the script. Deleting the key from Github can be done easily through [settings](https://github.com/settings/keys). To delete SSH keys locally, simply navigate to your `~/.ssh` directory and remove or rename the files corresponding to your Github SSH key.
+If this is your first time using the script for key rotation but you previously had SSH keys through Github, you must manually delete your SSH key both from Github and locally before running the script.
 
-Once your SSH key is deleted, you can safely run the `-s` option to generate new SSH keys, and enter **DELETED** when the script prompts you to indicate that you have already deleted your key.
+**Before doing any deletion, clone the [techops](https://github.com/ifscore/techops/) repository to gain access to the script.**
 
-For GPG Key rotation, the script should be able to handle renewal and creation of GPG keys without any prior inputs.
+Once the [techops](https://github.com/ifscore/techops/) repo has been cloned, deleting the key from Github can be done easily through [settings](https://github.com/settings/keys). To delete SSH keys locally, navigate to your `~/.ssh` directory and remove or rename the files corresponding to your Github SSH key. (These files will often be something along the lines of `id_ed25519` and `id_ed25519.pub`)
 
-**Please use this script to rotate your keys every 120 days**
+Once your SSH key is deleted/renamed, you can safely run the `-r` option to generate new SSH and GPG keys, and enter **DELETED** when the script prompts you to indicate that you have already deleted your SSH key.
+
+### Results
+After running this script you will have
+
+- SSH
+  - Deleted your old SSH Key
+  - Created a new SSH Key
+  - Uploaded the new SSH Key to Github
+  - Have your new SSH Key and new SSH Key Passphrase in 1Password
+- GPG
+  - Renewed your old GPG Key
+  - Reuploaded it to Github
+  - Have your new GPG Key Passphrase in 1Password
+
+**Please use this script to rotate your keys every 120 days. When your commits become unverified this means that your GPG key has expired and both keys must be rotated through the script.**
 
 ## Windows
 The `scripts/rotate_keys.ps1` script's `-s` and `-g` flags can be used to rotate Github SSH and GPG keys respectively.

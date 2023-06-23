@@ -24,15 +24,13 @@ exit_invalid() {
     echo -e "options:" 1>&2 
     echo -e "  [ -a '< Github Username > < Github Email > < First Name > < Last Name >' ]" 1>&2 
     echo -e "\t# Performs all setup (including SSH and GPG Key Generation)" 1>&2 
-    echo -e "  [ -s '< Github Email >' ]" 1>&2 
-    echo -e "\t# Rotates an SSH Key (deletes old and creates new)" 1>&2
-    echo -e "  [ -g ]" 1>&2 
-    echo -e "\t# Rotates a GPG Key (renews key and rotates passphrase)" 1>&2 
+    echo -e "  [ -r < Github Email > ]" 1>&2 
+    echo -e "\t# Rotates SSH and GPG Keys" 1>&2
     exit 1
 }
 
 handle_command_line() {
-    while getopts ":a:s:g" options; do
+    while getopts ":a:r:" options; do
 
         case "${options}" in
             a)
@@ -49,18 +47,11 @@ handle_command_line() {
                     exit_invalid
                 fi
                 ;;
-            s)
-                FLAGS+=s
+            r)
+                FLAGS+=r
                 GITHUB_EMAIL=$OPTARG
                 if [[ "${OPTNAME}" == ":" ]]; then
-                    echo "Error: -s flag needs 1 argument" 1>&2
-                    exit_invalid
-                fi
-                ;;
-            g)
-                FLAGS+=g
-                if [[ "$OPTARG" != "" ]]; then
-                    echo "Error: -g flag needs no arguments" 1>&2
+                    echo "Error: -r flag needs 1 argument" 1>&2
                     exit_invalid
                 fi
                 ;;
@@ -296,15 +287,12 @@ print_summary() {
         echo "Running command tail -f final_installs.txt to watch progress of final installs:"
         tail -f final_installs.txt
 
-    elif [[ "$FLAGS" == *"s"* ]]; then
+    elif [[ "$FLAGS" == *"r"* ]]; then
         echo -e "Github SSH key was successfully updated (new passphrase stored in 1Password)\n"
         echo "Note:"
         echo "This SSH Key will need to be updated in 120 days, so on:"
         date -v "+120d"
         echo ""
-    fi
-
-    if [[ "$FLAGS" == *"g"* ]]; then
         echo -e "\n\nGithub GPG key was successfully updated (new passphrase stored in 1Password)\n"
         echo "Note:"
         echo "This GPG Key will need to be updated in 120 days, so on:"
@@ -536,7 +524,7 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
         gh config set -h github.com git_protocol ssh
         echo "When finished, return to the terminal and press [Enter/Return]:"
         read -r _
-    elif [[ "$FLAGS" == *"s"* ]]; then
+    elif [[ "$FLAGS" == *"r"* ]]; then
         echo -n "Enter a name for your SSH Key on Github: "
         local github_ssh_key_name
         read -r github_ssh_key_name
@@ -762,12 +750,10 @@ check_prereqs() {
         exit_invalid
     fi
 
-    if [[ $FLAGS == *"g"* ]]; then
-        if ! gpg --version >& /dev/null; then
-            echo "Error: GPG may not be installed. Please install GPG with"
-            echo "'brew install gnupg'";
-            exit_invalid
-        fi
+    if ! gpg --version >& /dev/null; then
+        echo "Error: GPG may not be installed. Please install GPG with"
+        echo "'brew install gnupg'";
+        exit_invalid
     fi
 
     echo "Prerequisites met, authorizing Github CLI scopes"
@@ -830,7 +816,7 @@ main() {
 
     handle_command_line "$@"
 
-    if [[ "$FLAGS" == *"g"* || "$FLAGS" == *"s"* ]]; then
+    if [[ "$FLAGS" == *"r"* ]]; then
         check_prereqs
     fi
 
@@ -838,23 +824,18 @@ main() {
         initial_manual_installs
     fi
 
-    if [[ "$FLAGS" == *"s"* ]]; then
+    if [[ "$FLAGS" == *"r"* ]]; then
         delete_ssh_key_github
     fi
 
-    if [[ "$FLAGS" == *"a"* || "$FLAGS" == *"s"* ]]; then
-        generate_ssh_key_github
-    fi
-
-    if [[ "$FLAGS" == *"g"* ]]; then
+    generate_ssh_key_github
+    
+    if [[ "$FLAGS" == *"r"* ]]; then
         renew_gpg_key_github
     fi
 
     if [[ "$FLAGS" == *"a"* ]]; then
         generate_gpg_key
-    fi
-
-    if [[ "$FLAGS" == *"a"* ]]; then
         optional_installs
     fi
     
