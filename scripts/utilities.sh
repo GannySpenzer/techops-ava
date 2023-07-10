@@ -4,12 +4,12 @@ TERMINAL_WIDTH=80
 
 
 print_stars() {
-    local length_of_str=${#1}
-    if [[ $length_of_str == 0 ]]; then
+    if [[ $# == 0 ]]; then
         for (( i=1; i <= TERMINAL_WIDTH; i++ )) do echo -n "*"; done
         echo
         return 0
     fi
+    local length_of_str=${#1}
     # Add_pad is set to 1 if the length of the str is odd for formatting
     local add_pad=0
     if [[ $((length_of_str % 2)) == 1 ]]; then

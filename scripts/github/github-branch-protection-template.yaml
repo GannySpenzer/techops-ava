@@ -1,0 +1,63 @@
+repo:
+    # An example branch protection rule
+    # https://docs.github.com/en/graphql/reference/input-objects#createbranchprotectionruleinput
+  - name: devops-test
+    branchProtectionRules:
+      nodes:
+        - pattern: 'main*' # The glob-like pattern used to determine matching branches
+          allowsDeletions: false # Can this branch be deleted
+          allowsForcePushes: false # Are force pushes allowed on this branch
+          blocksCreations: false # Is branch creation a protected operation
+          bypassForcePushAllowances: # Users and teams who can bypass force push rules
+            nodes: # The format is as follows to match the downloaded branch protection rules format
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: Team
+                  slug: test-team
+          bypassPullRequestAllowances: # Users and teams who can bypass PR rules
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: Team
+                  slug: test-team
+          dismissesStaleReviews: true # Will new commits pushed to matching branches dismiss pull request review approvals.
+          isAdminEnforced: true # Can admins overwrite branch protection
+          lockAllowsFetchAndMerge: false # Whether users can pull changes from upstream when the branch is locked. Set to true to allow fork syncing. Set to false to prevent fork syncing.
+          lockBranch: false # Whether to set the branch as read-only. If true, users will not be able to push to the branch
+          pushAllowances: # Users and teams who can push to these branches
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+              - actor:
+                  __typename: Team
+                  slug: test-team
+          requireLastPushApproval: true # Whether the most recent push must be approved by someone other than the person who pushed it.
+          requiredApprovingReviewCount: 4 
+          requiredDeploymentEnvironments: [] # The list of required deployment environments
+          requiredStatusCheckContexts: [] # List of required status check contexts that must pass for commits to be accepted to matching branches.
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: true
+          requiresDeployments: true # Are successful deployments required before merging
+          requiresLinearHistory: true # Are merge commits prohibited from being pushed to this branch
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true # Are branches required to be up to date before merging
+          restrictsPushes: true # Is pushing to matching branches restricted
+          restrictsReviewDismissals: true # Is dismissal of PR reviews restricted
+          reviewDismissalAllowances: # Users and teams allowed to dismiss reviews on PRs 
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18

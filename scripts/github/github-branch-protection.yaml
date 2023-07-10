@@ -1,0 +1,2000 @@
+repo:
+  - name: IFS-QA-API-Framework
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: IFS-Base
+    branchProtectionRules:
+      nodes:
+        - pattern: master*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: plan_c
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: mcmanussean
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+              - actor:
+                  __typename: User
+                  login: mcmanussean
+  - name: IFS-QA-UI-Framework
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: ifs-client-beacon
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: devops-actions
+    branchProtectionRules:
+      nodes: []
+  - name: Tech-Tool-SaaS-SMB
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: ifs-support-portal
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: techops
+    branchProtectionRules:
+      nodes:
+        - pattern: main
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: colbynh
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: Tech-Tool-SaaS
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: plan_c
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: mcmanussean
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+              - actor:
+                  __typename: User
+                  login: mcmanussean
+  - name: SSC
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: cloudposse-ref-arch
+    branchProtectionRules:
+      nodes: []
+  - name: IFS-Mobile-TechTool
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+        - pattern: sage
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops-mobile-xamarin
+  - name: IFS-QA-Automation-100
+    branchProtectionRules:
+      nodes: []
+  - name: SSC-SMB
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat_hotfix
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: IFS-QA-Automation-300
+    branchProtectionRules:
+      nodes:
+        - pattern: qa-uat
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: ifs-devops-cdk
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: uat*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: IFS-CI
+    branchProtectionRules:
+      nodes: []
+  - name: IFS-UI-App
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: intacct_fixes
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: Automation-E2E
+    branchProtectionRules:
+      nodes:
+        - pattern: main
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: React-Web-UI
+    branchProtectionRules:
+      nodes:
+        - pattern: main
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: null
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: false
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: IFS-UI-Library
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: true
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: 2022-Q2
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: DevOps
+    branchProtectionRules:
+      nodes: []
+  - name: ifs-devops-portal
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+  - name: MobileApp
+    branchProtectionRules:
+      nodes:
+        - pattern: master
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: devops
+              - actor:
+                  __typename: User
+                  login: nvacheishvili
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: alpha[0-9]*
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: nvacheishvili
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+  - name: Automation-JMeter
+    branchProtectionRules:
+      nodes: []
+  - name: Operix-DevOps
+    branchProtectionRules:
+      nodes: []
+  - name: devops-test
+    branchProtectionRules:
+      nodes:
+        - pattern: main*
+          allowsDeletions: true
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: test-team
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: test-team
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          dismissesStaleReviews: true
+          isAdminEnforced: true
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+              - actor:
+                  __typename: Team
+                  slug: test-team
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 4
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: true
+          requiresDeployments: true
+          requiresLinearHistory: true
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+        - pattern: other_branch
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          dismissesStaleReviews: true
+          isAdminEnforced: true
+          lockAllowsFetchAndMerge: true
+          lockBranch: true
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 4
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: true
+          requiresDeployments: true
+          requiresLinearHistory: true
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+        - pattern: test*
+          allowsDeletions: true
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: test-team
+              - actor:
+                  __typename: User
+                  login: colbynh
+          dismissesStaleReviews: true
+          isAdminEnforced: true
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: colbynh
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
+              - actor:
+                  __typename: Team
+                  slug: test-team
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: false
+          requiresConversationResolution: true
+          requiresDeployments: false
+          requiresLinearHistory: true
+          requiresStatusChecks: false
+          requiresStrictStatusChecks: true
+          restrictsPushes: true
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes:
+              - actor:
+                  __typename: Team
+                  slug: test-team
+              - actor:
+                  __typename: User
+                  login: Sam-Hecht-18
