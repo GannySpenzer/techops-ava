@@ -1,0 +1,25 @@
+on: 
+    push:
+        branches: main
+
+jobs:
+    github_notify_job:
+        runs-on: ubuntu-22.04
+        name: 'Github Notify'
+        steps:
+          - name: 'Checkout repository'
+            uses: actions/checkout@v3
+
+          - name: 'Get Commit Summary'
+            id: commit-summary
+            run: | 
+                 echo -e "commit-message<<EOF" >> $GITHUB_ENV
+                 echo "$(git log --format='*PR merged to main*%n*Committer:* `@%cn <%ce>`%n*Author:* `@%an <%ae>`%n*Message:* `%s`' -1)" >> $GITHUB_ENV
+                 echo "EOF" >> $GITHUB_ENV
+          - name: 'Github Notify Test'
+            uses: ifscore/devops-actions/notify/slack/v1@main
+            with:
+                channel-id: C05DCSM3N8N
+                message: ${{ env.commit-message }}
+                slack-bot-token: ${{ secrets.SLACK_BOT_NOTIFY_TOKEN }}
+ 
