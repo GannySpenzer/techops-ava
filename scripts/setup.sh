@@ -26,11 +26,13 @@ exit_invalid() {
     echo -e "\t# Performs all setup (including SSH and GPG Key Generation)" 1>&2 
     echo -e "  [ -r < Github Email > ]" 1>&2 
     echo -e "\t# Rotates SSH and GPG Keys" 1>&2
+    echo -e "  [ -c ]" 1>&2 
+    echo -e "\t# Clones all visible ifscore repos to your local computer" 1>&2
     exit 1
 }
 
 handle_command_line() {
-    while getopts ":a:r:" options; do
+    while getopts ":a:r:c" options; do
 
         case "${options}" in
             a)
@@ -55,6 +57,9 @@ handle_command_line() {
                     exit_invalid
                 fi
                 ;;
+            c)
+                FLAGS+=c
+                ;;
             *)
                 echo "Unknown command" 1>&2
                 exit_invalid
@@ -73,6 +78,28 @@ handle_command_line() {
     fi
 }
 
+clone_repos() {
+    if ! gh --version >& /dev/null; then
+        echo "Error: Github CLI may not be installed. Please install Github CLI with"
+        echo "'brew install gh'";
+        exit_invalid
+    fi
+    # Read all visibile repos in the ifscore org into an array
+    gh auth status > /dev/null || exit_invalid
+    echo "Please reauthenticate with Github.com"
+    gh auth refresh --scopes read:org
+    user_log_message "Cloning all visible repos to location: $HOME/code/operix/<repo>"
+    IFS=';' read -r -a REPO_ARR <<< "$(gh repo list ifscore --json name -q '.[].name' | tr '\n' ';' | sed 's+;$++g')"
+    mkdir -p "$HOME/code/operix"
+    for repo in "${REPO_ARR[@]}"
+    do
+        echo " - Cloning $repo"
+        gh repo clone "ifscore/$repo" "$HOME/code/operix/$repo" 2> /dev/null ||
+        echo "   - Error: Unable to clone. $HOME/code/operix/$repo folder already exists" 1>&2
+
+    done
+    user_log_message "Finished cloning all visible repos"
+}
 
 begin_automatic_installs() {
 
@@ -297,6 +324,8 @@ print_summary() {
         echo "Note:"
         echo "This GPG Key will need to be updated in 120 days, so on:"
         date -v "+120d"
+    elif [[ "$FLAGS" == *"c"* ]]; then
+        echo "All visible ifscore repos were cloned to $HOME/code/operix/<repo>"
     fi
 }
 
@@ -816,6 +845,10 @@ main() {
 
     handle_command_line "$@"
 
+    if [[ "$FLAGS" == *"c"* ]]; then
+        clone_repos
+    fi
+
     if [[ "$FLAGS" == *"r"* ]]; then
         check_prereqs
     fi
@@ -828,7 +861,9 @@ main() {
         delete_ssh_key_github
     fi
 
-    generate_ssh_key_github
+    if [[ "$FLAGS" == *"r"* || "$FLAGS" == *"a"* ]]; then
+        generate_ssh_key_github
+    fi
     
     if [[ "$FLAGS" == *"r"* ]]; then
         renew_gpg_key_github

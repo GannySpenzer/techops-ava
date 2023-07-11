@@ -108,3 +108,6 @@ Run the script by opening Powershell as administrator and typing
  ```
  
  **Please use the script to rotate your keys every 120 days**
+
+# Cloning all Repos
+Running the `setup.sh` script with the `-c` flag will clone all ifscore organization repositories (which you have access to) to your local device in the location `$HOME/code/operix/<repo>`.
