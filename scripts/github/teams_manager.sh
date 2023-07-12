@@ -288,7 +288,6 @@ main() {
             for TEAM_SLUG in "${GH_TEAM_SLUGS_ARR[@]}"
             do
                 echo "NOT ACTUALLY - Deleting team with slug: $TEAM_SLUG"
-				# Uncomment the next line to delete teams not in the yaml file
                 delete_team_curl "$TEAM_SLUG"
             done
         fi
