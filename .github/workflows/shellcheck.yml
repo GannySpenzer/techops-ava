@@ -18,5 +18,3 @@ jobs:
         uses: ifscore/devops-actions/tools/shellcheck/v1@main
         with: 
           branch: '.'
-
-      

@@ -239,7 +239,6 @@ main() {
     handle_command_line "$@"
     # shellcheck source=/dev/null
     source "$(dirname "$0")/../utilities.sh"
-    GH_TOKEN="Fool me once, shame on you, fool me twice, shame on me ;)"
     authorize_connection_curl
     # Works as long as there are less than 100 teams
     GITHUB_TEAM_CONTENTS="$(curl -sL \
@@ -289,7 +288,7 @@ main() {
             for TEAM_SLUG in "${GH_TEAM_SLUGS_ARR[@]}"
             do
                 echo "NOT ACTUALLY - Deleting team with slug: $TEAM_SLUG"
-                # Uncomment this line to delete all teams not in the yaml file
+				# Uncomment the next line to delete teams not in the yaml file
                 # delete_team_curl "$TEAM_SLUG"
             done
         fi

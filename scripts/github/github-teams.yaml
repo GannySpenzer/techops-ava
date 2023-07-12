@@ -26,6 +26,7 @@ users: &all-users
 - Mustafa-tns
 - nvacheishvili
 - rudy-globant
+- ryanbradley7
 - Sam-Hecht-18
 - scrutinizer-auto-fixer
 - scrutinizer-notifier
@@ -74,6 +75,7 @@ team:
       - adammerrillifs
       - tresperanze
       - fornowatlunch
+      - ryanbradley7
     role: admin
     description: These users have admin access to all repos
   developers:
