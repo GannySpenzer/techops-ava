@@ -289,7 +289,7 @@ main() {
             do
                 echo "NOT ACTUALLY - Deleting team with slug: $TEAM_SLUG"
 				# Uncomment the next line to delete teams not in the yaml file
-                # delete_team_curl "$TEAM_SLUG"
+                delete_team_curl "$TEAM_SLUG"
             done
         fi
         user_log_message "Finished updating Github teams based on file: $YAML_FILE"
