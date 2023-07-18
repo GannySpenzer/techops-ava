@@ -1,8 +1,5 @@
+#Requires -RunAsAdministrator
 # rotate_keys.ps1
-
-Param(
-    [string] $s, [string] $g
-)
 
 [string]$global:GITHUB_EMAIL = ""
 [string]$global:FIRST_NAME = ""
@@ -11,6 +8,7 @@ Param(
 [switch]$global:G_FLAG = $false
 
 [char]$global:ESC = [char]27
+[char]$global:CARRIAGE_RETURN = [char]13
 [int]$global:TERMINAL_WIDTH = 80
 [int]$global:SUCCESS = 0
 [int]$global:FAILURE = 1
@@ -24,6 +22,8 @@ Param(
 [switch]$global:DELETED_GPG_KEY = $false
 
 [string]$global:SUMMARY= ""
+[string]$global:USAGE= "Usage: .\rotate_keys.ps1 <Github Email> 
+    # Rotates SSH and GPG Keys"
 
 function Write-UserMessage([string]$message = "") {
     Write-Host
@@ -71,39 +71,13 @@ function Read-UserDecision([string]$prompt) {
 }
 
 function Read-CommandLineArgs {
-    $usage = ".\rotate_keys.ps1 [options] 
-    options: 
-        [ -s '< Github Email >' ] 
-            # Rotates an SSH Key (deletes old and creates new) 
-        [ -g '< Github Email > < First Name > < Last Name >' ] 
-            # Rotates a GPG Key (deletes old and creates new)"    
-
-    if ($s -eq "" -and $g -eq "") {
-        Write-Error "This script must be specified with a valid flag.`n$usage"
+    Write-Host $args.Length
+    Write-Host "args[0] is:" $args[0]
+    if ($null -eq $args[0] -or '' -eq $args[0]) {
+        Write-Error "This script must be specified with your Github Email.`n$global:USAGE"
         Exit
     } 
-    if ($s -ne "") {
-        [array]$s_args = $s.Split()
-        if($s_args.length -ne 1) {
-            Write-Error "-s flag must have 1 argument after it.`n$usage"
-            exit(1)
-        }
-        $global:GITHUB_EMAIL = $s_args[0]
-        $global:S_FLAG = $true
-    } 
-    if ($g -ne "") {
-        Write-Error "Please don't use the -g flag for now. GPG Key rotation may not be necessary"
-        exit(1)
-        [array]$g_args = $g.Split()
-        if($g_args.length -ne 3) {
-            Write-Error "-g flag must have 3 arguments after it.`n$usage"
-            exit(1)
-        }
-        $global:GITHUB_EMAIL = $g_args[0]
-        $global:FIRST_NAME = $g_args[1]
-        $global:LAST_NAME = $g_args[2]
-        $global:G_FLAG = $true
-    }
+    $global:GITHUB_EMAIL = $args[0]
 }
 
 function Read-SSHKeyName {
@@ -123,7 +97,7 @@ function Get-SignedInStatus {
 }
 
 function Invoke-SignIn {
-    Invoke-Expression $(op signin) 2> $null
+    Invoke-Expression -Command "$(op signin --account operix.1password.com) 3> `$null"
     if ($LASTEXITCODE -ne $global:SUCCESS) {
         Write-Host "Incorrect password. Please try again"
         Invoke-SignIn
@@ -134,26 +108,16 @@ function Remove-SSHKeyGithub {
 
     Write-UserMessage "Deleting old SSH Key"
     Write-Host "If you already deleted your SSH Key from Github, don't have an SSH Key in"
-    Write-Host "1Password, or never had one in the first place, enter the character: $esc[1ma$esc[0m"
+    Write-Host "1Password, or never had one in the first place, enter the word: $ESC[1mDELETED$ESC[0m"
     Write-Host "Otherwise, enter any other letter (or simply press [Enter/Return]) to"
     $user_input = Read-Host "automatically delete your SSH Key from Github"
-    if ("$user_input" -eq "a") {
+    if ("$user_input" -eq "DELETED") {
         Write-Host "`nSSH Key must be deleted manually. If you already manually deleted the key, you"
         Write-Host "may continue as normal. Otherwise, please refer to Readme.md for more info"
         Write-Host "on how to delete your SSH Key"
         return $global:FAILURE
     }
     Write-Host "SSH Key is about to be deleted"
-
-    Write-Host "Authorizing Github CLI scopes"
-    gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key
-
-    Write-Host "Signing in to 1Password CLI, please allow access, login, or configure if necessary"
-    $is_signed_in = Get-SignedInStatus
-    if ($is_signed_in -ne $global:SUCCESS) {
-        Invoke-SignIn
-    }
-
 
     Write-Host "Attempting to find the SSH Key in 1Password"
 
@@ -187,10 +151,20 @@ function Remove-SSHKeyGithub {
         $index = $index + 1
     }
     if (Test-Path "$global:SSH_FILE") {
-        Remove-Item "$global:SSH_FILE"
+        $parent_dir = $(Split-Path -Path "$global:SSH_FILE" -Parent)
+        $new_name = "OLD-" + $(Split-Path -Path "$global:SSH_FILE" -Leaf) + "-$(Get-Date -Format 'MM-dd-yy')"
+        if (Test-Path "$parent_dir\$new_name") {
+            Remove-Item -Path "$parent_dir\$new_name"
+        }
+        Rename-Item -Path "$global:SSH_FILE" -NewName "$parent_dir\$new_name"
     }
     if (Test-Path "$global:SSH_FILE.pub") {
-        Remove-Item "$global:SSH_FILE.pub"
+        $parent_dir = $(Split-Path -Path "$global:SSH_FILE.pub" -Parent)
+        $new_name = "OLD-" + $(Split-Path -Path "$global:SSH_FILE" -Leaf) + "-$(Get-Date -Format 'MM-dd-yy').pub"
+        if (Test-Path "$parent_dir\$new_name") {
+            Remove-Item -Path "$parent_dir\$new_name"
+        }
+        Rename-Item -Path "$global:SSH_FILE.pub" -NewName "$parent_dir\$new_name"
     }
     gh ssh-key delete "$sshKeyID" -y
     if ($LASTEXITCODE -eq $global:SUCCESS) {
@@ -230,88 +204,138 @@ function Get-GPGKeyID([int]$line_index, [array]$keyListOutputArr) {
     Write-Error "Unable to find GPG ID. Exiting now."
     exit(1)
 }
+
 function Get-GPGKeyInfo() {
-    $keyListOutput = $(gpg --list-secret-keys --with-colons 2> $null)
-    [array]$keyListOutputArr = $keyListOutput.Split("`n")
-    [int]$index = 0
-    [int]$COMMENT_INDEX = 9
-    foreach ($line in $keyListOutputArr) {
-        $keyListOutputArr[$index] = $line.Split(":")
-        $lineArr = $line.Split(":")
-        if ($lineArr[0] -eq "uid") {
-            if ($lineArr[$COMMENT_INDEX].Contains("Operix")) {
-                # We found Operix, so the fingerprint and ID can be found above
-                $global:GPG_KEY_FINGERPRINT = Get-GPGKeyFingerprint $index $keyListOutputArr
-                $global:GPG_KEY_ID = Get-GPGKeyID $index $keyListOutputArr
-            }
+    if ($(gpg --list-secret-keys --with-colons 2> $null | Select-String -pattern "sec").Length -eq 1) {
+        $global:GPG_KEY_ID = $(gpg --list-secret-keys --with-colons 2> $null | Select-String -pattern 'sec') |
+        ForEach-Object {
+            $_.ToString().Split(":")[4]
         }
-        $index = $index + 1
-    }
-}
-
-function Remove-GPGKeyGithub() {
-
-    Write-UserMessage "Deleting old GPG Key"
-    Write-Host "If you already deleted your GPG Key from Github, or never had one"
-    Write-Host "in the first place enter the character: $esc[1ma$esc[0m"
-    Write-Host "Otherwise, enter any other letter (or simply press [Enter/Return]) to delete"
-    $user_input = Read-Host "your GPG Key from Github"
-    if ($user_input -eq "a") {
-        Write-Host "`nGPG Key must be deleted manually. If you already manually deleted the key, you"
-        Write-Host "may continue as normal. Otherwise, please refer to Readme.md for more info"
-        Write-Host "on how to delete your GPG Key"
+    } elseif($(gpg --list-secret-keys --with-colons 2> $null | Select-String -pattern "sec").Length -eq 0) {
+        Write-Host "No GPG Keys found on this computer"
         return $global:FAILURE
-    }
-    Write-Host "GPG Key is about to be deleted"
-    $global:DELETED_GPG_KEY = $true
-    Get-GPGKeyInfo
-    gpg --batch --yes --delete-secret-key "$GPG_KEY_FINGERPRINT"
-    if ($LASTEXITCODE -ne $global:SUCCESS) {
-        Write-Host "Failed to delete GPG Key locally - was it not created with this script in"
-        Write-Host "the 1st place? Please manually delete your GPG Key from your computer and"
-        Write-Host "refer to the README.md file for more instructions"
-        exit(1)
-    }
-    
-    Write-Host "Authorizing Github CLI scopes"
-
-    gh auth refresh -h github.com -s admin:public_key,admin:gpg_key
-    gh gpg-key delete "$GPG_KEY_ID" -y
-    if ($LASTEXITCODE -ne $global:SUCCESS) {
-        Write-Host "Failed to delete GPG Key from Github - was it not created with this script in"
-        Write-Host "the 1st place? Please manually delete your GPG Key from Github and"
-        Write-Host "refer to the README.md file for more instructions"
-        exit(1)
+    } else {
+        Write-Host "Multiple GPG Keys found on this computer"
+        Write-Host "Please enter the GPG Key ID of your Operix GPG Key. The Key ID will look"
+        Write-Host "like:     rsa4096/[YOUR-KEY-ID-HERE]"
+        $null = Read-Host "Press [Enter/Return] to see GPG Keys on this computer"
+        Write-Host "`n"
+        gpg --list-secret-keys --keyid-format=long 2> $null
+        $global:GPG_KEY_ID = Read-Host
+        gpg --list-secret-keys "$global:GPG_KEY_ID" 2>&1 > $null
+        while ($LASTEXITCODE -ne $global:SUCCESS) {
+            Write-Host "GPG Key with ID: $global:GPG_KEY_ID not found. Please re-enter the GPG Key ID"
+            Write-Host "The Key ID will look like:     rsa4096/[YOUR-KEY-ID-HERE]"
+            gpg --list-secret-keys --keyid-format=long 2> $null
+            $global:GPG_KEY_ID = Read-Host
+            gpg --list-secret-keys "$global:GPG_KEY_ID" 2>&1 > $null
+        }
     }
     return $global:SUCCESS
 }
 
+function Update-GPGKeyGithub() {
+
+    Write-UserMessage "Renewing expired GPG Key"
+
+    $Env:GNUPGHOME = (("\$HOME\.gnupg" -replace "\\", "/") -replace ":", "").toLower().TrimEnd("/")
+    [Environment]::SetEnvironmentVariable("GNUPGHOME", $Env:GNUPGHOME, [System.EnvironmentVariableTarget]::Machine)
+
+    $get_GPGKeyInfo_result = Get-GPGKeyInfo
+    if ($get_GPGKeyInfo_result -eq $global:FAILURE) {
+        return $global:FAILURE
+    }
+    
+    git config --global commit.gpgsign true
+    git config --global tag.gpgsign true
+    git config --global user.signingkey "$global:GPG_KEY_ID"
+    git config --global gpg.program "C:\Program Files\Git\usr\bin\gpg.exe".Replace('\','/')
+
+    $passphrase = $(op read "op://Private/Operix Github GPG Key Passphrase/password") 2> $null
+    if ($LASTEXITCODE -ne $global:SUCCESS) {
+        $passphrase = Read-Host -AsSecureString "GPG Key passphrase not found in 1Password. Please enter it here"
+    }
+
+    gpg --dry-run --batch --pinentry-mode loopback --passphrase $passphrase `
+        --passwd "$global:GPG_KEY_ID" 2>&1 | Select-String -SimpleMatch -Quiet 'error'
+    while ($LASTEXITCODE -ne $global:SUCCESS){
+        $passphrase = Read-Host "`nGPG Key passphrase entered was incorrect. Please try again"
+        gpg --dry-run --batch --pinentry-mode loopback --passphrase $passphrase `
+        --passwd "$global:GPG_KEY_ID" 2>&1 | Select-String -SimpleMatch -Quiet 'error' 2>&1 > $null
+    }
+
+    Write-Host "`nRemoving expired key from Github"
+    gh gpg-key delete "$global:GPG_KEY_ID" --yes > $null
+    
+    if ($LASTEXITCODE -ne $global:SUCCESS) {
+        Write-Host "Failed to delete GPG Key from Github - are you sure you entered the Key ID of"
+        Write-Host "your Operix GPG Key? Please rerun the script and try again.`n$global:USAGE"
+        exit(1)
+    }
+    
+    Write-Host "Renewing your GPG Key's expiration date"
+    "expire`n120d`nsave`n" | gpg --batch --pinentry-mode loopback `
+         --passphrase $passphrase --command-fd 0 --edit-key "$global:GPG_KEY_ID" 2>&1 > $null
+
+
+    Write-Host "Rotating your GPG Key's passphrase in 1Password`n"
+    op item edit "Operix Github GPG Key Passphrase" `
+        --vault "Private" `
+        --generate-password 2> $null | Write-Host
+    if ($LASTEXITCODE -ne $global:SUCCESS) {
+        op item create `
+            --category password `
+            --title "Operix Github GPG Key Passphrase" `
+            --vault "Private" `
+            --generate-password | Write-Host
+    }
+    $new_passphrase = $(op read "op://Private/Operix Github GPG Key Passphrase/password" --no-newline)
+    "$passphrase`n$new_passphrase`n" | 
+    gpg --command-fd 0 --pinentry-mode loopback --change-passphrase "$global:GPG_KEY_ID" 2>&1 > $null
+
+    [string]$gpg_title = Read-Host "Please enter the name for your GPG Key on Github"
+    gpg --armor --export "$global:GPG_KEY_ID" | gh gpg-key add -t "$gpg_title" | Write-Host
+    if ($LASTEXITCODE -eq $global:SUCCESS) {
+        Write-UserMessage "Successfully renewed Github GPG Key"
+    } 
+    else { 
+        Write-Host "Unable to readd your GPG Key to Github. Please enter:"
+        Write-Host "gpg --armor --export $global:GPG_KEY_ID"
+        Write-Host "and paste the output into the webpage: https://github.com/settings/gpg/new"
+    }
+    
+    $null = Read-Host "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    $(op read "op://Private/Operix Github GPG Key Passphrase/password" --no-newline) | Set-Clipboard
+    $tmp_input = New-TemporaryFile
+    $tmp_output = New-TemporaryFile
+    Remove-Item $tmp_output
+    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" 2>&1 > $null
+    Remove-Item "$tmp_input"
+    Remove-Item "$tmp_output"
+    return $global:SUCCESS
+
+}
 
 function New-GPGKeyGithub() {
 
     Write-UserMessage "Setting up Github GPG Key w/ 1Password"
-    Read-Host "When ready to continue, press [Enter/Return]"
-    
-    $is_signed_in = Get-SignedInStatus
-    if ($is_signed_in -ne $global:SUCCESS) {
-        Invoke-SignIn
-    }
+    $null = Read-Host "When ready to continue, press [Enter/Return]"
     
     op item edit "Operix Github GPG Key Passphrase" `
             --vault "Private" `
-            --generate-password 2> $null
+            --generate-password 2> $null | Write-Host
     if ($LASTEXITCODE -ne $global:SUCCESS) {
         op item create `
                 --category password `
                 --title "Operix Github GPG Key Passphrase" `
                 --vault "Private" `
-                --generate-password
+                --generate-password | Write-Host
     }
 
     Write-Host "Created new Passphrase for Github GPG Key and stored it in 1Password"
 
     Write-UserMessage "Generating GPG Key"
-    Read-Host "To increase entropy, move the mouse when you press [Enter/Return]"
+    $null = Read-Host "To increase entropy, move the mouse when you press [Enter/Return]"
     Write-Host "(this may take a moment to complete)"
 
     $gpg_config_contents = "Key-Type: RSA
@@ -324,24 +348,33 @@ Passphrase: $(op read "op://Private/Operix Github GPG Key Passphrase/password")
 %commit
 "
     New-Item -Path "$HOME" -Name "__gpg_config__.txt" -ItemType "file" -Value "$gpg_config_contents" -Force > $null
-    gpg -q --batch --generate-key "$HOME/__gpg_config__.txt"
-    Remove-Item "$HOME/__gpg_config__.txt"
+    gpg -q --batch --generate-key "$HOME\__gpg_config__.txt"
+    Remove-Item "$HOME\__gpg_config__.txt"
 
     Write-UserMessage "Uploading GPG Key to Github"
     $gpg_title = Read-Host "Enter a title for your Github GPG Key" 
 
     Get-GPGKeyInfo
 
-    gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$GPG_KEY_ID" 2> $null
+    gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$global:GPG_KEY_ID" 2> $null
 
-    if (-not $global:DELETED_GPG_KEY) {
-        gh auth refresh -h github.com -s admin:public_key,admin:gpg_key
-    }
     gh gpg-key add "$HOME/__gpg_exported__.txt" -t "$gpg_title"
     Remove-Item "$HOME/__gpg_exported__.txt"
 
     git config --global commit.gpgsign true
-    git config --global user.signingkey "$GPG_KEY_ID"
+    git config --global tag.gpgsign true
+    git config --global user.signingkey "$global:GPG_KEY_ID"
+    git config --global gpg.program "C:\Program Files\Git\usr\bin\gpg.exe"
+
+    $null = Read-Host "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    $(op read "op://Private/Operix Github GPG Key Passphrase/password" --no-newline) | Set-Clipboard
+
+    $tmp_input = New-TemporaryFile
+    $tmp_output = New-TemporaryFile
+    Remove-Item $tmp_output
+    gpg --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" 2>&1 > $null
+    Remove-Item "$tmp_input"
+    Remove-Item "$tmp_output"
 
     Write-UserMessage "Finished setting up Github GPG Key"
     return $global:SUCCESS
@@ -349,36 +382,52 @@ Passphrase: $(op read "op://Private/Operix Github GPG Key Passphrase/password")
 
 function New-SSHKeyGithub {
 
+    git config --global core.sshCommand (get-command ssh).Source.Replace('\','/')
+
+    Write-UserMessage "Creating new SSH Key"
+    $null = Read-Host "When ready to continue, press [Enter/Return]"
     Write-UserMessage "Setting up Github SSH Key w/ 1Password"
-    Read-Host "When ready to continue, press [Enter/Return]"
-    
-    $is_signed_in = Get-SignedInStatus
-    if ($is_signed_in -ne $global:SUCCESS) {
-        Invoke-SignIn
-    }
     
     op item edit "Operix Github SSH Key Passphrase" `
             --vault "Private" `
-            --generate-password 2> $null
+            --generate-password 2> $null | Write-Host
     if ($LASTEXITCODE -ne $global:SUCCESS) {
         op item create `
                 --category password `
                 --title "Operix Github SSH Key Passphrase" `
                 --vault "Private" `
-                --generate-password
+                --generate-password | Write-Host
     }
     
     Write-Host "`nCreated new Passphrase for Github SSH Key and stored it in 1Password"
-    Read-Host "When ready to continue, press [Enter/Return]"
+    $null = Read-Host "When ready to continue, press [Enter/Return]"
     
     New-Item -Path "$HOME" -Name ".ssh" -ItemType "directory" -Force > $null
+    $ssh_passphrase = $(op read "op://Private/Operix Github SSH Key Passphrase/password")
     ssh-keygen -t ed25519 -C "$global:GITHUB_EMAIL" `
-    -N "$(op read "op://Private/Operix Github SSH Key Passphrase/password")" `
-    -f "$global:SSH_FILE"
+    -N "$ssh_passphrase" -f "$global:SSH_FILE" | Write-Host
+
+    if (-Not $(Test-Path -Path "$HOME\.ssh\config" -PathType Leaf)) {
+        New-Item -Path "$HOME\.ssh\" -Name "config" -ItemType "file" -Value "Host github.com `n`
+  AddKeysToAgent yes`n  Hostname github.com`n  IdentityFile $global:SSH_FILE" -Force > $null
+    }
+    elseif (-Not $(Select-String -Quiet -Pattern "Host github.com" -Path "$HOME\.ssh\config" 2> $null)) {
+        Add-Content -Path "$HOME\.ssh\config" `
+        -Value "Host github.com `n  AddKeysToAgent yes`n  Hostname github.com`n`  IdentityFile $global:SSH_FILE"
+    }
+    # Replace the IdentityHost line in ~/.ssh/config with the correct filename
+    else {
+        $info=$(Select-String -Context 0, 5 -Pattern "Host github.com" -Path "$HOME\.ssh\config")
+        $identity_file_line_num = $(Write-Output $info.context.PostContext | Select-String IdentityFile).lineNumber
+        $line_num = $info.lineNumber + $identity_file_line_num
+        $content = Get-Content "$(Split-Path $global:SSH_FILE -Parent)\config"
+        $content[$line_num - 1] = "        IdentityFile $global:SSH_FILE" 
+        $content | Set-Content "$(Split-Path $global:SSH_FILE -Parent)\config"
+    }
     
-    op read "op://Private/Operix Github SSH Key Passphrase/password" | Set-Clipboard
-    Write-Host "When prompted for the passphrase, simply paste"
-    Get-Service -Name ssh-agent | Set-Service -Startuptype Manual
+    $(op read "op://Private/Operix Github SSH Key Passphrase/password") | Set-Clipboard
+    Write-Host "When prompted for the passphrase, simply paste (by right-clicking)"
+    Get-Service -Name ssh-agent | Set-Service -Startuptype Automatic
     Invoke-Expression "ssh-agent -s"
     ssh-add "$global:SSH_FILE"
     
@@ -387,36 +436,35 @@ function New-SSHKeyGithub {
     if ($user_input -eq "n") {
         Write-Host "`n`nFollow the directions in the link which opens to import an SSH Key to 1Password"
         $substr_sshFile = $global:SSH_FILE.Substring($global:SSH_FILE.length - 24, 24)
-        Write-Host "1) Import $substr_sshFile into private key $esc[1m(without .pub)$esc[0m"
+        Write-Host "1) Import $substr_sshFile into private key $ESC[1m(without .pub)$ESC[0m"
         Write-Host "2) When prompted for the passphrase, simply paste"
-        Write-Host "3) $esc[1mPlease name the key 'Operix Github SSH Key' in 1Password$esc[0m"
-        Read-Host "Press [Enter/Return] to open link to see full instructions"
+        Write-Host "3) $ESC[1mPlease name the key 'Operix Github SSH Key' in 1Password$ESC[0m"
+        $null = Read-Host "Press [Enter/Return] to open link to see full instructions"
         Start-Process "https://developer.1password.com/docs/ssh/manage-k`
 eys/?utm_source=google&utm_medium=cpc&utm_campaign=18388341772&utm_content=&u`
 tm_term=&gclid=Cj0KCQjwmZejBhC_ARIsAGhCqnee_pNsWDWYhk1LVdXB9PCPnEZ_LF0OIY0iue`
 _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
         Start-Process -FilePath "$global:ONE_PASSWORD_BIN_PATH" -RedirectStandardOutput "NUL"
-        Read-Host "When finished, press [Enter/Return] to continue"
+        $null = Read-Host "When finished, press [Enter/Return] to continue"
     } else {
         Write-Host "`n`nFollow the directions on 1Password Desktop to update your SSH Key in 1Password"
         Write-Host "`nWhen prompted for the passphrase, simply paste"
-        Write-Host "1) Open your $esc[1m$global:SSH_KEY_NAME$esc[0m item in 1Password"
+        Write-Host "1) Open your $ESC[1m$global:SSH_KEY_NAME$ESC[0m item in 1Password"
         Write-Host "2) Click edit, then 'Replace Private Key', then 'Import a Key File' and select"
         $substr_sshFile = $global:SSH_FILE.Substring($global:SSH_FILE.length - 24, 24)
-        Write-Host "$substr_sshFile $esc[1m(without .pub)$esc[0m"
-        Read-Host "Press [Enter/Return] to open 1Password Desktop"
+        Write-Host "$substr_sshFile $ESC[1m(without .pub)$ESC[0m"
+        $null = Read-Host "Press [Enter/Return] to open 1Password Desktop"
         Start-Process -FilePath "$global:ONE_PASSWORD_BIN_PATH" -RedirectStandardOutput "NUL"
-        Read-Host "When finished, press [Enter/Return] to continue"
+        $null = Read-Host "When finished, press [Enter/Return] to continue"
     }
 
     $githubSSHKeyName = Read-Host "Enter a name for your SSH Key on Github"
-    gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key
     gh ssh-key add "$global:SSH_FILE.pub" -t "$githubSSHKeyName" --type authentication
 
     Write-Host "Now, configure SSO for new SSH Key on Github.com"
-    Read-Host "Press [Enter/Return] to open a link to Configure SSO w/ Operix on Github.com"
+    $null = Read-Host "Press [Enter/Return] to open a link to Configure SSO w/ Operix on Github.com"
     Start-Process "https://github.com/settings/keys"
-    Read-Host "Press [Enter/Return] when finished"
+    $null = Read-Host "Press [Enter/Return] when finished"
     Write-UserMessage "Finished setting up Github SSH Key"
     return $global:SUCCESS
 }
@@ -442,78 +490,89 @@ function Confirm-Prereqs() {
         the full path to 1Password.exe (script couldn't locate it)"
         $user_input = Read-Host "If not, please enter 'no' and install it at https://1password.com/downloads/windows/"
         if ("$user_input" -eq "no") {
-            Write-Error "Must have 1Password Desktop installed to run this script
-                   after install, follow directions at https://developer.1password.com/docs/cli/get-started#sign-in"
+            Write-Error "Must have 1Password Desktop installed to run this script`n. Install it here: https://1password.com/downloads/windows/"
             exit(1)
         } else {
-            Write-Host "Successfully found 1Password.exe"
+            Write-Host "Checking path entered for 1Password"
             $global:ONE_PASSWORD_BIN_PATH = "$user_input"
+        }
+    }
+
+    Invoke-Expression 'git --version > $null; $succeeded = $?' 2> $null
+    if (-Not $succeeded) {
+        $env:Path += ";C:\Program Files\Git\cmd"
+        Invoke-Expression 'git --version > $null; $succeeded = $?' 2> $null
+        if (-Not $succeeded) {
+            Write-Error "Error: Must have git bash installed. Install it here: https://git-scm.com/download/win"
+            exit(1)
+        } else {
+            Write-Host "Adding C:\Program Files\Git\cmd to PATH system environment variable for git"
+            [Environment]::SetEnvironmentVariable("Path", "$env:Path", [System.EnvironmentVariableTarget]::Machine)
         }
     }
 
     Invoke-Expression 'gpg --version > $null; $succeeded = $?' 2> $null
     if (-Not $succeeded) {
-        Write-Error "Must have gnupg installed to run this script.`n`
-        Please run 'choco install gnupg' or follow directions on https://gnupg.org/download/"
-        exit(1)
+        $env:Path += ";C:\Program Files\Git\usr\bin"
+        [Environment]::SetEnvironmentVariable("Path", "$env:Path", [System.EnvironmentVariableTarget]::Machine)
+        Write-Host "Adding C:\Program Files\Git\usr\bin to PATH system environment variable for gpg"
     }
 
-    Invoke-Expression 'git --version > $null; $succeeded = $?' 2> $null
-    if (-Not $succeeded) {
-        Write-Error "Error: Must have git installed and available on `$PATH."
-        "If git is not installed, install it here: https://git-scm.com/download/win"
-        "If git is installed but not in your path, put 'C:\Program Files\Git\bin\git.exe'"
-        "in your `$PATH environment variable in advanced system settings or follow"
-        "directions here https://linuxhint.com/add-git-to-path-windows/"
-        exit(1)
+    Write-Host "Please login to Github CLI, and reauthenticate even if already logged in"
+    Write-Host "Please ${ESC}[1mdo not${ESC}[0m generate a new SSH key to add to your Github account"
+    Write-Host "Select 'Skip' instead"
+    
+    gh auth login -p ssh -h github.com -s admin:public_key,admin:ssh_signing_key,admin:gpg_key -w
+    gh config set -h github.com git_protocol ssh
+
+    Write-Host "Signing in to 1Password CLI, please allow access, login, or configure if necessary"
+    $is_signed_in = Get-SignedInStatus
+    if ($is_signed_in -ne $global:SUCCESS) {
+        Invoke-SignIn
     }
 
-    Write-Host "All prerequisites are installed"
+    Write-UserMessage "Prerequisites satisfied"
 }
 
 function main() {
 
-    Confirm-Prereqs
-    Read-CommandLineArgs $args
-
     Write-UserMessage "Welcome to the key-rotating script"
-    Write-Host "Please login to Github CLI"
-    
-    gh auth login -p ssh
-    gh config set -h github.com git_protocol ssh
+    Confirm-Prereqs
 
+    $remove_SSHKeyGithub_result = Remove-SSHKeyGithub
+    if ($remove_SSHKeyGithub_result -eq $global:SUCCESS) {
+        $global:SUMMARY = $global:SUMMARY + "Successfully deleted SSH Key`n"
+    }
+    $new_SSHKeyGithub_result = New-SSHKeyGithub
+    if ($new_SSHKeyGithub_result -eq $global:SUCCESS) {
+        $global:SUMMARY = $global:SUMMARY + "Successfully created a new SSH Key`n"
+    }
+
+    $update_GPGKeyGithub_result = Update-GPGKeyGithub
+    if ($update_GPGKeyGithub_result -eq $global:SUCCESS) {
+        $global:SUMMARY = $global:SUMMARY + "Successfully renewed GPG Key`n"
+    } else {
+        Write-Host "Generating new GPG Key"
+        $global:GITHUB_EMAIL = Read-Host "Please enter your Github email"
+        $global:FIRST_NAME = Read-Host "`nPlease enter your first name"
+        $global:LAST_NAME = Read-Host "`nPlease enter your last name"
+        $new_GPGKeyGithub_result = New-GPGKeyGithub
+        if ($new_GPGKeyGithub_result -eq $global:SUCCESS) {
+            $global:SUMMARY = $global:SUMMARY + "Successfully created a GPG Key`n"
+        }
+    }
     
-    if ($global:S_FLAG) {
-        $remove_SSHKeyGithub_result = Remove-SSHKeyGithub
-        if ($remove_SSHKeyGithub_result -eq $global:SUCCESS) {
-            $global:SUMMARY = $global:SUMMARY + "Successfully deleted SSH Key`n"
-        }
-        $user_input = Read-UserDecision "Would you like to generate a new SSH Key? [y/n]"
-        if ($user_input -eq "y") {
-            if (New-SSHKeyGithub  -eq $global:SUCCESS) {
-                $global:SUMMARY = $global:SUMMARY + "Successfully created a new SSH Key`n"
-            }
-        }
-        
-    }
-    if ($global:G_FLAG) {
-        $remove_GPGKeyGithub_result = Remove-GPGKeyGithub
-        if ($remove_GPGKeyGithub_result -eq $global:SUCCESS) {
-            $global:SUMMARY = $global:SUMMARY + "Successfully deleted GPG Key`n"
-        }
-        $user_input = Read-UserDecision "Would you like to generate a new GPG Key? [y/n]"
-        if ($user_input -eq "y") {
-            if (New-GPGKeyGithub  -eq $global:SUCCESS) {
-                $global:SUMMARY = $global:SUMMARY + "Successfully created a new GPG Key`n"
-            }        
-        }
-    }
 
     Write-UserMessage "Summary"
     Write-Host "$global:SUMMARY"
-    Write-Host "Note: Any keys created must be rotated in 120 days, so on"
+    Write-Host "Note: The keys created must be rotated in 120 days, so on"
     (Get-Date).AddDays(120)
 }
 
-
-main $args
+if ($args.Length -ne 1) {
+    Write-Error "This script must be specified with 1 command line argument.`n$global:USAGE"
+    Exit
+} else {
+    $global:GITHUB_EMAIL = $args[0]
+    main
+}

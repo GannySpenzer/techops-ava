@@ -18,13 +18,12 @@ SSH_FILE="$HOME/.ssh/operix_github_id_ed25519"
 ONE_PASSWORD_PATH="/Applications/1Password.app"
 ESC="\033"
 
-
 exit_invalid() {
     echo -e "Usage: $0 [options]" 1>&2 
     echo -e "options:" 1>&2 
-    echo -e "  [ -a '< Github Username > < Github Email > < First Name > < Last Name >' ]" 1>&2 
+    echo -e "  [ -a '<Github Username> <Github Email> <First Name> <Last Name>' ]" 1>&2 
     echo -e "\t# Performs all setup (including SSH and GPG Key Generation)" 1>&2 
-    echo -e "  [ -r < Github Email > ]" 1>&2 
+    echo -e "  [ -r <Github Email> ]" 1>&2 
     echo -e "\t# Rotates SSH and GPG Keys" 1>&2
     echo -e "  [ -c ]" 1>&2 
     echo -e "\t# Clones all visible ifscore repos to your local computer" 1>&2
