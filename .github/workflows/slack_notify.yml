@@ -1,3 +1,4 @@
+name: Slack Notify
 on: 
     push:
         branches: main

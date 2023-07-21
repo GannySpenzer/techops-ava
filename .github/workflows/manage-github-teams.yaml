@@ -1,3 +1,4 @@
+name: Manage Github Teams
 on: 
     workflow_dispatch:
     push:
