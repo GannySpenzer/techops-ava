@@ -118,7 +118,7 @@ async function main() {
     readInput();
     convertDateStringsToDates();
     determineBucket();
-    determineRootDir();
+    determineRootAWSDir();
     const firstFile = await findFirstFile();
     await makeInitialDirectory();
     await downloadAttachments(firstFile);
@@ -238,11 +238,11 @@ function determineBucket() {
     }
 }
 
-function determineRootDir() {
+function determineRootAWSDir() {
     if (config.product == "300") {
-        config['rootDir'] = 'account_data';
+        config['rootAWSDir'] = 'account_data';
     } else {
-        config['rootDir'] = 'smb_account_data';
+        config['rootAWSDir'] = 'smb_account_data';
     }
 }
 
@@ -268,7 +268,7 @@ async function findFirstFile() {
             Bucket: config.bucket,
             EncodingType: "url",
             MaxKeys: 1,
-            Prefix: `${config.rootDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}${path.sep}${config.startMonth}${path.sep}${config.startDay}`
+            Prefix: `${config.rootAWSDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}${path.sep}${config.startMonth}${path.sep}${config.startDay}`
         };
         const command = new ListObjectsV2Command(listInput);
         response = await s3.send(command);
@@ -299,7 +299,7 @@ async function findStartYear() {
             Bucket: config.bucket,
             EncodingType: "url",
             MaxKeys: 1,
-            Prefix: `${config.rootDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}`
+            Prefix: `${config.rootAWSDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}`
         };
         const command = new ListObjectsV2Command(listInput);
         response = await s3.send(command);
