@@ -1,0 +1,12 @@
+---
+- name: create devops group
+  group:
+    name: devops
+    state: present
+
+- name: Allow 'devops' group to have passwordless sudo
+  lineinfile:
+    dest: /etc/sudoers
+    state: present
+    line: '%devops ALL=(ALL) NOPASSWD: ALL'
+    validate: 'visudo -cf %s'

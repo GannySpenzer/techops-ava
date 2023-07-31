@@ -1,0 +1,51 @@
+[devops_jump]
+devops-linux-jump ansible_host=10.1.4.217
+
+[prod-useast-seg-a]
+prod-useast-web-1-seg-a ansible_host=10.1.6.207
+prod-useast-web-2-seg-a ansible_host=10.1.6.238
+prod-useast-web-3-seg-a ansible_host=10.1.6.222
+prod-useast-web-4-seg-a ansible_host=10.1.5.14
+prod-useast-web-5-seg-a ansible_host=10.1.5.206
+prod-useast-web-6-seg-a ansible_host=10.1.5.220
+prod-useast-web-7-seg-a ansible_host=10.1.5.53
+prod-useast-web-8-seg-a ansible_host=10.1.6.111
+prod-useast-web-9-seg-a ansible_host=10.1.6.95
+prod-useast-web-10-seg-a ansible_host=10.1.5.21
+prod-useast-web-11-seg-a ansible_host=10.1.6.180
+prod-useast-web-12-seg-a ansible_host=10.1.5.88
+prod-useast-web-13-seg-a ansible_host=10.1.5.89
+prod-useast-web-14-seg-a ansible_host=10.1.6.18
+prod-useast-web-15-seg-a ansible_host=10.1.6.94
+prod-useast-web-16-seg-a ansible_host=10.1.5.101
+prod-useast-web-17-seg-a ansible_host=10.1.5.212
+prod-useast-web-18-seg-a ansible_host=10.1.6.220
+prod-useast-web-19-seg-a ansible_host=10.1.6.80
+prod-useast-web-20-seg-a ansible_host=10.1.6.161
+prod-useast-job-1-seg-a ansible_host=10.1.6.119
+prod-useast-job-2-seg-a ansible_host=10.1.6.24
+prod-useast-ssc-web-1-seg-a ansible_host=10.1.6.46
+prod-useast-mobile-1-seg-a ansible_host=10.1.6.142
+prod-useast-supporthub-1-seg-a ansible_host=10.1.6.63
+prod-useast-supporthub-2-seg-a ansible_host=10.1.5.43
+
+[prod-uswest-seg-a]
+prod-uswest-web-1-seg-a ansible_host=10.0.4.14
+prod-uswest-web-2-seg-a ansible_host=10.0.5.29
+prod-uswest-web-3-seg-a ansible_host=10.0.5.216
+prod-uswest-web-4-seg-a ansible_host=10.0.4.223
+prod-uswest-web-5-seg-a ansible_host=10.0.4.176
+prod-uswest-web-6-seg-a ansible_host=10.0.5.120
+prod-uswest-job-1-seg-a ansible_host=10.0.5.110
+prod-uswest-ssc-web-1-seg-a ansible_host=10.0.4.212
+prod-uswest-mobile-1-seg-a ansible_host=10.0.4.134
+
+[prod-apsoutheast-seg-a]
+prod-apsoutheast-web-1-seg-a ansible_host=10.0.4.187
+prod-apsoutheast-job-1-seg-a ansible_host=10.0.5.55
+
+
+[prod-useast-seg-b]
+prod-useast-web-1-seg-b ansible_host=10.1.5.232
+prod-useast-web-2-seg-b ansible_host=10.1.6.65
+prod-useast-job-1-seg-b ansible_host=10.1.5.254

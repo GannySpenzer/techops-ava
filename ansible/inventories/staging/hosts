@@ -1,0 +1,12 @@
+[stage-useast-seg-a]
+stage-useast-web-1-seg-b 10.1.6.113
+stage-useast-ssc-1-seg-a 10.1.6.141
+stage-useast-supporthub-seg-a 10.1.6.194
+
+[stage-useast-seg-b]
+stage-useast-web-1-seg-b 10.1.6.155
+
+[stage-apsoutheast-seg-a]
+stage-apsoutheast-web-1-seg-a 10.0.4.112
+stage-apsoutheast-ssc-seg-a 10.0.4.121
+
