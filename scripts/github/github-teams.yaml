@@ -7,7 +7,6 @@ users: &all-users
 - ambit-prajakta
 - ambit-prashant
 - ambit-pravin
-- ambitphp3
 - amzapatac
 - brunopas-globant
 - colbynh
@@ -32,6 +31,7 @@ users: &all-users
 - scrutinizer-auto-fixer
 - scrutinizer-notifier
 - shalkauskas
+- sindhu-jpn
 - suhas-dhar
 - travismoulton
 - tresperanze
