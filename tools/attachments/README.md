@@ -26,9 +26,14 @@ Options:
   -a, --askOptional         when the script is run, ask for input of optional parameters (filter, verbose, and start & finish dates)
   -h, --help                display help for command
 ```
-_Note: The script will prompt the user for the options not specified on the command line during runtime if they are not labeled `(optional)`, and will prompt for optional parameters if the `-a|--askOptional` flag is supplied on the command line._
+_Note: The script will prompt the user for the required options not specified on the command line during runtime, and will prompt for optional parameters if the `-a|--askOptional` flag is supplied on the command line._
 
-### Level
+Run the program with
+```
+./export-attachments.js [OPTIONS]
+```
+
+### -l | --level option
 - 0: All attachments appear in the same directory
 - 1: Attachments appear in folders by month (and year if applicable)
 - 2: Attachments appear in folders by month and day (and year if applicable)
