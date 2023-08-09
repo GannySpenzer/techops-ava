@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Load the SDK and any functions needed for JavaScript
 import { S3Client, ListObjectsV2Command, GetObjectCommand} from '@aws-sdk/client-s3';
 import promptSync from 'prompt-sync';
@@ -95,13 +96,13 @@ const program = new Command();
 program
   .version('1.0.0', '-v, --version')
   .usage('[OPTIONS]...')
-  .addOption(new Option('-e, --env <value>', 'environment (dev/stage/prod)').choices(['dev', 'stage', 'prod']))
-  .addOption(new Option('-p, --product <value>', 'product (100/300)').choices(['100', '300']))
+  .addOption(new Option('-e, --env <value>', 'environment').choices(['dev', 'stage', 'prod']))
+  .addOption(new Option('-p, --product <value>', 'product').choices(['100', '300']))
   .option('-i, --company-id <value>', 'account company id')
+  .option('-o, --output-file <file>', 'zip file output name')
+  .addOption(new Option('-l, --level <value>', 'group by level - higher number is more subdirectories').choices(['0', '1', '2']))
   .option('-s, --start-date <date>', '(optional) start date in the form MM-DD-YYYY')
   .option('-f, --finish-date <date>', '(optional) finish date in the form MM-DD-YYYY')
-  .option('-o, --output-file <file>', 'zip file output name')
-  .addOption(new Option('-l, --level <value>', 'group by level - higher number is more subdirectories (0/1/2)').choices(['0', '1', '2']))
   .option('-r, --regex <pattern>', "(optional) regex to export files by certain criteria (e.g., \".*.pdf\")")
   .addOption(new Option('-b, --verbose <level>', '(optional) level of verbosity in log messages (0 is most verbose, 5 is least)').default('2').choices(['0', '1', '2', '3', '4', '5']))
   .option('-a, --askOptional', 'when the script is run, ask for input of optional parameters (filter, verbose, and start & finish dates)')
