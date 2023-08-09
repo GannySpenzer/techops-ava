@@ -67,6 +67,38 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
+        - pattern: sega_master3
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
         - pattern: uat
           allowsDeletions: false
           allowsForcePushes: false
@@ -326,6 +358,36 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
+        - pattern: sega_master3
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
         - pattern: uat
           allowsDeletions: false
           allowsForcePushes: false
@@ -485,6 +547,36 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
+        - pattern: sega_master3
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
         - pattern: uat_hotfix
           allowsDeletions: false
           allowsForcePushes: false
@@ -579,6 +671,37 @@ repo:
     branchProtectionRules:
       nodes:
         - pattern: master*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: sega_master3
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -735,6 +858,36 @@ repo:
     branchProtectionRules:
       nodes:
         - pattern: master*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: sega_master3
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -1017,6 +1170,36 @@ repo:
     branchProtectionRules:
       nodes:
         - pattern: master*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: sega_master3
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
