@@ -23,7 +23,7 @@ Options:
   -f, --finish-date <date>  (optional) finish date in the form MM-DD-YYYY
   -r, --regex <pattern>     (optional) regex to export files by certain criteria (e.g., ".*.pdf")
   -b, --verbose <level>     (optional) level of verbosity in log messages (0 is most verbose, 5 is least) (choices: "0", "1", "2", "3", "4", "5", default: "2")
-  -a, --askOptional         when the script is run, ask for input of optional parameters (filter, verbose, and start & finish dates)
+  -a, --askOptional         when the script is run, ask for input of optional parameters (start & finish dates, regex, and verbose)
   -h, --help                display help for command
 ```
 _Note: The script will prompt the user for the required options not specified on the command line during runtime, and will prompt for optional parameters if the `-a|--askOptional` flag is supplied on the command line._

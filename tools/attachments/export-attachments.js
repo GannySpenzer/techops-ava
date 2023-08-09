@@ -105,7 +105,7 @@ program
   .option('-f, --finish-date <date>', '(optional) finish date in the form MM-DD-YYYY')
   .option('-r, --regex <pattern>', "(optional) regex to export files by certain criteria (e.g., \".*.pdf\")")
   .addOption(new Option('-b, --verbose <level>', '(optional) level of verbosity in log messages (0 is most verbose, 5 is least)').default('2').choices(['0', '1', '2', '3', '4', '5']))
-  .option('-a, --askOptional', 'when the script is run, ask for input of optional parameters (filter, verbose, and start & finish dates)')
+  .option('-a, --askOptional', 'when the script is run, ask for input of optional parameters (start & finish dates, regex, and verbose)')
   .parse(process.argv)
   .showHelpAfterError();
 var config = program.opts();
