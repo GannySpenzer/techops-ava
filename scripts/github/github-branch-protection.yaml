@@ -1444,7 +1444,8 @@ repo:
           requireLastPushApproval: false
           requiredApprovingReviewCount: null
           requiredDeploymentEnvironments: []
-          requiredStatusCheckContexts: []
+          requiredStatusCheckContexts:
+            - Compile and Lint
           requiresApprovingReviews: false
           requiresCodeOwnerReviews: false
           requiresCommitSignatures: true
