@@ -296,7 +296,7 @@ repo:
   - name: Tech-Tool-SaaS-SMB
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -455,7 +455,7 @@ repo:
   - name: ifs-support-portal
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -578,7 +578,7 @@ repo:
   - name: Tech-Tool-SaaS
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -734,7 +734,7 @@ repo:
   - name: SSC
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
@@ -1016,7 +1016,7 @@ repo:
   - name: SSC-SMB
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: false
