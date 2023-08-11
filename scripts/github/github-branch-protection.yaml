@@ -1785,4 +1785,71 @@ repo:
       nodes: []
   - name: devops-test
     branchProtectionRules:
-      nodes: []
+      nodes: 
+        - pattern: main
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: nvacheishvili
+          dismissesStaleReviews: false
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: alpha[0-9]*
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: nvacheishvili
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: false
+          reviewDismissalAllowances:
+            nodes: []
