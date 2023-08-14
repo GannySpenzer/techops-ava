@@ -53,6 +53,7 @@ You must have installed
 - 1Password CLI - install with `brew install --cask 1password-cli`
 - 1Password Desktop - install with `brew install --cask 1password`
 - GNUPG - install with `brew install gnupg`
+- Pinentry-Mac - install with `brew install pinentry-mac`
 
 If any of these software are not installed, the script will prompt you to install them
 
