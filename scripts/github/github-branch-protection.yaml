@@ -1612,7 +1612,7 @@ repo:
       nodes:
         - pattern: main
           allowsDeletions: false
-          allowsForcePushes: true
+          allowsForcePushes: false
           blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
@@ -1624,13 +1624,13 @@ repo:
           lockBranch: false
           pushAllowances:
             nodes: []
-          requireLastPushApproval: false
-          requiredApprovingReviewCount: null
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
           requiredDeploymentEnvironments: []
           requiredStatusCheckContexts:
             - Compile and Lint
-          requiresApprovingReviews: false
-          requiresCodeOwnerReviews: false
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
           requiresCommitSignatures: true
           requiresConversationResolution: false
           requiresDeployments: false
