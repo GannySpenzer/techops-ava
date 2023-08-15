@@ -28,7 +28,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -63,7 +63,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -95,7 +95,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -127,7 +127,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -159,7 +159,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -189,7 +189,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -219,7 +219,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -252,7 +252,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -285,7 +285,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -315,7 +315,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -351,7 +351,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -381,7 +381,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -411,7 +411,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -441,7 +441,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -471,7 +471,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -507,7 +507,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -537,7 +537,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -567,7 +567,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -597,7 +597,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -627,7 +627,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -661,7 +661,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -692,7 +692,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -723,7 +723,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -754,7 +754,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -784,7 +784,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -814,7 +814,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -850,7 +850,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -883,7 +883,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -913,7 +913,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -943,7 +943,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -973,7 +973,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1003,7 +1003,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1039,7 +1039,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1069,7 +1069,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1099,7 +1099,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1129,7 +1129,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1159,7 +1159,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1195,7 +1195,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1225,7 +1225,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1255,7 +1255,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1285,7 +1285,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1315,7 +1315,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1348,7 +1348,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1378,7 +1378,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1414,7 +1414,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1444,7 +1444,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1477,7 +1477,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1510,7 +1510,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1540,7 +1540,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1573,7 +1573,7 @@ repo:
           requiresLinearHistory: true
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1603,7 +1603,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1637,7 +1637,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1673,7 +1673,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1703,7 +1703,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1739,7 +1739,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1773,7 +1773,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1815,7 +1815,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
