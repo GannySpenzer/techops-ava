@@ -2,10 +2,10 @@ repo:
   - name: IFS-QA-API-Framework
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -38,7 +38,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -67,10 +67,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -99,10 +99,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -131,10 +131,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -163,10 +163,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: SprintDev*
+        - : SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -193,10 +193,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: plan_c
+        - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -226,10 +226,10 @@ repo:
   - name: IFS-QA-UI-Framework
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -259,10 +259,10 @@ repo:
   - name: ifs-client-beacon
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -292,7 +292,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -331,7 +331,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -358,10 +358,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -388,10 +388,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -418,10 +418,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -451,7 +451,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -481,10 +481,10 @@ repo:
   - name: techops
     branchProtectionRules:
       nodes:
-        - pattern: main
+        - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -520,7 +520,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -547,10 +547,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -577,10 +577,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -607,10 +607,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -640,7 +640,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -673,7 +673,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -701,10 +701,10 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -732,10 +732,10 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -763,10 +763,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -797,7 +797,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -824,10 +824,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: plan_c
+        - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -860,7 +860,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -887,10 +887,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -917,10 +917,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -947,10 +947,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -980,7 +980,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1013,10 +1013,10 @@ repo:
   - name: IFS-Mobile-TechTool
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1043,10 +1043,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1073,10 +1073,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1103,10 +1103,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sage
+        - pattern: sage*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1136,7 +1136,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1172,7 +1172,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1199,10 +1199,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: sega_master3
+        - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1229,10 +1229,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat
+        - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1259,10 +1259,10 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - pattern: uat_hotfix
+        - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1292,7 +1292,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1322,10 +1322,10 @@ repo:
   - name: IFS-QA-Automation-300
     branchProtectionRules:
       nodes:
-        - pattern: qa-uat
+        - pattern: qa-uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1352,10 +1352,10 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1388,10 +1388,10 @@ repo:
   - name: IFS-UI-App
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1418,10 +1418,10 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-        - pattern: intacct_fixes
+        - pattern: intacct_fixes*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1451,10 +1451,10 @@ repo:
   - name: Automation-E2E
     branchProtectionRules:
       nodes:
-        - pattern: main
+        - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1484,10 +1484,10 @@ repo:
   - name: ifs-devops-cdk
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1517,7 +1517,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1547,10 +1547,10 @@ repo:
   - name: IFS-UI-Library
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1577,10 +1577,10 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-        - pattern: 2022-Q2
+        - pattern: 2022-Q2*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1610,10 +1610,10 @@ repo:
   - name: React-Web-UI
     branchProtectionRules:
       nodes:
-        - pattern: main
+        - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1647,10 +1647,10 @@ repo:
   - name: ifs-devops-portal
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1680,7 +1680,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1710,10 +1710,10 @@ repo:
   - name: MobileApp
     branchProtectionRules:
       nodes:
-        - pattern: master
+        - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1746,7 +1746,7 @@ repo:
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1786,10 +1786,10 @@ repo:
   - name: devops-test
     branchProtectionRules:
       nodes: 
-        - pattern: main
+        - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1822,7 +1822,7 @@ repo:
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: false
+          blocksCreations: true
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
