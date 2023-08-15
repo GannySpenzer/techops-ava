@@ -163,7 +163,7 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-        - : SprintDev*
+        - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
           blocksCreations: true
@@ -319,9 +319,6 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-  - name: devops-actions
-    branchProtectionRules:
-      nodes: []
   - name: db-deploy-fe
     branchProtectionRules:
       nodes: []
@@ -478,42 +475,9 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
-  - name: techops
+  - name: devops-actions
     branchProtectionRules:
-      nodes:
-        - pattern: main*
-          allowsDeletions: false
-          allowsForcePushes: true
-          blocksCreations: true
-          bypassForcePushAllowances:
-            nodes: []
-          bypassPullRequestAllowances:
-            nodes:
-              - actor:
-                  __typename: User
-                  login: colbynh
-          dismissesStaleReviews: true
-          isAdminEnforced: false
-          lockAllowsFetchAndMerge: false
-          lockBranch: false
-          pushAllowances:
-            nodes: []
-          requireLastPushApproval: true
-          requiredApprovingReviewCount: 1
-          requiredDeploymentEnvironments: []
-          requiredStatusCheckContexts: []
-          requiresApprovingReviews: true
-          requiresCodeOwnerReviews: true
-          requiresCommitSignatures: true
-          requiresConversationResolution: false
-          requiresDeployments: false
-          requiresLinearHistory: false
-          requiresStatusChecks: true
-          requiresStrictStatusChecks: true
-          restrictsPushes: false
-          restrictsReviewDismissals: true
-          reviewDismissalAllowances:
-            nodes: []
+      nodes: []
   - name: ifs-support-portal
     branchProtectionRules:
       nodes:
@@ -845,6 +809,42 @@ repo:
           requiresApprovingReviews: true
           requiresCodeOwnerReviews: false
           requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+  - name: techops
+    branchProtectionRules:
+      nodes:
+        - pattern: main*
+          allowsDeletions: false
+          allowsForcePushes: true
+          blocksCreations: true
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes:
+              - actor:
+                  __typename: User
+                  login: colbynh
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
           requiresConversationResolution: false
           requiresDeployments: false
           requiresLinearHistory: false
@@ -1777,15 +1777,15 @@ repo:
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
-  - name: Operix-DevOps
+  - name: Automation-JMeter
     branchProtectionRules:
       nodes: []
-  - name: Automation-JMeter
+  - name: Operix-DevOps
     branchProtectionRules:
       nodes: []
   - name: devops-test
     branchProtectionRules:
-      nodes: 
+      nodes:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
@@ -1839,8 +1839,7 @@ repo:
           requireLastPushApproval: true
           requiredApprovingReviewCount: 1
           requiredDeploymentEnvironments: []
-          requiredStatusCheckContexts:
-            - Test
+          requiredStatusCheckContexts: []
           requiresApprovingReviews: true
           requiresCodeOwnerReviews: true
           requiresCommitSignatures: true
@@ -1849,7 +1848,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: false
+          restrictsPushes: true
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
