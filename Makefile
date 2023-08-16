@@ -26,7 +26,7 @@ build_alpine:
 					--build-arg ALPINE_VERSION=${ALPINE_VERSION} \
 	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
 					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
-					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION}  \
+					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
 					--build-arg PYTHON_VERSION=${PYTHON_VERSION} \
 					-t ${DOCKER_IMAGE_NAME}
 
@@ -36,7 +36,7 @@ build_ubuntu:
 					--build-arg UBUNTU_VERSION=${UBUNTU_VERSION} \
 	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
 					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
-					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION}  \
+					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
 					-t ${DOCKER_IMAGE_NAME}
 
 ## Builds default docker image (ubuntu)

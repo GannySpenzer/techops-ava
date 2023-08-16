@@ -26,3 +26,8 @@ ARG ATMOS_VERSION
 RUN curl -1sLf 'https://dl.cloudsmith.io/public/cloudposse/packages/cfg/setup/bash.deb.sh' | bash
 RUN apt-get install atmos="${ATMOS_VERSION}-*"
 
+# install yq
+RUN wget "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_arm64" -O /usr/bin/yq
+RUN chmod +x /usr/bin/yq
+
+COPY ./scripts ./scripts
