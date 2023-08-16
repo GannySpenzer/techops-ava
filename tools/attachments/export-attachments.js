@@ -127,7 +127,7 @@ async function main() {
     await downloadAttachments(firstFile);
     await zipAttachments();
     await cleanUpFiles();
-    logMessageWithStars(`Finished Zipping. Zip is named: ${path.join(`${process.env.HOME}, ${config.outputFile}`)}`);
+    logMessageWithStars(`Finished Zipping. Zip is named: ${path.join(`${process.env.HOME}`, `${config.outputFile}`)}`);
     console.log("Note: All files downloaded (not inside of the zip) have been deleted.");
 }
   
