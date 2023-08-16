@@ -5,7 +5,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -28,7 +28,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -38,7 +38,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -63,14 +63,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -95,14 +95,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -127,14 +127,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -159,14 +159,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -189,14 +189,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -219,7 +219,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -229,7 +229,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -252,7 +252,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -262,7 +262,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -285,14 +285,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -315,7 +315,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -328,7 +328,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -351,14 +351,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -381,14 +381,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -411,14 +411,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -441,14 +441,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -471,7 +471,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -484,7 +484,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -507,14 +507,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -537,14 +537,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -567,14 +567,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -597,14 +597,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -627,7 +627,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -637,7 +637,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -661,14 +661,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -692,14 +692,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -723,14 +723,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -754,14 +754,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -784,14 +784,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -814,7 +814,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -824,7 +824,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -850,7 +850,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -860,7 +860,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -883,14 +883,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -913,14 +913,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -943,14 +943,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -973,14 +973,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1003,7 +1003,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1016,7 +1016,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1039,14 +1039,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1069,14 +1069,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1099,14 +1099,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sage*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1129,14 +1129,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1159,7 +1159,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1172,7 +1172,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1195,14 +1195,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1225,14 +1225,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1255,14 +1255,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1285,14 +1285,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1315,7 +1315,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1325,7 +1325,7 @@ repo:
         - pattern: qa-uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1348,14 +1348,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1378,7 +1378,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1391,7 +1391,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1414,14 +1414,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: intacct_fixes*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1444,7 +1444,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1454,7 +1454,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1477,7 +1477,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1487,7 +1487,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1510,14 +1510,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1540,7 +1540,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1550,7 +1550,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1573,14 +1573,14 @@ repo:
           requiresLinearHistory: true
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: 2022-Q2*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1603,7 +1603,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1613,7 +1613,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1637,7 +1637,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1650,7 +1650,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1673,14 +1673,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1703,7 +1703,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
@@ -1713,7 +1713,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1739,14 +1739,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1773,7 +1773,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
@@ -1789,7 +1789,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1815,14 +1815,14 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1848,7 +1848,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
