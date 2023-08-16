@@ -1,0 +1,7 @@
+# Standards: 0.11
+---
+
+- name: Restart sshd
+  service:
+    name: sshd
+    state: restarted

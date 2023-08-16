@@ -1,0 +1,7 @@
+--- # This playbook will add users listed in roles/users/vars/mail.yaml
+- hosts: all
+  become: yes
+  become_method: sudo
+  connection: ssh
+  roles:
+    - { role: add-users }
