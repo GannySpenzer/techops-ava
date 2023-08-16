@@ -1,5 +1,7 @@
-#!/bin/bash
-
+#!/usr/bin/env bash
+set -o nounset
+set -o errexit
+set -o pipefail
 ################################################################################
 #                               setup.sh                                       #
 # Author: Sam Hecht                                                            #
@@ -32,26 +34,24 @@ exit_invalid() {
 
 handle_command_line() {
     while getopts ":a:r:c" options; do
-
         case "${options}" in
             a)
                 FLAGS+=a
                 local optargArr=()
-                read -r -a optargArr -d '' <<< "$OPTARG"
+                IFS=';' read -r -a optargArr <<< "$(echo "$OPTARG" | tr ' ' ';' | sed 's+$;++g')"
+                if [[ ${#optargArr[@]} -ne 4 ]]; then
+                    echo "Error: -a flag needs 4 arguments" 1>&2
+                    exit_invalid
+                fi
                 GITHUB_USERNAME=${optargArr[0]}
                 GITHUB_EMAIL=${optargArr[1]}
                 FIRST_NAME=${optargArr[2]}
                 LAST_NAME=${optargArr[3]}
-                extra=${optargArr[4]}
-                if [[ "$LAST_NAME" == "" || "$extra" != "" ]]; then
-                    echo "Error: -a flag needs 4 arguments" 1>&2
-                    exit_invalid
-                fi
                 ;;
             r)
                 FLAGS+=r
                 GITHUB_EMAIL=$OPTARG
-                if [[ "${OPTNAME}" == ":" ]]; then
+                if [[ "$OPTARG" == *" "* || "$OPTARG" == "" ]]; then
                     echo "Error: -r flag needs 1 argument" 1>&2
                     exit_invalid
                 fi
@@ -65,7 +65,6 @@ handle_command_line() {
                 ;;
         esac
     done
-
     if [[ "$FLAGS" == "" ]]; then
         echo "Error: No options supplied, must supply some options" 1>&2
         exit_invalid
@@ -90,13 +89,15 @@ clone_repos() {
     user_log_message "Cloning all visible repos to location: $HOME/code/operix/<repo>"
     IFS=';' read -r -a REPO_ARR <<< "$(gh repo list ifscore --json name -q '.[].name' | tr '\n' ';' | sed 's+;$++g')"
     mkdir -p "$HOME/code/operix"
-    for repo in "${REPO_ARR[@]}"
-    do
-        echo " - Cloning $repo"
-        gh repo clone "ifscore/$repo" "$HOME/code/operix/$repo" 2> /dev/null ||
-        echo "   - Error: Unable to clone. $HOME/code/operix/$repo folder already exists" 1>&2
+    if [[ ${#REPO_ARR[@]} -ne 0 ]]; then
+        for repo in "${REPO_ARR[@]}"
+        do
+            echo " - Cloning $repo"
+            gh repo clone "ifscore/$repo" "$HOME/code/operix/$repo" 2> /dev/null ||
+            echo "   - Error: Unable to clone. $HOME/code/operix/$repo folder already exists" 1>&2
 
-    done
+        done
+    fi
     user_log_message "Finished cloning all visible repos"
 }
 
@@ -104,9 +105,9 @@ begin_automatic_installs() {
 
     user_log_message "Beginning Automatic Installations"
 
-    (NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL \
+    (_="$(NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL \
     https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" \
-    >& /dev/null; user_log_message "Installed XCode Command Line Tools and Homebrew";
+    >& /dev/null)"; user_log_message "Installed XCode Command Line Tools and Homebrew";
 
     echo -e "\neval \"\$(/opt/homebrew/bin/brew shellenv)\"" >> "$HOME/.zprofile";
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -124,7 +125,7 @@ begin_automatic_installs() {
 finish_automatic_installs() {
 
 cat > "$HOME/__final_installs__.sh" << EOF
-#!/bin/bash
+#!/usr/bin/env bash
 echo " Beginning final installations... "
 
 PASSWORD=\$1
@@ -149,6 +150,10 @@ echo -e "\nGPG_TTY=\\\$(tty)\nexport GPG_TTY" >> "\$HOME/.zshrc"
 brew install gnupg >& /dev/null &&
 echo " Successfully installed GNU Privacy Guard (for GPG Key Generation)" ||
 echo " Failed to install GNU Privacy Guard (for GPG Key Generation), rerun 'brew install gnupg'"
+
+brew install pinentry-mac >& /dev/null &&
+echo " Successfully installed pinentry-mac (for GPG passphrase keychain storage)" ||
+echo " Failed to install pinentry-mac (for GPG passphrase keychain storage), rerun 'brew install pinentry-mac'"
 
 brew install --cask google-chrome &> /dev/null &&
 echo " Successfully installed Google Chrome " || 
@@ -229,6 +234,7 @@ optional_installs() {
     if [[ "$INPUT" == "y" ]]; then
         echo "Installing..."
         brew install --cask visual-studio-code >& /dev/null
+        mkdir -p "$HOME/Library/Application Support/Code/User"
         echo -e "{\n    \"git.enableCommitSigning\": true\n}" >> "$HOME/Library/Application Support/Code/User/settings.json"
         OPTIONAL_SOFTWARE+=("VSCode")
         echo "Installed"
@@ -294,11 +300,13 @@ print_summary() {
         echo "XCode-Command Line Tools, Homebrew, Terraform, Atmos, Docker Desktop,"
         echo "AWS CLI, Git, Github CLI, OpenVPN, Slack Desktop, Google Chrome, "
         echo "DisplayLink Manager, Github Actions, Microsoft Remote Desktop,"
-        echo -n "1Password Desktop & CLI, "
-        for software in "${OPTIONAL_SOFTWARE[@]}"
-        do
-            echo -n "$software, "
-        done
+        echo -n "1Password Desktop & CLI, Pinentry-Mac, "
+        if [[ ${#OPTIONAL_SOFTWARE[@]} -gt 0 ]]; then
+            for software in "${OPTIONAL_SOFTWARE[@]}"
+            do
+                echo -n "$software, "
+            done
+        fi
         echo -e "and no other software.\n"
         echo "Other items setup:"
         echo "1Password CLI, Homebrew, Github CLI, and"
@@ -385,7 +393,7 @@ initial_manual_installs() {
     read -r _
 
 
-    user_log_message "Complete steps 1 and 2 to configure 1Password CLI from the link which opens"
+    user_log_message "Complete step 1 to configure 1Password CLI from the link which opens"
     echo -e "Press [Enter/Return] to open the instructions and 1Password Desktop:"
     read -r _
     browser_open_link https://developer.1password.com/docs/cli/app-integration/
@@ -428,7 +436,7 @@ delete_ssh_key_github() {
     
     local publicKeyArr
     publicKeyArr=()
-    read -r -a publicKeyArr -d '' <<< "${PUBLIC_KEY}"
+    IFS=';' read -r -a publicKeyArr <<< "$(echo "$PUBLIC_KEY" | tr ' ' ';' | sed 's+;$++g')"
     PUBLIC_KEY=${publicKeyArr[1]}
     
     local count
@@ -437,7 +445,7 @@ delete_ssh_key_github() {
     count=0
     sshKeyOutput=$(gh ssh-key list)
     sshKeyOutputArr=()
-    read -r -a sshKeyOutputArr -d '' <<< "$sshKeyOutput"
+    IFS=';' read -r -a sshKeyOutputArr <<< "$(echo "$sshKeyOutput" | tr ' ' ';' | tr '\n' ';' | tr '\t' ';' | sed 's+;$++g')"
     local sshKeyID
     for word in "${sshKeyOutputArr[@]}"
     do
@@ -573,6 +581,12 @@ renew_gpg_key_github() {
 
     user_log_message "Renewing expired GPG Key"
 
+    if ! grep -q "pinentry-program /opt/homebrew/bin/pinentry-mac" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
+        echo "pinentry-program /opt/homebrew/bin/pinentry-mac" >> "$HOME/.gnupg/gpg-agent.conf"
+        gpg-connect-agent reloadagent /bye >& /dev/null
+    fi
+
+
     if ! grep -q "export GPG_TTY" "$HOME/.zshrc"; then
         if ! grep -q "export GPG_TTY" "$HOME/.zprofile"; then
             touch "$HOME/.zshrc"
@@ -643,7 +657,8 @@ renew_gpg_key_github() {
     }
     rm "$HOME/__gpg_exported__.txt" 
     
-    echo "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    echo "When ready, press [Enter/Return], check 'Save in Keychain', then paste to enter"
+    echo "your GPG Key Passphrase"
     read -r _
     op read -n "op://Private/Operix Github GPG Key Passphrase/password" | pbcopy
     GPG_TTY=$(tty)
@@ -701,6 +716,11 @@ EOF
 
     get_gpg_key_info
 
+    if ! grep -q "pinentry-program /opt/homebrew/bin/pinentry-mac" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
+        echo "pinentry-program /opt/homebrew/bin/pinentry-mac" >> "$HOME/.gnupg/gpg-agent.conf"
+        gpg-connect-agent reloadagent /bye >& /dev/null
+    fi
+
     gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$GPG_KEY_ID" 2>&1 /dev/null
 
     if [[ "$FLAGS" == *"a"* ]]; then
@@ -714,7 +734,8 @@ EOF
     git config --global tag.gpgsign true
     git config --global user.signingkey "$GPG_KEY_ID"
     
-    echo "When ready, press [Enter/Return] and then paste to enter your GPG Key Passphrase"
+    echo "When ready, press [Enter/Return], check 'Save in Keychain', then paste to enter"
+    echo "your GPG Key Passphrase"
     read -r _
     op read -n "op://Private/Operix Github GPG Key Passphrase/password" | pbcopy
     GPG_TTY=$(tty)
@@ -781,6 +802,12 @@ check_prereqs() {
     if ! gpg --version >& /dev/null; then
         echo "Error: GPG may not be installed. Please install GPG with"
         echo "'brew install gnupg'";
+        exit_invalid
+    fi
+
+    if ! pinentry-mac --version >& /dev/null; then
+        echo "Error: Pinentry-mac may not be installed. Please install pinentry-mac with"
+        echo "'brew install pinentry-mac'"
         exit_invalid
     fi
 

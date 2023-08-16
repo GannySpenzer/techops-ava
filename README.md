@@ -20,7 +20,7 @@ When running this script with `-a`, _**do not close the terminal window it is ru
 ### Results
 After running this script with the `-a` flag, the software installed will be:
 
-XCode-Command Line Tools, Homebrew, Terraform, Atmos, Docker Desktop, AWS CLI, Git, Github CLI, OpenVPN, Slack Desktop, Google Chrome, DisplayLink Manager, Github Actions, Microsoft Remote Desktop, 1Password Desktop & CLI, and *optionally* VSCode, ZSH, JetBrains Toolbox, iTerm2, Sublime Text, and Firefox.
+XCode-Command Line Tools, Homebrew, Terraform, Atmos, Docker Desktop, AWS CLI, Git, Github CLI, OpenVPN, Slack Desktop, Google Chrome, DisplayLink Manager, Github Actions, Microsoft Remote Desktop, 1Password Desktop & CLI, Pinentry-Mac and *optionally* VSCode, ZSH, JetBrains Toolbox, iTerm2, Sublime Text, and Firefox.
 
 Additionally, passphrases for SSH and GPG keys will be placed in 1Password.
 
@@ -53,6 +53,7 @@ You must have installed
 - 1Password CLI - install with `brew install --cask 1password-cli`
 - 1Password Desktop - install with `brew install --cask 1password`
 - GNUPG - install with `brew install gnupg`
+- Pinentry-Mac - install with `brew install pinentry-mac`
 
 If any of these software are not installed, the script will prompt you to install them
 
