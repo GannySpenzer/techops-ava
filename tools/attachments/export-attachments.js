@@ -8,6 +8,7 @@ import { exit } from 'process';
 import fs from 'fs/promises';
 import fse from 'fs-extra/esm'
 import { zip } from 'zip-a-folder';
+import { homedir } from 'os';
 
 export const DATE_OFFSET_INDEX = 4;
 export const MONTH_OFFSET_INDEX = 5;
@@ -126,7 +127,7 @@ async function main() {
     await downloadAttachments(firstFile);
     await zipAttachments();
     await cleanUpFiles();
-    logMessageWithStars(`Finished Zipping. Zip is named: ${path.join(`${process.env.HOME}`, `${config.outputFile}`)}`);
+    logMessageWithStars(`Finished Zipping. Zip is named: ${path.join(`${homedir()}`, `${config.outputFile}`)}`);
     console.log("Note: All files downloaded (not inside of the zip) have been deleted.");
 }
   
@@ -326,7 +327,7 @@ function parseStartDateInfo() {
 
 async function makeInitialDirectory() {
     try {
-        config.base_dir = await fs.mkdtemp(path.join(`${process.env.HOME}`, `s3DownloadsFolder-`));
+        config.base_dir = await fs.mkdtemp(path.join(`${homedir()}`, `s3DownloadsFolder-`));
     } catch(err) {
         if (err.code !== 'EEXIST') {
             await cleanUpFiles();
@@ -408,7 +409,7 @@ async function downloadFile(fileToDownload, numFilesDownloaded) {
 }
 
 async function putFilesInYearDirs(year) {
-    const temp_dirname = await fs.mkdtemp(path.join(`${process.env.HOME}`, `${year}-`));
+    const temp_dirname = await fs.mkdtemp(path.join(`${homedir()}`, `${year}-`));
     await fs.rmdir(temp_dirname);
     await fs.rename(config.base_dir, temp_dirname);
     await makeInitialDirectory();
@@ -429,7 +430,7 @@ async function makeNecessaryDirectories(filename) {
 
 async function zipAttachments() {
     try {
-        await zip(config.base_dir, path.join(`${process.env.HOME}`, `${config.outputFile}`));
+        await zip(config.base_dir, path.join(`${homedir()}`, `${config.outputFile}`));
     } catch(err) {
         console.log(`Unable to zip folder: ${config.base_dir}`);
         await cleanUpFiles();
