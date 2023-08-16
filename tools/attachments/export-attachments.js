@@ -29,11 +29,11 @@ process.on("SIGINT", async () => {
 class FileToDownload {
     constructor(filepath, regex) {
         this.filepath = decodeURIComponent(filepath.replaceAll("+", " "));
-        this.filepathArr = this.filepath.split(`${path.sep}`);
+        this.filepathArr = this.filepath.split(`${path.posix.sep}`);
         this.date = this.filepathArr[this.filepathArr.length - DATE_OFFSET_INDEX];
         this.month = this.filepathArr[this.filepathArr.length - MONTH_OFFSET_INDEX];
         this.year = this.filepathArr[this.filepathArr.length - YEAR_OFFSET_INDEX];
-        this.dateObj = new Date(`${this.month}${path.sep}${this.date}${path.sep}${this.year}`);
+        this.dateObj = new Date(`${this.month}/${this.date}/${this.year}`);
         this.isValidDate = this.dateObj.toString() != "Invalid Date";
         this.regex = new RegExp(regex);
     }
@@ -77,17 +77,17 @@ class FileToDownload {
     getFilename(level, isMultipleYears) {
         var filename = "";
         if (level != "0" && isMultipleYears) {
-            filename += `${this.year}${path.sep}`;
+            filename += path.join(`${this.year}`);
         }
         switch(level) {
             case "0":
-                filename += path.basename(this.filepath);
+                filename = path.basename(this.filepath);
                 break;
             case "1":
-                filename += `${this.month}${path.sep}${path.basename(this.filepath)}`;
+                filename = path.join(filename, `${this.month}`, `${path.basename(this.filepath)}`);
                 break;
             case "2":
-                filename += `${this.month}${path.sep}${this.date}${path.sep}${path.basename(this.filepath)}`;
+                filename = path.join(filename, `${this.month}`, `${this.date}`, `${path.basename(this.filepath)}`);
                 break;
         }
         return filename;
@@ -127,7 +127,7 @@ async function main() {
     await downloadAttachments(firstFile);
     await zipAttachments();
     await cleanUpFiles();
-    logMessageWithStars(`Finished Zipping. Zip is named: ${process.env.HOME}${path.sep}${config.outputFile}`);
+    logMessageWithStars(`Finished Zipping. Zip is named: ${path.join(`${process.env.HOME}, ${config.outputFile}`)}`);
     console.log("Note: All files downloaded (not inside of the zip) have been deleted.");
 }
   
@@ -271,7 +271,7 @@ async function findFirstFile() {
             Bucket: config.bucket,
             EncodingType: "url",
             MaxKeys: 1,
-            Prefix: `${config.rootAWSDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}${path.sep}${config.startMonth}${path.sep}${config.startDay}`
+            Prefix: path.posix.join(`${config.rootAWSDir}`, `${config.companyId}`, `content`, `${config.startYear}`, `${config.startMonth}`, `${config.startDay}`)
         };
         const command = new ListObjectsV2Command(listInput);
         response = await s3.send(command);
@@ -302,7 +302,7 @@ async function findStartYear() {
             Bucket: config.bucket,
             EncodingType: "url",
             MaxKeys: 1,
-            Prefix: `${config.rootAWSDir}${path.sep}${config.companyId}${path.sep}content${path.sep}${config.startYear}`
+            Prefix: path.posix.join(`${config.rootAWSDir}`, `${config.companyId}`, `content`, `${config.startYear}`)
         };
         const command = new ListObjectsV2Command(listInput);
         response = await s3.send(command);
@@ -327,7 +327,7 @@ function parseStartDateInfo() {
 
 async function makeInitialDirectory() {
     try {
-        config.base_dir = await fs.mkdtemp(`${process.env.HOME}${path.sep}s3DownloadsFolder-`);
+        config.base_dir = await fs.mkdtemp(path.join(`${process.env.HOME}`, `s3DownloadsFolder-`));
     } catch(err) {
         if (err.code !== 'EEXIST') {
             await cleanUpFiles();
@@ -400,7 +400,7 @@ async function downloadFile(fileToDownload, numFilesDownloaded) {
         await makeNecessaryDirectories(filename);
     }
     try {
-        await fs.writeFile(`${config.base_dir}${path.sep}${filename}`, buffer);
+        await fs.writeFile(path.join(`${config.base_dir}`, `${filename}`), buffer);
     } catch(err) {
         console.log("Error writing to file with name: " + filename);
         await cleanUpFiles();
@@ -409,16 +409,16 @@ async function downloadFile(fileToDownload, numFilesDownloaded) {
 }
 
 async function putFilesInYearDirs(year) {
-    const temp_dirname = await fs.mkdtemp(`${process.env.HOME}${path.sep}${year}-`);
+    const temp_dirname = await fs.mkdtemp(path.join(`${process.env.HOME}`, `${year}-`));
     await fs.rmdir(temp_dirname);
     await fs.rename(config.base_dir, temp_dirname);
     await makeInitialDirectory();
-    await fse.move(temp_dirname, `${config.base_dir}${path.sep}${year}`);
+    await fse.move(temp_dirname, path.join(`${config.base_dir}`, `${year}`));
 }
 
 async function makeNecessaryDirectories(filename) {
     try {
-        await fs.mkdir(`${config.base_dir}${path.sep}${path.dirname(filename)}`, { recursive: true });
+        await fs.mkdir(path.join(`${config.base_dir}`, `${path.dirname(filename)}`), { recursive: true });
     } catch (err) {
         if (err.code !== 'EEXIST') {
             console.log("Error making directory ");
@@ -430,7 +430,7 @@ async function makeNecessaryDirectories(filename) {
 
 async function zipAttachments() {
     try {
-        await zip(config.base_dir, `${process.env.HOME}${path.sep}${config.outputFile}`);
+        await zip(config.base_dir, path.join(`${process.env.HOME}`, `${config.outputFile}`));
     } catch(err) {
         console.log(`Unable to zip folder: ${config.base_dir}`);
         await cleanUpFiles();
