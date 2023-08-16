@@ -1,6 +1,6 @@
 # Export Attachments
 The `export-attachments.js` script can be used to export attachments over a
-specified date range and with various other configurations. It uses the configured default AWS profile for queries.
+specified date range and with various other configurations. It uses the default AWS profile in `~/.aws/credentials` and the default config in `~/.aws/config` for queries.
 ## Usage
 Ensure that `npm` and `node.js` are installed on your local machine, then enter the `techops/tools/attachments`
 directory and type
@@ -30,7 +30,7 @@ _Note: The script will prompt the user for the required options not specified on
 
 Run the program with
 ```
-./export-attachments.js [OPTIONS]
+node export-attachments.js [OPTIONS]
 ```
 
 ### Level option
