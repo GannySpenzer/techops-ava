@@ -38,3 +38,6 @@ terraform.rc
 
 # Ignore TF plan files
 *.plan*
+
+# Ignore all node_modules folders
+**/node_modules/
