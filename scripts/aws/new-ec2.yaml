@@ -1,0 +1,23 @@
+# The following parameters are passed directly to AWS CLI. For more options, look at new-ec2-template.yaml
+ImageId: ami-0f34c5ae932e6f0e4 # The ID of the AMI.
+InstanceType: t2.micro # The instance type.
+KeyName: ifs-dev # The name of the key pair.
+SecurityGroupIds: # [Default VPC] The names of the security groups.
+- sg-0e00d934cb9021552
+SubnetId: subnet-0514a7a3e24330121 # The ID of the subnet to launch the instance into.
+
+# The following parameters are parsed by the script
+Count: 2 # The number of ec2 instances to create
+Tags: # An array of arrays which represents the tags for each instance to be created
+  - 
+    - Key: Name
+      Value: Sam-Test-1
+    - Key: ifsenvironment
+      Value: development
+  -
+    - Key: Name
+      Value: Sam-Test-2
+    - Key: ifsenvironment
+      Value: development
+# The ARN for the target group to add all instances to
+TargetGroupARN: arn:aws:elasticloadbalancing:us-east-1:630232151802:targetgroup/sams-test-group/09051aa2266c1215 # ARN of target group to add ec2 instances to

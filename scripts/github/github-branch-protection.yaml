@@ -5,7 +5,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -38,7 +38,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -70,7 +70,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -102,7 +102,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -134,7 +134,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -166,7 +166,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -196,7 +196,7 @@ repo:
         - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -229,7 +229,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -262,7 +262,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -292,7 +292,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -328,7 +328,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -358,7 +358,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -388,7 +388,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -418,7 +418,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -448,7 +448,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -484,7 +484,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -514,7 +514,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -544,7 +544,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -574,7 +574,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -604,7 +604,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -637,7 +637,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -668,7 +668,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -699,7 +699,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -730,7 +730,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -761,7 +761,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -791,7 +791,7 @@ repo:
         - pattern: plan_c*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -824,7 +824,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -860,7 +860,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -890,7 +890,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -920,7 +920,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -950,7 +950,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -980,7 +980,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1016,7 +1016,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1046,7 +1046,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1076,7 +1076,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1106,7 +1106,7 @@ repo:
         - pattern: sage*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1136,7 +1136,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1172,7 +1172,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1202,7 +1202,7 @@ repo:
         - pattern: sega_master3*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1232,7 +1232,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1262,7 +1262,7 @@ repo:
         - pattern: uat_hotfix*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1292,7 +1292,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1325,7 +1325,7 @@ repo:
         - pattern: qa-uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1355,7 +1355,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1391,7 +1391,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1421,7 +1421,7 @@ repo:
         - pattern: intacct_fixes*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1454,7 +1454,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1487,7 +1487,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1517,7 +1517,7 @@ repo:
         - pattern: uat*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1550,7 +1550,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1580,7 +1580,7 @@ repo:
         - pattern: 2022-Q2*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1613,7 +1613,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1650,7 +1650,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1680,7 +1680,7 @@ repo:
         - pattern: SprintDev*
           allowsDeletions: false
           allowsForcePushes: false
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1713,7 +1713,7 @@ repo:
         - pattern: master*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1746,7 +1746,7 @@ repo:
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1789,7 +1789,7 @@ repo:
         - pattern: main*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1822,7 +1822,7 @@ repo:
         - pattern: alpha[0-9]*
           allowsDeletions: false
           allowsForcePushes: true
-          blocksCreations: true
+          blocksCreations: false
           bypassForcePushAllowances:
             nodes: []
           bypassPullRequestAllowances:
@@ -1848,7 +1848,7 @@ repo:
           requiresLinearHistory: false
           requiresStatusChecks: true
           requiresStrictStatusChecks: true
-          restrictsPushes: true
+          restrictsPushes: false
           restrictsReviewDismissals: false
           reviewDismissalAllowances:
             nodes: []
