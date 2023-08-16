@@ -61,7 +61,9 @@ class FileToDownload {
 
     // Checks to see if this file is a cache file
     isCacheFile() {
-        return path.basename(path.dirname(this.filepath)) === "cache";
+        return path.basename(path.dirname(this.filepath)) === "cache" || 
+               path.basename(this.filepath).startsWith("r_w1024") || 
+               path.basename(this.filepath).startsWith("r_w100");
     }
 
     fitsRegex() {
