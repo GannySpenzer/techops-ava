@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Load the SDK and any functions needed for JavaScript
 import { S3Client, ListObjectsV2Command, GetObjectCommand} from '@aws-sdk/client-s3';
 import promptSync from 'prompt-sync';
@@ -113,7 +112,7 @@ program
 var config = program.opts();
 const prompt = promptSync();
 const TERMINAL_WIDTH = 80;
-const s3 = new S3Client({ region: "us-east-1" });
+const s3 = new S3Client();
 
 
 async function main() {
