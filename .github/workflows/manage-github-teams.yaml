@@ -22,7 +22,7 @@ jobs:
           id: commit-summary
           run: | 
              echo -e "commit-message<<EOF" >> $GITHUB_ENV
-             echo "$(git log --format='*GitHub Teams Updated* - <@U04MWCS0G56>, <@U038YTQLBFV>, <@U05878TH9PV>%n<https://github.com/ifscore/techops/commit/%H|Click here to see commit>%n*Committer:* `@%cn <%ce>`%n*Author:* `@%an <%ae>`%n*Message:* `%s`' -1)" >> $GITHUB_ENV
+             echo "$(git log --format='*GitHub Teams Updated* - <@U04MWCS0G56>, <@U038YTQLBFV>%n<https://github.com/ifscore/techops/commit/%H|Click here to see commit>%n*Committer:* `@%cn <%ce>`%n*Author:* `@%an <%ae>`%n*Message:* `%s`' -1)" >> $GITHUB_ENV
              echo "EOF" >> $GITHUB_ENV
         - name: Slack Notify
           uses: ifscore/devops-actions/notify/slack/v1@main
