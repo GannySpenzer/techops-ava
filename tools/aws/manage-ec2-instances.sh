@@ -3,6 +3,9 @@ set -o nounset
 set -o errexit
 set -o pipefail
 
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+ROOT_DIR=$(cd "$SCRIPT_DIR" && cd ../.. && pwd )
+
 USAGE="Usage: $0 [OPTIONS]...
 
 Options:
@@ -18,7 +21,7 @@ main() {
     check_prereqs
 
     # shellcheck disable=SC1091
-    source "$(dirname "$0")/../general/utiliites.sh"
+    source "$ROOT_DIR/general/utiliites.sh"
 
     if [[ "$FLAGS" == *"t"* ]]; then
         terminate

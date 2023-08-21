@@ -3,7 +3,10 @@
 set -o nounset
 set -o errexit
 set -o pipefail
+
 ORG="ifscore"
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+ROOT_DIR=$(cd "$SCRIPT_DIR" && cd ../.. && pwd )
 # Configure branch protection based on the input yaml file
 
 # Queries
@@ -431,7 +434,7 @@ handle_command_line() {
 main() {
     local repo_arr pattern_arr
     # shellcheck source=/dev/null
-    source "$(dirname "$0")/../general/utiliites.sh"
+    source "$ROOT_DIR/general/utiliites.sh"
     handle_command_line "$@"
     authorize_connection_curl
     if [[ "$FLAGS" == "u" ]]; then
