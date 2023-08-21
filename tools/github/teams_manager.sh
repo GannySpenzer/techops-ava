@@ -3,7 +3,8 @@ set -o nounset
 set -o errexit
 set -o pipefail
 ORG="ifscore"
-# Configure teams for users based on the input yaml file
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+ROOT_DIR=$(cd "$SCRIPT_DIR" && cd ../.. && pwd )
 
 authorize_connection_curl() {
     response="$(curl --write-out '%{http_code}' --silent --output /dev/null --request GET \
@@ -238,7 +239,7 @@ main() {
 
     handle_command_line "$@"
     # shellcheck source=/dev/null
-    source "$(dirname "$0")/../general/utiliites.sh"
+    source "$ROOT_DIR/general/utiliites.sh"
     authorize_connection_curl
     # Works as long as there are less than 100 teams
     GITHUB_TEAM_CONTENTS="$(curl -sL \
