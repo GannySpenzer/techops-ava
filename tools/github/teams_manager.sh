@@ -238,7 +238,7 @@ main() {
 
     handle_command_line "$@"
     # shellcheck source=/dev/null
-    source "$(dirname "$0")/../utilities.sh"
+    source "$(dirname "$0")/../general/utiliites.sh"
     authorize_connection_curl
     # Works as long as there are less than 100 teams
     GITHUB_TEAM_CONTENTS="$(curl -sL \
@@ -255,7 +255,7 @@ main() {
     IFS=';' read -r -a YAML_TEAM_SLUG_ARR <<< "$(echo "$YAML_CONTENTS" | yq '.team | keys' | sed 's+- ++g' | tr '\n' ';' | sed 's+;$++')"
     # Read the Github team slugs into a string variable
     GH_TEAM_SLUGS="$(echo "$GITHUB_TEAM_CONTENTS" | jq '.[].slug' | sed 's+"++g')"
-    MAINTAINERS="\"colbynh\", \"Sam-Hecht-18\""
+    MAINTAINERS="\"colbynh\""
     TEAM_SLUG=""
 
     if [[ "$FLAGS" == *"d"* ]]; then

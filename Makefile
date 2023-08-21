@@ -54,8 +54,8 @@ run:
 				${DOCKER_IMAGE_NAME};
 
 assume-root:
-	@echo source ./scripts/aws.sh "cicd-root"
+	@echo source ./tools/aws/assume-role.sh "cicd-root"
 
 assume-sandbox:
-	@echo source ./scripts/aws.sh "cicd-sandbox"
+	@echo source ./tools/aws/assume-roleaws.sh "cicd-sandbox"
 	

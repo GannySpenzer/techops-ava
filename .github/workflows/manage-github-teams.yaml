@@ -5,7 +5,7 @@ on:
       branches: 
         - main
       paths:
-        - scripts/github/github-teams.yaml
+        - tools/github/teams.yaml
 
 env:
     GH_TOKEN: ${{ secrets.GH_BOT_PAT }}
@@ -17,7 +17,7 @@ jobs:
         - name: Checkout code
           uses: actions/checkout@v3
         - name: Run script
-          run: ./scripts/github/teams_manager.sh -u scripts/github/github-teams.yaml
+          run: ./tools/github/teams_manager.sh -u tools/github/teams.yaml
         - name: Get Commit Summary
           id: commit-summary
           run: | 
