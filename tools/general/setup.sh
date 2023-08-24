@@ -26,6 +26,8 @@ exit_invalid() {
     echo -e "  [ -a '<Github Username> <Github Email> <First Name> <Last Name>' ]" 1>&2 
     echo -e "\t# Performs all setup (including SSH and GPG Key Generation)" 1>&2 
     echo -e "  [ -r <Github Email> ]" 1>&2 
+    echo -e "\t# Rotates GPG key" 1>&2 
+    echo -e "  [ -g <Github Email> ]" 1>&2 
     echo -e "\t# Rotates SSH and GPG Keys" 1>&2
     echo -e "  [ -c ]" 1>&2 
     echo -e "\t# Clones all visible ifscore repos to your local computer" 1>&2
@@ -33,7 +35,7 @@ exit_invalid() {
 }
 
 handle_command_line() {
-    while getopts ":a:r:c" options; do
+    while getopts ":a:r:g:c" options; do
         case "${options}" in
             a)
                 FLAGS+=a
@@ -53,6 +55,14 @@ handle_command_line() {
                 GITHUB_EMAIL=$OPTARG
                 if [[ "$OPTARG" == *" "* || "$OPTARG" == "" ]]; then
                     echo "Error: -r flag needs 1 argument" 1>&2
+                    exit_invalid
+                fi
+                ;;
+            g)
+                FLAGS+=g
+                GITHUB_EMAIL=$OPTARG
+                if [[ "$OPTARG" == *" "* || "$OPTARG" == "" ]]; then
+                    echo "Error: -g flag needs 1 argument" 1>&2
                     exit_invalid
                 fi
                 ;;
@@ -580,10 +590,20 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
 renew_gpg_key_github() {
 
     user_log_message "Renewing expired GPG Key"
+    pinentry_bin_path=""
 
-    if ! grep -q "pinentry-program /opt/homebrew/bin/pinentry-mac" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
-        echo "pinentry-program /opt/homebrew/bin/pinentry-mac" >> "$HOME/.gnupg/gpg-agent.conf"
+    if which pinetry-mac == ""; then
+        echo "pinentry-mac not found.  Installing..."
+        brew install pinentry-mac
+        which pinentry
+        
+    fi
+    pinentry_bin_path=$(which pinentry-mac)
+    
+    if ! grep -q "pinentry-program $pinentry_bin_path" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
+        echo "pinentry-program $pinentry_bin_path" >> "$HOME/.gnupg/gpg-agent.conf"
         gpg-connect-agent reloadagent /bye >& /dev/null
+        gpgconf --kill gpg-agent
     fi
 
 
@@ -665,11 +685,10 @@ renew_gpg_key_github() {
     export GPG_TTY
     local tmp_input
     local tmp_output
-    tmp_input=$(mktemp -q "/tmp/test_input.XXXXXX" || exit 1)
-    tmp_output=$(mktemp -qu "/tmp/test_output.XXXXXX" || exit 1)
-    gpg --local-user "$GPG_KEY_ID" --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input" &> /dev/null &&
+    tmp_input=$(mktemp "/tmp/test_input.XXXXXX")
+    tmp_output=$(mktemp -u "/tmp/test_output.XXXXXX")
+    gpg --local-user "$GPG_KEY_ID" --pinentry-mode ask --output "$tmp_output" --sign "$tmp_input"
     rm "$tmp_input" && rm "$tmp_output"
-    
 }
 
 
@@ -892,6 +911,10 @@ main() {
     fi
     
     if [[ "$FLAGS" == *"r"* ]]; then
+        renew_gpg_key_github
+    fi
+
+    if [[ "$FLAGS" == *"g"* ]]; then
         renew_gpg_key_github
     fi
 
