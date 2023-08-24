@@ -594,9 +594,7 @@ renew_gpg_key_github() {
 
     if which pinetry-mac == ""; then
         echo "pinentry-mac not found.  Installing..."
-        brew install pinentry-mac
-        which pinentry
-        
+        brew install pinentry-mac    
     fi
     pinentry_bin_path=$(which pinentry-mac)
     
