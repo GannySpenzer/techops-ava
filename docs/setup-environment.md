@@ -1,5 +1,6 @@
 # Getting Started
 To setup a new dev environment on MacOS, run the `tools/general/setup.sh` script with the `-a` flag.
+It is best to follow along with this video if it's your first time. https://drive.google.com/file/d/1yL2e1fxs4cRakXRAR8VCEdn6UP0fBZWh/view?usp=drive_link
 
 ### Usage
 Download the `setup.sh` and `utilities.sh` scripts from the `tools/general` folder. Then, make sure they're located in the same folder on your local computer. Navigate to this folder and run
@@ -79,6 +80,14 @@ If any of this software is not installed, the script will prompt you to install 
 The `scripts\rotate_keys.ps1` powershell script can be used to rotate Github SSH and GPG keys. Run the script by **opening Powershell as administrator** and entering
 ```
 .\scripts\rotate_keys.ps1 <Github Email>
+```
+
+## GPG key rotation
+**Usage**
+
+The `scripts/setup.sh` script's `-g` flag can be used to rotate Github GPG Keys.
+```
+./scripts/setup.sh -g <Github Email>
 ```
 
 # Cloning all Repos

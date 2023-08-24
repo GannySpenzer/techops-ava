@@ -5,7 +5,14 @@ Welcome to Techops! Where you can find all things Devops!
 Have a new machine or need to reinstall dev tools?  Check out our [setup script](https://github.com/ifscore/techops/blob/main/docs/setup-environment.md) documentation!
 
 ## SSH and GPG Key information
+### Manualy creation:
 Check out our [Slab doc](https://operix.slab.com/posts/standards-and-best-practices-br0llfm2).  Here you'll find out how to setup and manage your GPG/SSH keys to connect to github securely.  In addition you can find information about source control standards and best practices!
+
+### Automated creation or rotation of both SSH and GPG Keys
+ Check out our [setup script doc](https://github.com/ifscore/techops/blob/main/docs/setup-environment.md#github-key-rotation).
+
+### Renew GPG Key
+See this [section](https://github.com/ifscore/techops/blob/main/docs/setup-environment.md#gpg-key-rotation) of the setup script.
 
 ## Custom Github Actions
 Checkout our [devops-actions](https://github.com/ifscore/devops-actions) repository! We have several reusable custom actions for many common build tasks.
