@@ -21,7 +21,7 @@ main() {
     check_prereqs
 
     # shellcheck disable=SC1091
-    source "$ROOT_DIR/general/utiliites.sh"
+    source "$ROOT_DIR/tools/general/utiliites.sh"
 
     if [[ "$FLAGS" == *"t"* ]]; then
         terminate
