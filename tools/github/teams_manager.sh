@@ -298,7 +298,3 @@ main() {
 
 
 main "$@"
-
-
-/home/runner/work/techops/techops/tools/general/utilites.sh
-/Users/operix/code/operix/techops/tools/general/utilities.sh
