@@ -434,7 +434,7 @@ handle_command_line() {
 main() {
     local repo_arr pattern_arr
     # shellcheck source=/dev/null
-    source "$ROOT_DIR/tools/general/utilites.sh"
+    source "$ROOT_DIR/tools/general/utilities.sh"
     handle_command_line "$@"
     authorize_connection_curl
     if [[ "$FLAGS" == "u" ]]; then

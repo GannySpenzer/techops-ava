@@ -239,7 +239,7 @@ main() {
 
     handle_command_line "$@"
     # shellcheck source=/dev/null
-    source "$ROOT_DIR/tools/general/utilites.sh"
+    source "$ROOT_DIR/tools/general/utilities.sh"
     authorize_connection_curl
     # Works as long as there are less than 100 teams
     GITHUB_TEAM_CONTENTS="$(curl -sL \
@@ -298,3 +298,7 @@ main() {
 
 
 main "$@"
+
+
+/home/runner/work/techops/techops/tools/general/utilites.sh
+/Users/operix/code/operix/techops/tools/general/utilities.sh
