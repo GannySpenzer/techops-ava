@@ -590,12 +590,8 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
 renew_gpg_key_github() {
 
     user_log_message "Renewing expired GPG Key"
-    pinentry_bin_path=""
 
-    if which pinetry-mac == ""; then
-        echo "pinentry-mac not found.  Installing..."
-        brew install pinentry-mac    
-    fi
+    which pinetry-mac || echo "pinentry-mac not found.  Installing..."; brew install pinentry-mac   
     pinentry_bin_path=$(which pinentry-mac)
     
     if ! grep -q "pinentry-program $pinentry_bin_path" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
