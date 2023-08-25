@@ -79,6 +79,13 @@ team:
       - ryanbradley7
     role: admin
     description: These users have admin access to all repos
+  devops:
+    repos: *all-repos
+    users:
+      - colbynh
+      - mikebegonis
+      - ryanbradley7
+    role: admin
   developers:
     repos: *all-repos
     users: *all-users
