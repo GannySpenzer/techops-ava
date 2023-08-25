@@ -239,7 +239,7 @@ main() {
 
     handle_command_line "$@"
     # shellcheck source=/dev/null
-    source "$ROOT_DIR/tools/general/utiliites.sh"
+    source "$ROOT_DIR/tools/general/utilites.sh"
     authorize_connection_curl
     # Works as long as there are less than 100 teams
     GITHUB_TEAM_CONTENTS="$(curl -sL \
