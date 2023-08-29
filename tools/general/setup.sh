@@ -586,19 +586,26 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
     user_log_message "Finished setting up Github SSH Key"
     
 }
+setup_pinentry_gpg(){
+    which pinentry || (echo "pinentry not found.  Installing..." && brew install pinentry)
+    pinentry_bin_path=$(which pinentry)
+    
+    # Sometimes the gpg-agent.conf file can end up with multiple entries.
+    # If so clear the file of all entries and run again.
+    if ! grep -q "pinentry-program $pinentry_bin_path" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
+        : > "$HOME/.gnupg/gpg-agent.conf"
+        echo "pinentry-program $pinentry_bin_path" >> "$HOME/.gnupg/gpg-agent.conf"
+        gpg-connect-agent reloadagent /bye >& /dev/null
+        gpgconf --kill gpg-agent
+    fi
+}
+
 
 renew_gpg_key_github() {
 
     user_log_message "Renewing expired GPG Key"
 
-    which pinetry-mac || echo "pinentry-mac not found.  Installing..."; brew install pinentry-mac   
-    pinentry_bin_path=$(which pinentry-mac)
-    
-    if ! grep -q "pinentry-program $pinentry_bin_path" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
-        echo "pinentry-program $pinentry_bin_path" >> "$HOME/.gnupg/gpg-agent.conf"
-        gpg-connect-agent reloadagent /bye >& /dev/null
-        gpgconf --kill gpg-agent
-    fi
+    setup_pinentry_gpg
 
 
     if ! grep -q "export GPG_TTY" "$HOME/.zshrc"; then
@@ -729,10 +736,7 @@ EOF
 
     get_gpg_key_info
 
-    if ! grep -q "pinentry-program /opt/homebrew/bin/pinentry-mac" "$HOME/.gnupg/gpg-agent.conf" 2> /dev/null; then
-        echo "pinentry-program /opt/homebrew/bin/pinentry-mac" >> "$HOME/.gnupg/gpg-agent.conf"
-        gpg-connect-agent reloadagent /bye >& /dev/null
-    fi
+    setup_pinentry_gpg
 
     gpg --armor -o "$HOME/__gpg_exported__.txt" --export "$GPG_KEY_ID" 2>&1 /dev/null
 
