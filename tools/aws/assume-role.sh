@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/usr/bin/env bash
 
 SANDBOX_ROLE_ARN=arn:aws:iam::103447969327:role/cicd-sandbox
 ROOT_ROLE_ARN=arn:aws:iam::503706709474:role/CICD
@@ -27,3 +27,5 @@ function assume_role(){
 }
 
 assume_role "$@"
+
+

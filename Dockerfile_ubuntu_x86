@@ -1,0 +1,27 @@
+
+ARG UBUNTU_VERSION
+FROM ubuntu:${UBUNTU_VERSION}
+
+# Install tools
+RUN apt-get update
+RUN apt-get install -y curl bash jq git make wget unzip
+
+# Install AWS_CLI
+ARG AWS_CLI_VERSION
+RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWS_CLI_VERSION}.zip" \
+            -o "awscliv2.zip"
+RUN unzip awscliv2.zip && rm awscliv2.zip
+RUN ./aws/install
+
+# Install terraform
+ARG TERRAFORM_VERSION
+RUN wget https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_386.zip
+RUN unzip terraform_${TERRAFORM_VERSION}_linux_386.zip && rm terraform_${TERRAFORM_VERSION}_linux_386.zip
+RUN mv terraform /usr/bin/terraform
+
+# Install atmos
+ARG ATMOS_VERSION
+RUN curl -1sLf 'https://dl.cloudsmith.io/public/cloudposse/packages/cfg/setup/bash.deb.sh' | bash
+RUN apt-get install atmos="${ATMOS_VERSION}-*"
+
+COPY ./tools ./tools

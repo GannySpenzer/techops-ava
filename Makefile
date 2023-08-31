@@ -31,19 +31,30 @@ build_alpine:
 					-t ${DOCKER_IMAGE_NAME}
 
 ## Build docker ubuntu image
-build_ubuntu:
-	@docker build . -f Dockerfile_ubuntu \
+build_ubuntu_arm:
+	@docker build . -f Dockerfile_ubuntu_arm64\
 					--build-arg UBUNTU_VERSION=${UBUNTU_VERSION} \
 	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
 					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
 					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
-					-t ${DOCKER_IMAGE_NAME}
+					-t "${DOCKER_IMAGE_NAME}_arm"
 
+
+build_ubuntu_x86:
+	@docker build . -f Dockerfile_ubuntu_x86 \
+					--build-arg UBUNTU_VERSION=${UBUNTU_VERSION} \
+	 				--build-arg TERRAFORM_VERSION=${TERRAFORM_VERSION} \
+					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
+					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
+					-t "${DOCKER_IMAGE_NAME}_x86"
 ## Builds default docker image (ubuntu)
-build:
-	@make build_ubuntu
+builda:
+	@make build_ubuntu_arm
 
-run:
+buildi:
+	@make build_ubuntu_x86
+
+run-intel:
 	@docker run -it \
 				--rm \
 				--volume "$$PWD:/techops" \
@@ -51,7 +62,17 @@ run:
 				-e AWS_CONFIG_FILE="/.aws/config" \
 				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
 				--name $(CONTAINER_NAME) \
-				${DOCKER_IMAGE_NAME};
+				"${DOCKER_IMAGE_NAME}_x86";
+
+run-arm:
+	@docker run -it \
+				--rm \
+				--volume "$$PWD:/techops" \
+				--volume ~/.aws:/.aws \
+				-e AWS_CONFIG_FILE="/.aws/config" \
+				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
+				--name $(CONTAINER_NAME) \
+				"${DOCKER_IMAGE_NAME}_arm";
 
 assume-root:
 	@echo source ./tools/aws/assume-role.sh "cicd-root"
