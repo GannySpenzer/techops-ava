@@ -587,8 +587,8 @@ _ZgV9DZtSHml0L3kAaAp5JEALw_wcB&gclsrc=aw.ds#import-an-ssh-key"
     
 }
 setup_pinentry_gpg(){
-    which pinentry || (echo "pinentry not found.  Installing..." && brew install pinentry)
-    pinentry_bin_path=$(which pinentry)
+    which pinentry-mac || (echo "pinentry not found.  Installing..." && brew install pinentry-mac)
+    pinentry_bin_path=$(which pinentry-mac)
     
     # Sometimes the gpg-agent.conf file can end up with multiple entries.
     # If so clear the file of all entries and run again.
