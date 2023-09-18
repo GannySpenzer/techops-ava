@@ -74,9 +74,8 @@ run-arm:
 				--name $(CONTAINER_NAME) \
 				"${DOCKER_IMAGE_NAME}_arm";
 
-assume-root:
-	@echo source ./tools/aws/assume-role.sh "cicd-root"
 
-assume-sandbox:
-	@echo source ./tools/aws/assume-roleaws.sh "cicd-sandbox"
+.PHONY: assume-terraform
+assume-terraform:
+	./tools/aws/assume-role.sh "terraform"
 	
