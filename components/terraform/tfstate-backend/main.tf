@@ -1,10 +1,36 @@
-module "tfstate_backend" {
-  source  = "cloudposse/tfstate-backend/aws"
-  version = "0.32.0" # requires Terraform >= 0.13.0
+locals {
+  enabled = coalesce(var.enabled, module.this.enabled, true)
+  name = "${module.this.name}"
+}
 
-  force_destroy                 = var.force_destroy
-  prevent_unencrypted_uploads   = var.prevent_unencrypted_uploads
-  enable_server_side_encryption = var.enable_server_side_encryption
+
+resource "aws_s3_bucket" "default" {
+  count = local.enabled ? 1 : 0
+
+  bucket = "${module.this.id}-logs"
+}
+
+module "tfstate_backend" {
+  source = "cloudposse/tfstate-backend/aws"
+  version     = "1.1.1"
+  
+  name = local.name
+  force_destroy = true
+
+  bucket_enabled   = var.bucket_enabled
+  dynamodb_enabled = var.dynamodb_enabled
+  role_arn = var.role_arn
+
+  logging = [
+    {
+      target_bucket = one(aws_s3_bucket.default[*].id)
+      target_prefix = "tfstate/"
+    }
+  ]
+  terraform_backend_config_file_path = "."
+  terraform_backend_config_file_name = "backend.tf"
+  
+  bucket_ownership_enforced_enabled = true
 
   context = module.this.context
 }

@@ -1,29 +1,19 @@
-output "tfstate_backend_s3_bucket_domain_name" {
-  value       = module.tfstate_backend.s3_bucket_domain_name
-  description = "Terraform state S3 bucket domain name"
-}
-
-output "tfstate_backend_s3_bucket_id" {
+output "s3_bucket_id" {
   value       = module.tfstate_backend.s3_bucket_id
-  description = "Terraform state S3 bucket ID"
+  description = "S3 bucket ID"
 }
 
-output "tfstate_backend_s3_bucket_arn" {
-  value       = module.tfstate_backend.s3_bucket_arn
-  description = "Terraform state S3 bucket ARN"
+output "s3_replication_role_arn" {
+  value       = module.tfstate_backend.s3_replication_role_arn
+  description = "The ARN of the IAM Role created for replication, if enabled."
 }
 
-output "tfstate_backend_dynamodb_table_name" {
+output "dynamodb_table_name" {
   value       = module.tfstate_backend.dynamodb_table_name
-  description = "Terraform state DynamoDB table name"
+  description = "DynamoDB table name"
 }
 
-output "tfstate_backend_dynamodb_table_id" {
+output "dynamodb_table_id" {
   value       = module.tfstate_backend.dynamodb_table_id
-  description = "Terraform state DynamoDB table ID"
-}
-
-output "tfstate_backend_dynamodb_table_arn" {
-  value       = module.tfstate_backend.dynamodb_table_arn
-  description = "Terraform state DynamoDB table ARN"
+  description = "DynamoDB table ID"
 }
