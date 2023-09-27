@@ -1,9 +1,11 @@
-variable "github_app_secrets" {
-  type = object({
-    id  = string
-    key = string
-  })
-  description = "Object containing `id` and `key` for the GitHub app."
+variable "github_app_id" {
+  type = string
+  description = "The app id for the Github runner app."
+}
+
+variable "github_app_secret_sm_name" {
+  type = string
+  description = "The secrets manager secret name for the Github runner app."
 }
 
 variable "github_organization" {
@@ -22,6 +24,12 @@ variable "instance_lifecycle_type" {
   description = "Lifecycle type for action runner instances. Options: spot or on-demand.."
 }
 
+variable "instance_types" {
+  type        = set(string)
+  description = "Set of instance types for the action runner."
+  default     = ["m5ad.large", "m5d.large"]
+}
+
 variable "key_pair_name" {
   description = "Key pair name"
   type        = string
@@ -34,6 +42,12 @@ variable "log_retention" {
   default     = 90
 }
 
+variable "region" {
+  type = string
+  description = "The aws region"
+  default = "us-east-1"
+}
+
 variable "runner_ephemeral_mode_enabled" {
   type        = bool
   description = "Toggle to activate ephemeral runners."
@@ -43,18 +57,13 @@ variable "runner_ephemeral_mode_enabled" {
 variable "runner_labels" {
   type        = list(string)
   description = "Additional labels for the GitHub Action runners."
-  default     = ["tf-example-complete"]
+  default     = ["default"]
 }
 
 variable "runner_maximum_count" {
   type        = number
   description = "Maximum number of EC2 action runners."
   default     = 10
-}
-
-variable "runner_version" {
-  type        = string
-  description = "Version of the GitHub Action runner."
 }
 
 variable "runner_min_running_time" {
@@ -73,10 +82,15 @@ variable "runner_pool_config" {
   default     = []
 }
 
-variable "instance_types" {
-  type        = set(string)
-  description = "Set of instance types for the action runner."
-  default     = ["m5ad.large", "m5d.large"]
+variable "runner_role_arns" {
+  type        = list(string)
+  description = "IAM policy arns to attach to the runner"
+  default = []
+}
+
+variable "runner_version" {
+  type        = string
+  description = "Version of the GitHub Action runner."
 }
 
 variable "vpc_id" {
