@@ -120,7 +120,8 @@ function assume_role(){
 
     TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
-    OUT=$(aws sts assume-role --role-arn "${ROLE_ARN}" --duration-seconds 3600 --role-session-name "${ROLE_NAME_ARG}-${TIMESTAMP}" --profile "${ROLE_NAME_ARG}");\
+    OUT=$(aws sts assume-role --role-arn "${ROLE_ARN}" --duration-seconds 43200 --role-session-name "${ROLE_NAME_ARG}-${TIMESTAMP}" --profile "${ROLE_NAME_ARG}");\
+
     AWS_ACCESS_KEY_ID=$(echo "$OUT" | jq -r '.Credentials''.AccessKeyId');\
     AWS_SECRET_ACCESS_KEY=$(echo "$OUT" | jq -r '.Credentials''.SecretAccessKey');\
     AWS_SESSION_TOKEN=$(echo "$OUT" | jq -r '.Credentials''.SessionToken');
