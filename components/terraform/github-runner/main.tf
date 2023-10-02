@@ -12,7 +12,9 @@ module "github_runner" {
   github_organization                = var.github_organization
   github_organization_runner_enabled = var.github_organization_runner_enabled
   instance_lifecycle_type            = var.instance_lifecycle_type
+  instance_types                     = var.instance_types
   key_pair_name                      = var.key_pair_name
+  log_retention                      = var.log_retention
   runner_binaries_path               = "${path.module}/dist"
   runner_role_arns                   = var.runner_role_arns
   runner_ephemeral_mode_enabled      = var.runner_ephemeral_mode_enabled
@@ -21,8 +23,6 @@ module "github_runner" {
   runner_pool_config                 = var.runner_pool_config
   runner_labels                      = var.runner_labels
   runner_version                     = var.runner_version
-  instance_types                     = var.instance_types
-  log_retention                      = var.log_retention
   vpc_id                             = var.vpc_id
   vpc_subnet_ids                     = var.vpc_subnet_ids
 }
