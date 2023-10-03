@@ -1,0 +1,15 @@
+import:
+  - catalog/globals
+vars:
+  environment: gbl
+  stage: root
+components:
+  terraform:
+    tfstate-backend:
+      vars:
+        enabled: true
+        name: tfstate
+        enable_server_side_encryption: true
+        force_destroy: false
+        prevent_unencrypted_uploads: true
+        role_arn: arn:aws:iam::503706709474:role/CICD

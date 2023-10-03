@@ -54,29 +54,30 @@ builda:
 buildi:
 	@make build_ubuntu_x86
 
-run-intel:
+runi:
 	@docker run -it \
 				--rm \
-				--volume "$$PWD:/techops" \
-				--volume ~/.aws:/.aws \
+				-v "$$PWD:/techops" \
+				-v ~/.aws:/.aws \
+				-v /var/run/docker.sock:/var/run/docker.sock \
+				-v "$$PWD/tools/general/profiles/.bashrc:/root/.bashrc" \
 				-e AWS_CONFIG_FILE="/.aws/config" \
 				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
+				-w "/techops" \
 				--name $(CONTAINER_NAME) \
 				"${DOCKER_IMAGE_NAME}_x86";
 
-run-arm:
+runa:
 	@docker run -it \
 				--rm \
-				--volume "$$PWD:/techops" \
-				--volume ~/.aws:/.aws \
+				-v "$$PWD:/techops" \
+				-v ~/.aws:/.aws \
+				-v /var/run/docker.sock:/var/run/docker.sock \
+				-v "$$PWD/tools/general/profiles/.bashrc:/root/.bashrc" \
 				-e AWS_CONFIG_FILE="/.aws/config" \
 				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
+				-w "/techops" \
 				--name $(CONTAINER_NAME) \
 				"${DOCKER_IMAGE_NAME}_arm";
 
-assume-root:
-	@echo source ./tools/aws/assume-role.sh "cicd-root"
 
-assume-sandbox:
-	@echo source ./tools/aws/assume-roleaws.sh "cicd-sandbox"
-	

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-SANDBOX_ROLE_ARN=arn:aws:iam::103447969327:role/cicd-sandbox
-ROOT_ROLE_ARN=arn:aws:iam::503706709474:role/CICD
+TERRAFORM_ROLE_ARN=arn:aws:iam::503706709474:role/terraform
 
 function assume_role(){
     local ROLE_NAME_ARG=$1
@@ -9,12 +8,8 @@ function assume_role(){
     local TIMESTAMP
 
     TIMESTAMP=$(date +%Y%m%d%H%M%S)
-    if [[ $ROLE_NAME_ARG == "cicd-sandbox" ]]; then
-        ROLE_ARN="${SANDBOX_ROLE_ARN}"
-    fi
-    if [[ $ROLE_NAME_ARG == "cicd-root" ]]; then
-        ROLE_ARN="${ROOT_ROLE_ARN}"
-    fi
+    ROLE_NAME_ARG="default-cicd"
+    ROLE_ARN="${TERRAFORM_ROLE_ARN}"
     
     OUT=$(aws sts assume-role --role-arn "${ROLE_ARN}" --duration-seconds 3600 --role-session-name "${ROLE_NAME_ARG}-${TIMESTAMP}" --profile "${ROLE_NAME_ARG}");\
     AWS_ACCESS_KEY_ID=$(echo "$OUT" | jq -r '.Credentials''.AccessKeyId');\

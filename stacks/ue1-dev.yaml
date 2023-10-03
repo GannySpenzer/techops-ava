@@ -5,6 +5,31 @@ vars:
   stage: dev
 components:
   terraform:
-    s3-bucket:
+    s3-buckets:
       vars:
-        name: dev
+        name: colby-test
+        acl-enabled: false
+
+    github-runner:
+      vars:
+        github_app_id: 392996
+        github_app_secret_sm_name: github/runner/app/dev
+        github_organization: ifscore
+        github_organization_runner_enabled: true
+        instance_lifecycle_type: spot
+        key_pair_name: gh-runner
+        log_retention: 7
+        runner_ephemeral_mode_enabled: true
+        runner_labels: 
+          - dev
+        runner_maximum_count: 10
+        runner_min_running_time: 5
+        # runner_pool_config: 
+        #   - cron: "* * 9-17 * * 1-5"
+        #     tz: "US"
+        #     count: 2
+        runner_version: "3.6.1"
+        vpc_id: vpc-09282777707751d2f
+        vpc_subnet_ids: 
+          - subnet-084b35e7b6d0f5578
+    
