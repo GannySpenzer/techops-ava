@@ -1,0 +1,19 @@
+{
+    "Sid": "AllowGitHubAction",
+    "Effect": "Allow",
+    "Principal": {
+        "Federated": "arn:aws:iam::630232151802:oidc-provider/token.actions.githubusercontent.com"
+    },
+    "Action": [
+        "sts:TagSession",
+        "sts:AssumeRoleWithWebIdentity"
+    ],
+    "Condition": {
+        "StringEquals": {
+            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+            "token.actions.githubusercontent.com:sub": "repo:ifs-core/*:*"
+        }
+    }
+}
