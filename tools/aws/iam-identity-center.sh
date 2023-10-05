@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # requires okta token to be exported as OKTA_TOKEN see https://developer.okta.com/docs/guides/create-an-api-token/main/
+# 
 #   This script exports users from an Okta group and adds them as a user in IAM Identity Center.  It does not add them to a IIC group.
-#   Example usage ./iam-identity-center.sh "<okta group name>"
+#   Example usage ./iam-identity-center.sh "<okta group name>" "<aws-sso-profile-name>"
+#   ./iam-identity-center.sh "Developers" "cchenard-prod"
 #
 
 OKTA_DOMAIN="operix.okta.com"
+AWS_USER_PROFILE=""
 
 function get_okta_group_id() {
     group_name=$1
@@ -42,13 +45,14 @@ function add_users_to_aws() {
             --user-name "$email" \
             --name "Formatted=\"$full_name\",FamilyName=$last_name,GivenName=$first_name" \
             --display-name "$full_name" \
-            --emails "Value=$email, Type=string"  --profile cchenard-prod 2>&1 > /dev/null
+            --emails "Value=$email, Type=string"  --profile "$AWS_USER_PROFILE" 2>&1 > /dev/null
         echo
     done
 }
 
 main() {
     group_name="$1"
+    AWS_USER_PROFILE="$2"
 
     group_id=$(get_okta_group_id "$1")
     members_json=$(get_group_members "$group_id")
