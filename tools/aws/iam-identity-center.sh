@@ -53,11 +53,10 @@ function add_users_to_aws() {
 main() {
     group_name="$1"
     AWS_USER_PROFILE="$2"
+    group_id=$(get_okta_group_id "$group_name")
+    members_yaml=$(get_group_members "$group_id")
 
-    group_id=$(get_okta_group_id "$1")
-    members_json=$(get_group_members "$group_id")
-
-    add_users_to_aws "$members_json"
+    add_users_to_aws "$members_yaml"
 }
 
 main "$@"
