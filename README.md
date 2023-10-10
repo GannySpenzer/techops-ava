@@ -34,3 +34,6 @@ To update any Team(s). Follow these steps:
 3. Commit and push your changes to your newly created branch and open a Pull request against main.
 4. Post the link in the #devops slack channel for someone to review.
 5. Once approved and merged a github action will run and your changes will be made. You can find your job [here](https://github.com/ifscore/techops/actions/workflows/manage-branch-protection.yaml).
+
+# Terraform
+See the [terraform](https://github.com/ifscore/techops/docs/terraform.md) docs for instructions on getting setup to use terraform.
