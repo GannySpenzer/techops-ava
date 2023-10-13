@@ -536,37 +536,38 @@ function Confirm-Prereqs() {
 
 function main() {
 
-    Write-UserMessage "Welcome to the key-rotating script"
-    Confirm-Prereqs
+    # Write-UserMessage "Welcome to the key-rotating script"
+    # Confirm-Prereqs
 
-    $remove_SSHKeyGithub_result = Remove-SSHKeyGithub
-    if ($remove_SSHKeyGithub_result -eq $global:SUCCESS) {
-        $global:SUMMARY = $global:SUMMARY + "Successfully deleted SSH Key`n"
-    }
-    $new_SSHKeyGithub_result = New-SSHKeyGithub
-    if ($new_SSHKeyGithub_result -eq $global:SUCCESS) {
-        $global:SUMMARY = $global:SUMMARY + "Successfully created a new SSH Key`n"
-    }
+    # $remove_SSHKeyGithub_result = Remove-SSHKeyGithub
+    # if ($remove_SSHKeyGithub_result -eq $global:SUCCESS) {
+    #     $global:SUMMARY = $global:SUMMARY + "Successfully deleted SSH Key`n"
+    # }
+    # $new_SSHKeyGithub_result = New-SSHKeyGithub
+    # if ($new_SSHKeyGithub_result -eq $global:SUCCESS) {
+    #     $global:SUMMARY = $global:SUMMARY + "Successfully created a new SSH Key`n"
+    # }
 
-    $update_GPGKeyGithub_result = Update-GPGKeyGithub
-    if ($update_GPGKeyGithub_result -eq $global:SUCCESS) {
-        $global:SUMMARY = $global:SUMMARY + "Successfully renewed GPG Key`n"
-    } else {
-        Write-Host "Generating new GPG Key"
-        $global:GITHUB_EMAIL = Read-Host "Please enter your Github email"
-        $global:FIRST_NAME = Read-Host "`nPlease enter your first name"
-        $global:LAST_NAME = Read-Host "`nPlease enter your last name"
-        $new_GPGKeyGithub_result = New-GPGKeyGithub
-        if ($new_GPGKeyGithub_result -eq $global:SUCCESS) {
-            $global:SUMMARY = $global:SUMMARY + "Successfully created a GPG Key`n"
-        }
-    }
+    # $update_GPGKeyGithub_result = Update-GPGKeyGithub
+    # if ($update_GPGKeyGithub_result -eq $global:SUCCESS) {
+    #     $global:SUMMARY = $global:SUMMARY + "Successfully renewed GPG Key`n"
+    # } else {
+    #     Write-Host "Generating new GPG Key"
+    #     $global:GITHUB_EMAIL = Read-Host "Please enter your Github email"
+    #     $global:FIRST_NAME = Read-Host "`nPlease enter your first name"
+    #     $global:LAST_NAME = Read-Host "`nPlease enter your last name"
+    #     $new_GPGKeyGithub_result = New-GPGKeyGithub
+    #     if ($new_GPGKeyGithub_result -eq $global:SUCCESS) {
+    #         $global:SUMMARY = $global:SUMMARY + "Successfully created a GPG Key`n"
+    #     }
+    # }
     
 
-    Write-UserMessage "Summary"
-    Write-Host "$global:SUMMARY"
-    Write-Host "Note: The keys created must be rotated in 120 days, so on"
-    (Get-Date).AddDays(120)
+    # Write-UserMessage "Summary"
+    # Write-Host "$global:SUMMARY"
+    # Write-Host "Note: The keys created must be rotated in 120 days, so on"
+    # (Get-Date).AddDays(120)
+    Write-UserMessage "This script is deprecated please see https://inspirezone.tech/using-gpg-keys-on-github to rotate your gpg key"
 }
 
 if ($args.Length -ne 1) {
