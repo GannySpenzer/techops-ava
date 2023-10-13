@@ -66,7 +66,7 @@ The `scripts/setup.sh` script's `-r` flag can be used to rotate Github SSH and G
 
 You must have
 - [Git](https://git-scm.com/download/win) (and have `C:\Program Files\Git\bin\git.exe` in your `$PATH` environment variable)
-- [Github CLI](https://cli.github.com/manual/installation)
+- [Github CLI](https://github.com/cli/cli#installation)
 - [1Password CLI](https://developer.1password.com/docs/cli/get-started/#install) & [1Password Desktop](https://1password.com/downloads/windows/)
 - Powershell script executable permissions 
   - To update your Powershell permissions, type `Set-ExecutionPolicy [YOUR-POLICY-HERE]` in Powershell
