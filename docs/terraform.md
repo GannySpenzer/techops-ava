@@ -48,11 +48,11 @@ You will be authenticated for 12 hours.  After which you will have to re run the
 2. Once the image has been build run it with your respective image
     a. For intel 
     ```
-        make run-i
+        make runi
     ```
     b. For arm 
     ```
-        make run-a
+        make runa
     ```
 3. Deploying a component
 
