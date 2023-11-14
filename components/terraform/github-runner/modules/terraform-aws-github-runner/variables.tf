@@ -31,6 +31,12 @@ variable "key_pair_name" {
   default     = null
 }
 
+variable runner_additional_security_group_ids {
+  type = list(string)
+  description = "List of additional security groups IDs to apply to the runner."
+  default = []
+}
+
 variable "runner_ephemeral_mode_enabled" {
   type        = bool
   description = "Toggle to activate ephemeral runners."
@@ -39,7 +45,7 @@ variable "runner_ephemeral_mode_enabled" {
 
 variable runner_role_arns {
   type = list(string)
-  description = "Attach AWS or customer-managed IAM policies (by ARN) to the runner IAM role	"
+  description = "Attach AWS or customer-managed IAM policies (by ARN) to the runner IAM role"
   default = []
 }
 
