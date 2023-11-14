@@ -37,3 +37,6 @@ To update any Team(s). Follow these steps:
 
 # Terraform
 See the [terraform](https://github.com/ifscore/techops/docs/terraform.md) docs for instructions on getting setup to use terraform.
+
+# Miscellaneous Devops Tools
+See the [tools](https://github.com/ifscore/techops/docs/tools.md)
