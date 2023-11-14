@@ -36,7 +36,7 @@ To update any Team(s). Follow these steps:
 5. Once approved and merged a github action will run and your changes will be made. You can find your job [here](https://github.com/ifscore/techops/actions/workflows/manage-branch-protection.yaml).
 
 # Terraform
-See the [terraform](https://github.com/ifscore/techops/docs/terraform.md) docs for instructions on getting setup to use terraform.
+See the [terraform](https://github.com/ifscore/techops/blob/main/docs/terraform.md) docs for instructions on getting setup to use terraform.
 
 # Miscellaneous Devops Tools
-See the [tools](https://github.com/ifscore/techops/docs/tools.md)
+See the [tools](https://github.com/ifscore/techops/blob/main/docs/tools.md) docs for more info.
