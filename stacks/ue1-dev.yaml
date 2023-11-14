@@ -19,15 +19,17 @@ components:
         instance_lifecycle_type: spot
         key_pair_name: gh-runner
         log_retention: 7
+        runner_additional_security_group_ids:
+          - sg-0e0d2aef8183b7a77
         runner_ephemeral_mode_enabled: false
         runner_labels: 
           - dev
         runner_maximum_count: 10
         runner_min_running_time: 5
-        runner_pool_config: 
-          - cron: "* * 9-17 * * 1-5"
-            tz: "US"
-            count: 2
+        # runner_pool_config: 
+        #   - cron: "* * 9-17 * * 1-5"
+        #     tz: "US"
+        #     count: 1
         runner_version: "3.6.1"
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 

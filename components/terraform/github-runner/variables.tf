@@ -48,6 +48,12 @@ variable "region" {
   default = "us-east-1"
 }
 
+variable runner_additional_security_group_ids {
+  type = list(string)
+  description = "List of additional security groups IDs to apply to the runner."
+  default = []
+}
+
 variable "runner_ephemeral_mode_enabled" {
   type        = bool
   description = "Toggle to activate ephemeral runners."

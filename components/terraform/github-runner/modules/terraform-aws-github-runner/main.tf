@@ -45,6 +45,7 @@ module "github_runner" {
   enable_ephemeral_runners                = var.runner_ephemeral_mode_enabled
   enable_organization_runners             = var.github_organization_runner_enabled
   minimum_running_time_in_minutes         = var.runner_min_running_time
+  runner_additional_security_group_ids    = var.runner_additional_security_group_ids
   runner_extra_labels                     = join(",", var.runner_labels)
   runner_as_root                          = true # required for docker
   runner_iam_role_managed_policy_arns     = flatten([aws_iam_policy.runner.arn, var.runner_role_arns])

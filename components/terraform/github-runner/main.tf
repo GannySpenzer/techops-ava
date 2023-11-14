@@ -16,6 +16,7 @@ module "github_runner" {
   key_pair_name                      = var.key_pair_name
   log_retention                      = var.log_retention
   runner_binaries_path               = "${path.module}/dist"
+  runner_additional_security_group_ids = var.runner_additional_security_group_ids
   runner_role_arns                   = var.runner_role_arns
   runner_ephemeral_mode_enabled      = var.runner_ephemeral_mode_enabled
   runner_maximum_count               = var.runner_maximum_count
