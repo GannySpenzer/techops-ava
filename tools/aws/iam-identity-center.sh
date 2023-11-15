@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# requires okta token to be exported as OKTA_TOKEN see https://developer.okta.com/docs/guides/create-an-api-token/main/
+# requires okta token to be exported as OKTA_TOKEN see https://developer.okta.com/docs/guides/create-an-api-token/main/.  Expires after 30 days.
 # 
 #   This script exports users from an Okta group and adds them as a user in IAM Identity Center.  It does not add them to a IIC group.
 #   Example usage ./iam-identity-center.sh "<okta group name>" "<aws-sso-profile-name>"
@@ -38,7 +38,7 @@ function add_users_to_aws() {
         first_name=$(echo "$members_yaml"  | yq ".[$i].profile.firstName")
         last_name=$(echo "$members_yaml" | yq ".[$i].profile.lastName")
         full_name="$first_name $last_name"
-
+  
         # shellcheck disable=SC2069
         aws identitystore create-user \
             --identity-store-id d-9067ab529b \
