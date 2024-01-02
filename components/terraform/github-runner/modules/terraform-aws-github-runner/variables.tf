@@ -49,11 +49,6 @@ variable runner_role_arns {
   default = []
 }
 
-variable "runner_version" {
-  type        = string
-  description = "Version of the GitHub Action runner."
-}
-
 variable "runner_binaries_path" {
   type        = string
   description = "Path to the GitHub Action runner binaries saved locally before pushed to S3."
