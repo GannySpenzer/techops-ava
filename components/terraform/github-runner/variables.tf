@@ -94,11 +94,6 @@ variable "runner_role_arns" {
   default = []
 }
 
-variable "runner_version" {
-  type        = string
-  description = "Version of the GitHub Action runner."
-}
-
 variable "vpc_id" {
   type        = string
   description = "ID of the Virtual Private Cloud (VPC) where the example resources will be deployed."
