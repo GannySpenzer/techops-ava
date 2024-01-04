@@ -24,13 +24,14 @@ components:
         runner_ephemeral_mode_enabled: false
         runner_labels: 
           - dev
-        runner_maximum_count: 10
-        runner_min_running_time: 5
+        runner_maximum_count: 20
+        runner_min_running_time: 10
         runner_pool_config: 
           - cron: "* * 9-18 * * 1-5"
             tz: "US/Eastern"
-            count: 2
+            count: 10
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
+    
     
