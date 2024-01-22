@@ -4,8 +4,6 @@ users: &all-users
 - ambit-abhijeet
 - ambit-amar
 - ambit-gaurav
-- ambit-prajakta
-- ambit-prashant
 - ambit-pravin
 - brunopas-globant
 - colbynh
@@ -14,13 +12,12 @@ users: &all-users
 - fayevanbroeck
 - fornowatlunch
 - franck-bsf
-- ifscore-aws-user
-- ifscore-jenkins-user
 - jairo-gomez
 - Jesusglobant
 - jkastner4855
 - jmvelizf
 - luisfherreram
+- mgodekp
 - mikebegonis
 - mmitchelloperix
 - Mustafa-tns
