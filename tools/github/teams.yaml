@@ -1,9 +1,6 @@
 users: &all-users
 - AAndronaco
 - adammerrillifs
-- ambit-abhijeet
-- ambit-amar
-- ambit-gaurav
 - ambit-pravin
 - brunopas-globant
 - colbynh
@@ -14,7 +11,6 @@ users: &all-users
 - franck-bsf
 - jairo-gomez
 - Jesusglobant
-- jkastner4855
 - jmvelizf
 - luisfherreram
 - mgodekp
