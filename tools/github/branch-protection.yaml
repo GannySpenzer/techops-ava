@@ -46,7 +46,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -336,7 +336,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -492,7 +492,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -645,7 +645,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -868,7 +868,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -1180,7 +1180,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
@@ -1658,7 +1658,7 @@ repo:
           dismissesStaleReviews: false
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: false
