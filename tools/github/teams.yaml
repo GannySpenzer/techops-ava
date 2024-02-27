@@ -49,6 +49,7 @@ repos: &all-repos
   - IFS-UI-Library
   - ifs-devops-cdk
   - ifs-client-beacon
+  - OQL-Builder
   - IFS-QA-API-Framework
   - cloudposse-ref-arch
   - IFS-CI
