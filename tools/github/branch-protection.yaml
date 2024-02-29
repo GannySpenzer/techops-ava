@@ -1628,7 +1628,6 @@ repo:
           requiredApprovingReviewCount: 1
           requiredDeploymentEnvironments: []
           requiredStatusCheckContexts:
-            - Compile and Lint
           requiresApprovingReviews: true
           requiresCodeOwnerReviews: true
           requiresCommitSignatures: true

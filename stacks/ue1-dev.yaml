@@ -9,8 +9,10 @@ components:
       vars:
         name: colby-test
         acl-enabled: false
-
+# dev runners
     github-runner:
+      metadata:
+        component: github-runner
       vars:
         github_app_id: 392996
         github_app_secret_sm_name: github/runner/app/dev
@@ -24,14 +26,39 @@ components:
         runner_ephemeral_mode_enabled: false
         runner_labels: 
           - dev
-        runner_maximum_count: 20
+        runner_maximum_count: 50
         runner_min_running_time: 10
         runner_pool_config: 
-          - cron: "* * 9-18 * * 1-5"
+          - cron: "* * * * * 1-5"
             tz: "US/Eastern"
             count: 10
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
-    
+  # dev test runners
+    github-runner-test:
+      metadata:
+        component: github-runner
+      vars:
+        github_app_id: 397085
+        github_app_secret_sm_name: github/runner/app/dev-test2
+        github_organization: ifscore
+        github_organization_runner_enabled: true
+        instance_lifecycle_type: spot
+        key_pair_name: github-runner-test
+        log_retention: 7
+        runner_additional_security_group_ids:
+          - sg-0e0d2aef8183b7a77
+        runner_ephemeral_mode_enabled: true
+        runner_labels: 
+          - test
+        runner_maximum_count: 5
+        runner_min_running_time: 30
+        # runner_pool_config: 
+        #   - cron: "* * 9-14 * * 1-5"
+        #     tz: "US/Eastern"
+        #     count: 5
+        vpc_id: vpc-09282777707751d2f
+        vpc_subnet_ids: 
+          - subnet-084b35e7b6d0f5578
     
