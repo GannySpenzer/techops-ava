@@ -223,6 +223,197 @@ repo:
           restrictsReviewDismissals: true
           reviewDismissalAllowances:
             nodes: []
+  - name: mono
+    branchProtectionRules:
+      nodes:
+        - pattern: master*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: true
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: sega_master3*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: true
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: true
+          requiresCommitSignatures: true
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: uat*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: uat_hotfix*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts:
+            - Test
+            - Scrutinizer
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: SprintDev*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 2
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
+        - pattern: plan_c*
+          allowsDeletions: false
+          allowsForcePushes: false
+          blocksCreations: false
+          bypassForcePushAllowances:
+            nodes: []
+          bypassPullRequestAllowances:
+            nodes: []
+          dismissesStaleReviews: true
+          isAdminEnforced: false
+          lockAllowsFetchAndMerge: false
+          lockBranch: false
+          pushAllowances:
+            nodes: []
+          requireLastPushApproval: false
+          requiredApprovingReviewCount: 1
+          requiredDeploymentEnvironments: []
+          requiredStatusCheckContexts: []
+          requiresApprovingReviews: true
+          requiresCodeOwnerReviews: false
+          requiresCommitSignatures: false
+          requiresConversationResolution: false
+          requiresDeployments: false
+          requiresLinearHistory: false
+          requiresStatusChecks: true
+          requiresStrictStatusChecks: true
+          restrictsPushes: false
+          restrictsReviewDismissals: true
+          reviewDismissalAllowances:
+            nodes: []
   - name: IFS-QA-UI-Framework
     branchProtectionRules:
       nodes:
