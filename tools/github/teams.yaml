@@ -68,7 +68,6 @@ team:
     repos: *all-repos
     users:
       - colbynh
-      - mikebegonis
       - adammerrillifs
       - tresperanze
       - fornowatlunch
@@ -79,7 +78,6 @@ team:
     repos: *all-repos
     users:
       - colbynh
-      - mikebegonis
       - ryanbradley7
     role: admin
   developers:
