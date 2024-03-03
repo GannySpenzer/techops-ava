@@ -51,6 +51,7 @@ repos: &all-repos
   - ifs-client-beacon
   - OQL-Builder
   - IFS-QA-API-Framework
+  - mono
   - cloudposse-ref-arch
   - IFS-CI
   - IFS-QA-UI-Framework
