@@ -237,7 +237,7 @@ repo:
           dismissesStaleReviews: true
           isAdminEnforced: false
           lockAllowsFetchAndMerge: false
-          lockBranch: true
+          lockBranch: false
           pushAllowances:
             nodes: []
           requireLastPushApproval: true
