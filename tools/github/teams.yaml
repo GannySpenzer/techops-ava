@@ -57,6 +57,7 @@ repos: &all-repos
   - IFS-QA-UI-Framework
   - DevOps
   - Operix-DevOps
+  - devops-test
   - IFS-Mobile-TechTool
   - Automation-JMeter
   - IFS-QA-Automation-300
