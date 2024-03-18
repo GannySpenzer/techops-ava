@@ -1,6 +1,6 @@
 #!/bin/bash -ex
 # shellcheck disable=SC2154,SC2034,SC2128,SC2155,SC2206,SC2207,SC2046,SC2068,SC2125,SC1083
-sleep 60
+sleep 80
 exec > >(tee /var/log/user-data.log | logger -t user-data -s 2>/dev/console) 2>&1
 # --- configurations --------------------------
 
