@@ -18,9 +18,13 @@ components:
         github_organization_runner_enabled: true
         instance_lifecycle_type: spot
         log_retention: 7
+        runner_additional_security_group_ids:
+          - sg-0f21b8551f9a0c017
+          - sg-07f60d71d4fb91106
         runner_ephemeral_mode_enabled: true
         runner_labels: 
           - prod
+          - stage
         runner_maximum_count: 2
         runner_min_running_time: 10
         vpc_id: vpc-e1775384
