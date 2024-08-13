@@ -1,4 +1,18 @@
 # ================================================================== runners ===
+variable "efs" {
+  type = object({
+    enabled = bool
+    name   = string
+    encrypted = bool
+    lifecycle_policy = optional(list(object({
+      transition_to_ia                    = optional(string)
+      transition_to_primary_storage_class = optional(string)
+    })))
+    performance_mode = optional(string, "generalPurpose")
+    sg_description = optional(string)
+  })
+  description = "values for efs"
+}
 
 variable "github_app_secrets" {
   type = object({

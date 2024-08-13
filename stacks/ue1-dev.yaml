@@ -35,11 +35,17 @@ components:
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
+
   # dev test runners
     github-runner-test:
       metadata:
         component: github-runner
       vars:
+        efs: 
+          enabled: true
+          name: github-runner-test-efs
+          encrypted: true
+          sg_description: "EFS for github-runner-test"
         github_app_id: 397085
         github_app_secret_sm_name: github/runner/app/dev-test2
         github_organization: ifscore
@@ -49,16 +55,39 @@ components:
         log_retention: 7
         runner_additional_security_group_ids:
           - sg-0e0d2aef8183b7a77
-        runner_ephemeral_mode_enabled: true
+        runner_ephemeral_mode_enabled: false
         runner_labels: 
           - test
         runner_maximum_count: 5
         runner_min_running_time: 30
-        # runner_pool_config: 
-        #   - cron: "* * 9-14 * * 1-5"
-        #     tz: "US/Eastern"
-        #     count: 5
+        runner_pool_config:
+          - cron: "* * * * * 1-5"
+            tz: "US/Eastern"
+            count: 1
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
     
+    github-runner-efs:
+      metadata:
+        component: efs
+      vars:
+        enabled: true
+        name: github-runner-dev-efs
+        encrypted: true
+        vpc_id: vpc-09282777707751d2f
+        vpc_subnet_ids:
+          - subnet-084b35e7b6d0f5578
+
+    github-runner-efs2:
+      metadata:
+        component: efs
+      vars:
+        enabled: true
+        name: github-runner-dev-efs2
+        encrypted: true
+        vpc_id: vpc-09282777707751d2f
+        vpc_subnet_ids:
+          - subnet-084b35e7b6d0f5578
+
+  

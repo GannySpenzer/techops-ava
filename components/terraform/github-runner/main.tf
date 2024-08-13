@@ -8,6 +8,7 @@ locals {
 module "github_runner" {
   source = "./modules/terraform-aws-github-runner"
   
+  efs                                = var.efs
   github_app_secrets                 = local.github_app_secrets
   github_organization                = var.github_organization
   github_organization_runner_enabled = var.github_organization_runner_enabled

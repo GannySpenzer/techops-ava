@@ -1,12 +1,12 @@
 #!/bin/bash -ex
 # shellcheck disable=SC2154,SC2034,SC2128,SC2155,SC2206,SC2207,SC2046,SC2068,SC2125,SC1083
-sleep 80
 exec > >(tee /var/log/user-data.log | logger -t user-data -s 2>/dev/console) 2>&1
 # --- configurations --------------------------
 
 GHR_CORE_CONFIG_RUN_AS=ec2-user
 GHR_CORE_WORK_DIRECTORY=/mnt/ephemeral/action-runner/work
-GHR_PACKAGE_S3_SOURCE_PATH="${s3_location_runner_distribution}"
+# GHR_PACKAGE_S3_SOURCE_PATH="/techops/components/terraform/github-runner/dist/github-runner-yyrfr3-gaq3sj/runners.zip"
+GHR_PACKAGE_S3_SOURCE_PATH="${s3_location_runner_distribution}" #s3://github-runner-yyrfr3-dist-bcloocn2e9qmd7wmheu20c11/actions-runner-linux.tar.gz
 GHR_PACKAGE_FILENAME=actions-runner.tar.gz
 GHR_SYS_ARCHITECTURE=$(uname -p)
 GHR_SYS_OS=$( ( lsb_release -ds || cat /etc/*release || uname -om ) 2>/dev/null | head -n1 | cut -d "=" -f2- | tr -d '"' )
@@ -60,21 +60,64 @@ export -f provision_instance_stores
 
 # --- install: core -----------------------------
 
-yum upgrade -y
 
-dnf install -y docker
+RETRIES=5
+SUCCESS=0
 
-yum install --allowerasing -y \
-  amazon-cloudwatch-agent \
-  curl \
-  dotnet-sdk-6.0 \
-  git \
-  gnupg2 \
-  jq \
-  make \
-  mdadm \
-  nvme-cli \
-  python-pip
+for ((i=1; i<=RETRIES; i++)); do
+    echo "Attempt $i of $RETRIES to upgrade and install packages..."
+
+    # Clear DNF cache before each attempt to avoid issues with stale or corrupted cache
+    echo "Cleaning DNF cache..."
+    if ! dnf clean all; then
+        echo "Failed to clean DNF cache. Retrying..."
+        sleep 5
+        continue
+    fi
+
+    # Attempt to run yum upgrade
+    if ! yum upgrade -y; then
+        echo "Failed to upgrade packages with yum. Retrying..."
+        sleep 5
+        continue
+    fi
+
+    # Attempt to install Docker with dnf
+    if ! dnf install -y docker; then
+        echo "Failed to install Docker with dnf. Retrying..."
+        sleep 5
+        continue
+    fi
+
+    # Attempt to install packages with yum
+    if ! yum install --allowerasing -y \
+        amazon-cloudwatch-agent \
+        curl \
+        dotnet-sdk-6.0 \
+        git \
+        gnupg2 \
+        jq \
+        make \
+        mdadm \
+        nvme-cli \
+        python-pip; then
+        
+        echo "Failed to install packages with yum. Retrying..."
+        sleep 5
+        continue
+    fi
+
+    # If all commands were successful
+    SUCCESS=1
+    break
+done
+
+if [ $SUCCESS -ne 1 ]; then
+    echo "Failed to complete all commands after $RETRIES attempts."
+    exit 1
+else
+    echo "All packages upgraded and installed successfully!"
+fi
 
 provision_instance_stores
 
@@ -207,3 +250,6 @@ else
   ./svc.sh install "$GHR_CORE_CONFIG_RUN_AS"
   ./svc.sh start
 fi
+
+
+${efs_script}
