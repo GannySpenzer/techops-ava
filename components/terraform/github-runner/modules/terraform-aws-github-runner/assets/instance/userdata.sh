@@ -5,8 +5,7 @@ exec > >(tee /var/log/user-data.log | logger -t user-data -s 2>/dev/console) 2>&
 
 GHR_CORE_CONFIG_RUN_AS=ec2-user
 GHR_CORE_WORK_DIRECTORY=/mnt/ephemeral/action-runner/work
-# GHR_PACKAGE_S3_SOURCE_PATH="/techops/components/terraform/github-runner/dist/github-runner-yyrfr3-gaq3sj/runners.zip"
-GHR_PACKAGE_S3_SOURCE_PATH="${s3_location_runner_distribution}" #s3://github-runner-yyrfr3-dist-bcloocn2e9qmd7wmheu20c11/actions-runner-linux.tar.gz
+GHR_PACKAGE_S3_SOURCE_PATH="${s3_location_runner_distribution}" 
 GHR_PACKAGE_FILENAME=actions-runner.tar.gz
 GHR_SYS_ARCHITECTURE=$(uname -p)
 GHR_SYS_OS=$( ( lsb_release -ds || cat /etc/*release || uname -om ) 2>/dev/null | head -n1 | cut -d "=" -f2- | tr -d '"' )
