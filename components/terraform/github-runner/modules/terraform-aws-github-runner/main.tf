@@ -161,6 +161,8 @@ module "efs" {
   name = var.efs.name
   sg_description = var.efs.sg_description
   encrypted = var.efs.encrypted
+  performance_mode = var.efs.performance_mode
+  throughput_mode = var.efs.throughput_mode
   vpc_subnet_ids = var.vpc_subnet_ids
   vpc_id = var.vpc_id
 }

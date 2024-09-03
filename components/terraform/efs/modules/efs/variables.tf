@@ -37,6 +37,12 @@ variable "sg_description" {
   description = "The description of the security group for an EFS file system"
 }
 
+variable "throughput_mode" {
+  description = "The throughtput mode of the EFS file system"
+  type        = string
+  default     = "bursting"
+}
+
 variable "vpc_id" {
   description = "VPC ID for the EFS mount targets"
   type        = string

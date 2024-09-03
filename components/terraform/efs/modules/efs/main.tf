@@ -50,6 +50,7 @@ resource "aws_efs_file_system" "efs" {
   creation_token = module.efs_label.name
   encrypted      = var.encrypted
   performance_mode = var.performance_mode
+  throughput_mode = var.throughput_mode
 
   tags = {
     Name = module.efs_label.name
