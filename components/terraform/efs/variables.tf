@@ -25,6 +25,12 @@ variable "performance_mode" {
   default     = "generalPurpose"
 }
 
+variable provisioned_throughput_in_mibps {
+  description = "The throughput, measured in MiB/s, that you want to provision for the file system."
+  type        = number
+  default     = 0
+}
+
 variable "sg_description" {
   type        = string
   default     = "EFS security group"

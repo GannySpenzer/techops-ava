@@ -2,6 +2,7 @@ locals {
   enabled = coalesce(var.enabled, module.this.enabled, true)
   efs_name    = coalesce(var.name, module.this.name, "efs-${random_string.efs_random_suffix[0].result}")
   sg_description = coalesce(var.sg_description, "EFS security group for component: ${local.efs_name}") 
+  performance_mode = var.performance_mode == "provisioned" ? var.provisioned_throughput_in_mibps : null
 } 
 
 module "efs_label" {
@@ -51,6 +52,7 @@ resource "aws_efs_file_system" "efs" {
   encrypted      = var.encrypted
   performance_mode = var.performance_mode
   throughput_mode = var.throughput_mode
+  provisioned_throughput_in_mibps = local.performance_mode
 
   tags = {
     Name = module.efs_label.name

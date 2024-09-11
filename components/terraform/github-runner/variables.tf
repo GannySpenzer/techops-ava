@@ -8,7 +8,8 @@ variable "efs" {
       transition_to_primary_storage_class = optional(string)
     })), [{}])
     performance_mode = optional(string, "generalPurpose")
-    throughput_mode = optional(string, "burstable")
+    provisioned_throughput_in_mibps = optional(number)
+    throughput_mode = optional(string, "bursting")
     sg_description = optional(string)
   })
   description = "values for efs"

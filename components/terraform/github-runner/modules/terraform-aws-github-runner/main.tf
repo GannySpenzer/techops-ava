@@ -64,7 +64,6 @@ module "github_runner" {
   aws_region                        = local.aws_region_name
   enable_userdata                   = true
   userdata_content = local.userdata_template
-  # userdata_template = "${path.module}/assets/instance/userdata2.sh"
   enable_runner_detailed_monitoring = true
   enable_ssm_on_runners             = true
   ami_filter                        = { name = [var.instance_ami_name], state = ["available"] }
@@ -163,6 +162,7 @@ module "efs" {
   encrypted = var.efs.encrypted
   performance_mode = var.efs.performance_mode
   throughput_mode = var.efs.throughput_mode
+  provisioned_throughput_in_mibps = var.efs.provisioned_throughput_in_mibps
   vpc_subnet_ids = var.vpc_subnet_ids
   vpc_id = var.vpc_id
 }
