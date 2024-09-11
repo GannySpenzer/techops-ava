@@ -1,3 +1,20 @@
+variable "efs" {
+  type = object({
+    enabled = bool
+    name   = string
+    encrypted = bool
+    lifecycle_policy = optional(list(object({
+      transition_to_ia                    = optional(string)
+      transition_to_primary_storage_class = optional(string)
+    })), [{}])
+    performance_mode = optional(string, "generalPurpose")
+    provisioned_throughput_in_mibps = optional(number)
+    throughput_mode = optional(string, "bursting")
+    sg_description = optional(string)
+  })
+  description = "values for efs"
+}
+
 variable "github_app_id" {
   type = string
   description = "The app id for the Github runner app."
