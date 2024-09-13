@@ -54,6 +54,18 @@ builda:
 buildi:
 	@make build_ubuntu_x86
 
+TEMPLATE_DIR := components/terraform/template
+NEW_DIR := components/terraform
+
+component:
+	@read -p "Enter component name: " name; \
+	if [ -d $(NEW_DIR)/$$name ]; then \
+		echo "Error: Directory $(NEW_DIR)/$$name already exists!"; \
+	else \
+		cp -r $(TEMPLATE_DIR) $(NEW_DIR)/$$name && echo "Component created at $(NEW_DIR)/$$name"; \
+	fi
+
+
 runi:
 	@docker run -it \
 				--rm \
