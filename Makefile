@@ -5,12 +5,12 @@ export ALPINE_VERSION=3.17
 export AWS_CLI_VERSION=2.10.0
 export ATMOS_VERSION=1.45.3
 export PYTHON_VERSION=3.11.2
-export TERRAFORM_VERSION=1.6.6
+export TERRAFORM_VERSION=1.9.5
 export DOCKER_IMAGE ?= atmos
 export DOCKER_TAG ?= 1.0.0
 export DOCKER_IMAGE_NAME ?= $(DOCKER_IMAGE):$(DOCKER_TAG)
 export CONTAINER_NAME ?= local-atmos
-
+export USR_HOME_DIR ?= /home/cicd
 
 
 all: deps build run
@@ -54,6 +54,12 @@ builda:
 buildi:
 	@make build_ubuntu_x86
 
+# Clean up all Docker images related to this project
+clean:
+	@docker images --format "{{.Repository}}:{{.Tag}}" | grep "$(DOCKER_IMAGE)" | xargs -r docker rmi -f
+	@echo "Cleaned up all Docker images related to $(DOCKER_IMAGE)."
+
+
 TEMPLATE_DIR := components/terraform/template
 NEW_DIR := components/terraform
 
@@ -69,26 +75,30 @@ component:
 runi:
 	@docker run -it \
 				--rm \
-				-v "$$PWD:/techops" \
-				-v ~/.aws:/.aws \
+				-v "$$PWD:$(USR_HOME_DIR)/techops" \
+				-v ~/.aws:$(USR_HOME_DIR)/.aws \
 				-v /var/run/docker.sock:/var/run/docker.sock \
-				-v "$$PWD/tools/general/profiles/.bashrc:/root/.bashrc" \
-				-e AWS_CONFIG_FILE="/.aws/config" \
-				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
-				-w "/techops" \
+				-v "$$PWD/tools/general/profiles/.bashrc:$(USR_HOME_DIR)/.bashrc" \
+				-e AWS_CONFIG_FILE="$(USR_HOME_DIR)/.aws/config" \
+				-e AWS_SHARED_CREDENTIALS_FILE="$(USR_HOME_DIR)/.aws/credentials" \
+				-e AWS_ACCESS_KEY_ID \
+				-e AWS_SECRET_ACCESS_KEY \
+				-e AWS_SESSION_TOKEN \
+				-e AWS_DEFAULT_REGION \
+				-w "$(USR_HOME_DIR)/techops" \
 				--name $(CONTAINER_NAME) \
 				"${DOCKER_IMAGE_NAME}_x86";
 
 runa:
 	@docker run -it \
 				--rm \
-				-v "$$PWD:/techops" \
-				-v ~/.aws:/.aws \
+				-v "$$PWD:$(USR_HOME_DIR)/techops" \
+				-v ~/.aws:$(USR_HOME_DIR)/.aws \
 				-v /var/run/docker.sock:/var/run/docker.sock \
-				-v "$$PWD/tools/general/profiles/.bashrc:/root/.bashrc" \
+				-v "$$PWD/tools/general/profiles/.bashrc:$(USR_HOME_DIR)/.bashrc" \
 				-e AWS_CONFIG_FILE="/.aws/config" \
-				-e AWS_SHARED_CREDENTIALS_FILE="/.aws/credentials" \
-				-w "/techops" \
+				-e AWS_SHARED_CREDENTIALS_FILE="$(USR_HOME_DIR)/.aws/credentials" \
+				-w "$(USR_HOME_DIR)/techops" \
 				--name $(CONTAINER_NAME) \
 				"${DOCKER_IMAGE_NAME}_arm";
 
