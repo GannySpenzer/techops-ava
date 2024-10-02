@@ -9,6 +9,14 @@ variable "subnets" {
   type = object({
     name              = string
     availability_zones = list(string)
+   public_subnets_additional_tags = list(object({
+      name  = string
+      value = string
+    }))
+    private_subnets_additional_tags = list(object({
+      name  = string
+      value = string
+    }))
   })
 }
 

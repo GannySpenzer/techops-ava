@@ -1,5 +1,7 @@
 locals {
   vpc_name = coalesce(var.name, module.vpc_label.name)
+  public_subnet_tags = { for tag in var.subnets.public_subnets_additional_tags : tag.name => tag.value }
+  private_subnet_tags = { for tag in var.subnets.private_subnets_additional_tags : tag.name => tag.value }
 }
 
 module "vpc_label" {
@@ -15,7 +17,7 @@ module "vpc" {
   enabled = module.vpc_label.enabled
   namespace = module.vpc_label.namespace
   stage     = module.vpc_label.stage
-  name      = module.vpc_label.name
+  name      = var.name
 
   ipv4_primary_cidr_block = var.cidr_block
 
@@ -32,4 +34,6 @@ module "dynamic_subnets" {
   vpc_id             = module.vpc.vpc_id
   igw_id             = [module.vpc.igw_id]
   ipv4_cidr_block     = [module.vpc.vpc_cidr_block]
+  public_subnets_additional_tags = local.public_subnet_tags
+  private_subnets_additional_tags = local.private_subnet_tags
 }
