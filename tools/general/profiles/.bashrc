@@ -99,37 +99,20 @@ fi
 #fi
 
 
-function assume_role(){
-    TERRAFORM_PROD_ROLE_ARN=arn:aws:iam::503706709474:role/terraform
-    TERRAFORM_DEV_ROLE_ARN=arn:aws:iam::630232151802:role/terraform-dev
+alias operix='/code/operix.sh'
+alias awsume=". awsume"
 
-    local stage=$1
-    local ROLE_ARN
-    local TIMESTAMP
+eval "$(_AWS_SSO_UTIL_COMPLETE=bash_source aws-sso-util)"
 
-    if [[ $stage == "dev" ]]; then 
-        ROLE_NAME_ARG="default-cicd-dev"
-        ROLE_ARN="${TERRAFORM_DEV_ROLE_ARN}"
-    fi
+_AWS_SSO_UTIL_COMPLETE_SCRIPT_DIR=~/.local/share/aws-sso-util
+_AWS_SSO_UTIL_COMPLETE_SCRIPT=$_AWS_SSO_UTIL_COMPLETE_SCRIPT_DIR/complete.sh
+if which aws-sso-util > /dev/null; then
+  mkdir -p $_AWS_SSO_UTIL_COMPLETE_SCRIPT_DIR
+  ({ _AWS_SSO_UTIL_COMPLETE=bash_source aws-sso-util > $_AWS_SSO_UTIL_COMPLETE_SCRIPT.tmp ;
+    mv $_AWS_SSO_UTIL_COMPLETE_SCRIPT.tmp $_AWS_SSO_UTIL_COMPLETE_SCRIPT; } &)
+  if [ -f $_AWS_SSO_UTIL_COMPLETE_SCRIPT ]; then
+    source $_AWS_SSO_UTIL_COMPLETE_SCRIPT
+  fi
+fi
 
-    if [[ $stage == "prod" ]]; then
-        echo prod
-        ROLE_NAME_ARG="default-cicd"
-        ROLE_ARN="${TERRAFORM_PROD_ROLE_ARN}"
-    fi
 
-    TIMESTAMP=$(date +%Y%m%d%H%M%S)
-
-    OUT=$(aws sts assume-role --role-arn "${ROLE_ARN}" --duration-seconds 43200 --role-session-name "${ROLE_NAME_ARG}-${TIMESTAMP}" --profile "${ROLE_NAME_ARG}");\
-
-    AWS_ACCESS_KEY_ID=$(echo "$OUT" | jq -r '.Credentials''.AccessKeyId');\
-    AWS_SECRET_ACCESS_KEY=$(echo "$OUT" | jq -r '.Credentials''.SecretAccessKey');\
-    AWS_SESSION_TOKEN=$(echo "$OUT" | jq -r '.Credentials''.SessionToken');
-
-    export "AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}"
-    export "AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}"
-    export "AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN}"
-}
-
-alias assume-dev='assume_role dev'
-alias assume-prod='assume_role prod'
