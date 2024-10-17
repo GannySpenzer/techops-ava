@@ -75,27 +75,6 @@ component:
 		cp -r $(TEMPLATE_DIR) $(NEW_DIR)/$$name && echo "Component created at $(NEW_DIR)/$$name"; \
 	fi
 
-
-# runi:
-# 	@docker run -it \
-# 				--rm \
-# 				# -v "$$PWD:$(USR_HOME_DIR)/techops" \
-# 				# -v ~/.aws:$(USR_HOME_DIR)/.aws \
-# 				-v "$$PWD:/techops" \
-# 				-v ~/.aws:/.aws \
-# 				-v /var/run/docker.sock:/var/run/docker.sock \
-# 				-v "$$PWD/tools/general/profiles/.bashrc:$(USR_HOME_DIR)/.bashrc" \
-# 				-e AWS_CONFIG_FILE="$(USR_HOME_DIR)/.aws/config" \
-# 				-e AWS_SHARED_CREDENTIALS_FILE="$(USR_HOME_DIR)/.aws/credentials" \
-# 				-e AWS_ACCESS_KEY_ID \
-# 				-e AWS_SECRET_ACCESS_KEY \
-# 				-e AWS_SESSION_TOKEN \
-# 				-e AWS_DEFAULT_REGION \
-# 				-w "/techops" \
-# 				# -w "$(USR_HOME_DIR)/techops" \
-# 				--name $(CONTAINER_NAME) \
-# 				"${DOCKER_IMAGE_NAME}_x86";
-
 runi:
 	@docker run -it \
 				--rm \
