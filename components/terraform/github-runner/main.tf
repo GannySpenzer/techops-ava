@@ -38,7 +38,3 @@ data "aws_secretsmanager_secret" "github_app_secret" {
 data "aws_secretsmanager_secret_version" "github_app_secret_version" {
   secret_id = data.aws_secretsmanager_secret.github_app_secret.id
 }
-
-# output "userdata_post_install" {
-#   value = module.github_runner.userdata_post_install
-# }
