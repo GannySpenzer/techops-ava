@@ -16,6 +16,8 @@ module "github_runner" {
   instance_types                     = var.instance_types
   key_pair_name                      = var.key_pair_name
   log_retention                      = var.log_retention
+  delay_webhook_event                = var.delay_webhook_event
+  instance_ami_name                  = var.instance_ami_name
   runner_binaries_path               = "${path.module}/dist"
   runner_additional_security_group_ids = var.runner_additional_security_group_ids
   runner_role_arns                   = var.runner_role_arns
@@ -24,6 +26,7 @@ module "github_runner" {
   runner_min_running_time            = var.runner_min_running_time
   runner_pool_config                 = var.runner_pool_config
   runner_labels                      = var.runner_labels
+  userdata_enabled                   = var.userdata_enabled
   vpc_id                             = var.vpc_id
   vpc_subnet_ids                     = var.vpc_subnet_ids
 }

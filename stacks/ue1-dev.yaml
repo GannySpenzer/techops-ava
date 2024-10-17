@@ -24,19 +24,24 @@ components:
         github_organization: ifscore
         github_organization_runner_enabled: true
         instance_lifecycle_type: spot
+        instance_ami_name: 
+          - github-runner-al2023-x86_64-2024*
+        instance_types: 
+          - t3.large
         key_pair_name: gh-runner
         log_retention: 7
+        enable_userdata: true
         runner_additional_security_group_ids:
           - sg-0e0d2aef8183b7a77
-        runner_ephemeral_mode_enabled: false
+        runner_ephemeral_mode_enabled: true
         runner_labels: 
           - dev
         runner_maximum_count: 50
         runner_min_running_time: 10
-        runner_pool_config: 
-          - cron: "* * * * * 1-5"
-            tz: "US/Eastern"
-            count: 10
+        # runner_pool_config: 
+        #   - cron: "* * * * * 1-5"
+        #     tz: "US/Eastern"
+        #     count: 10
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
@@ -47,7 +52,7 @@ components:
         component: github-runner
       vars:
         efs: 
-          enabled: false
+          enabled: true
           name: github-runner-test-efs
           encrypted: true
           # performance_mode: maxIO
@@ -58,20 +63,26 @@ components:
         github_app_secret_sm_name: github/runner/app/dev-test2
         github_organization: ifscore
         github_organization_runner_enabled: true
+        delay_webhook_event: 0
         instance_lifecycle_type: spot
+        instance_ami_name: 
+          - github-runner-al2023-x86_64-2024*
+        instance_types: 
+          - t3.large
         key_pair_name: github-runner-test
         log_retention: 7
+        userdata_enabled: true
         runner_additional_security_group_ids:
           - sg-0e0d2aef8183b7a77
-        runner_ephemeral_mode_enabled: false
+        runner_ephemeral_mode_enabled: true
         runner_labels: 
           - test
         runner_maximum_count: 5
         runner_min_running_time: 30
-        runner_pool_config:
-          - cron: "* * * * * 1-5"
-            tz: "US/Eastern"
-            count: 1
+        # runner_pool_config:
+        #   - cron: "* * * * * 1-5"
+        #     tz: "US/Eastern"
+        #     count: 1
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
@@ -80,19 +91,8 @@ components:
       metadata:
         component: efs
       vars:
-        enabled: true
+        enabled: false
         name: github-runner-dev-efs
-        encrypted: true
-        vpc_id: vpc-09282777707751d2f
-        vpc_subnet_ids:
-          - subnet-084b35e7b6d0f5578
-
-    github-runner-efs2:
-      metadata:
-        component: efs
-      vars:
-        enabled: true
-        name: github-runner-dev-efs2
         encrypted: true
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids:

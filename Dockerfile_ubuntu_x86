@@ -21,27 +21,10 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install AWS CLI
-ARG AWS_CLI_VERSION
-RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWS_CLI_VERSION}.zip" -o "awscliv2.zip" \
-    && unzip awscliv2.zip \
-    && rm awscliv2.zip \
-    && ./aws/install \
-    && rm -rf ./aws
-
-# Allows user to run sudo without password
-RUN useradd -m cicd && echo "cicd:cicd" | chpasswd && adduser cicd sudo && echo "cicd ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-
-# Switch to the cicd user for awsume and aws-sso-util installations
-USER cicd
-WORKDIR /home/cicd
-
 # Install pipx
 RUN python3 -m pip install --user pipx --no-cache-dir \
     && python3 -m pipx ensurepath
 
-# Set PATH to include pipx
-ENV PATH="/root/.local/bin:$PATH"
  
 RUN python3 -m pip install --user pipx --no-cache-dir \
     && ~/.local/bin/pipx install awsume \
@@ -50,11 +33,25 @@ RUN python3 -m pip install --user pipx --no-cache-dir \
 # Copy Docker binary from the dind image
 COPY --from=docker:dind /usr/local/bin/docker /usr/local/bin/
 
+# Install AWS CLI
+ARG AWS_CLI_VERSION
+RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWS_CLI_VERSION}.zip" -o "awscliv2.zip" \
+    && unzip awscliv2.zip \
+    && rm awscliv2.zip \
+    && ./aws/install \
+    && rm -rf ./aws
+
 # Install Terraform
 ARG TERRAFORM_VERSION
 RUN wget https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_386.zip
 RUN unzip terraform_${TERRAFORM_VERSION}_linux_386.zip && rm terraform_${TERRAFORM_VERSION}_linux_386.zip
 RUN sudo mv terraform /usr/bin/terraform
 
-# Set PATH to include local pip bin directory for the cicd user
-ENV PATH="/home/cicd/.local/bin:$PATH"
+# Install Packer
+ARG PACKER_VERSION
+RUN wget https://releases.hashicorp.com/packer/${PACKER_VERSION}/packer_${PACKER_VERSION}_linux_386.zip
+RUN /bin/echo "n" | /usr/bin/unzip -o packer_${PACKER_VERSION}_linux_386.zip  && rm packer_${PACKER_VERSION}_linux_386.zip
+RUN sudo mv packer /usr/bin/packer
+
+# Set PATH to include pipx
+ENV PATH="/root/.local/bin:$PATH"

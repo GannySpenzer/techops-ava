@@ -15,6 +15,12 @@ variable "efs" {
   description = "values for efs"
 }
 
+variable delay_webhook_event  {
+  type = number
+  description = "Delay in seconds for the webhook event to be processed."
+  default = 30
+}
+
 variable "github_app_id" {
   type = string
   description = "The app id for the Github runner app."
@@ -36,6 +42,12 @@ variable "github_organization_runner_enabled" {
   default     = true
 }
 
+variable userdata_enabled {
+  type        = bool
+  description = "Toggle to enable userdata for the runner."
+  default     = false
+}
+
 variable "instance_lifecycle_type" {
   type        = string
   description = "Lifecycle type for action runner instances. Options: spot or on-demand.."
@@ -45,6 +57,11 @@ variable "instance_types" {
   type        = set(string)
   description = "Set of instance types for the action runner."
   default     = ["m5ad.large", "m5d.large"]
+}
+
+variable "instance_ami_name" {
+  type        = list(string)
+  description = "Name of the Amazon Machine Image (AMI) for the GitHub Action runner."
 }
 
 variable "key_pair_name" {
