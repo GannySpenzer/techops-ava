@@ -10,12 +10,8 @@ locals {
   docker_config_sm_secret_name = "${local.aws_kv_namespace}/config/docker"
   webhook_password             = coalesce(var.github_app_webhook_password, random_password.webhook.result)
   
-  userdata_template                 = templatefile("${path.module}/assets/instance/userdata.sh", {
-    s3_location_runner_distribution = "s3://${module.github_runner.binaries_syncer.lambda.environment[0].variables.S3_BUCKET_NAME}/${module.github_runner.binaries_syncer.lambda.environment[0].variables.S3_OBJECT_KEY}",
-    efs_script = var.efs.enabled ? templatefile("${path.module}/assets/instance/efs.sh", {
-      efs_fs_dns = module.efs[0].efs_dns_name
-    }) : ""
-  })
+  userdata_data = var.efs.enabled ? templatefile("${path.module}/assets/instance/efs.sh", {
+      efs_fs_dns = module.efs[0].efs_dns_name}) : ""
 }
 
 data "aws_caller_identity" "current" {
@@ -46,7 +42,7 @@ resource "random_string" "github_runner_random_suffix" {
 
 module "github_runner" {
   source  = "philips-labs/github-runner/aws"
-  version = "v5.14.1" # should match local.runner_module_version
+  version = "v5.17.1" # should match local.runner_module_version
 
   prefix                                  = module.github_runner_label.id
   enable_ephemeral_runners                = var.runner_ephemeral_mode_enabled
@@ -62,11 +58,14 @@ module "github_runner" {
   scale_up_reserved_concurrent_executions = -1
 
   aws_region                        = local.aws_region_name
-  enable_userdata                   = true
-  userdata_content = local.userdata_template
+  delay_webhook_event               = var.delay_webhook_event
+  enable_userdata                   = var.userdata_enabled
+  userdata_content                  = local.userdata_data
   enable_runner_detailed_monitoring = true
   enable_ssm_on_runners             = true
-  ami_filter                        = { name = [var.instance_ami_name], state = ["available"] }
+  ami_owners                        = [data.aws_caller_identity.current[0].account_id]
+  
+  ami_filter                        = { name = var.instance_ami_name, state = ["available"] }
   instance_target_capacity_type     = lower(var.instance_lifecycle_type)
   instance_types                    = var.instance_types
   instance_allocation_strategy      = "capacity-optimized"
@@ -138,7 +137,7 @@ resource "random_password" "webhook" {
 
 module "runner_binaries" {
   source  = "cruxstack/artifact-packager/docker"
-  version = "1.3.2"
+  version = "1.3.7"
 
   artifact_src_type      = "directory"
   artifact_dst_directory = coalesce(var.runner_binaries_path, "${path.module}/dist")

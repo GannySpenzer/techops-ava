@@ -15,6 +15,11 @@ variable "efs" {
   })
   description = "values for efs"
 }
+variable delay_webhook_event  {
+  type = number
+  description = "Delay in seconds for the webhook event to be processed."
+  default = 30
+}
 
 variable "github_app_secrets" {
   type = object({
@@ -120,9 +125,8 @@ variable "docker_logins" {
 # ----------------------------------------------------------------- instance ---
 
 variable "instance_ami_name" {
-  type        = string
+  type        = list(string)
   description = "Name of the Amazon Machine Image (AMI) for the GitHub Action runner."
-  default     = "al2023-ami-2023.*-kernel-*-x86_64"
 }
 
 variable "instance_types" {
@@ -139,6 +143,12 @@ variable "instance_lifecycle_type" {
     condition     = contains(["spot", "on-demand"], lower(var.instance_lifecycle_type))
     error_message = "Instance lifecycle type must be either `spot` or `on-demand`."
   }
+}
+
+variable userdata_enabled {
+  type        = bool
+  description = "Toggle to enable userdata for the runner."
+  default     = false
 }
 
 # ------------------------------------------------------------------ logging ---

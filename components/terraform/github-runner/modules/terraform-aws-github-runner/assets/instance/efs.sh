@@ -1,7 +1,12 @@
-#!/bin/bash -ex
+#cloud-boothook
+#!/bin/bash
 # shellcheck disable=SC2154,SC2034,SC2128,SC2155,SC2206,SC2207,SC2046,SC2068,SC2125,SC1083
 
-exec > >(tee /var/log/user-data-efs.log | logger -t user-data-post -s 2>/dev/console) 2>&1
+# Early exit 0 when script has already run for this instance-id,
+# continue if new instance boot.
+cloud-init-per instance do-hosts /bin/false && exit 0
+
+exec > >(tee /var/log/user-data-efs.log | logger -t user-data-efs -s 2>/dev/console) 2>&1
 # --- configurations --------------------------
 
 echo "Mounting EFS..."
