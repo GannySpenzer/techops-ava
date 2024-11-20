@@ -62,4 +62,4 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: ${{ env.DOCKER_IMAGE_NAME }}
         run: |
-          docker run --rm --name ${CONTAINER_NAME} $ECR_REGISTRY/$ECR_REPOSITORY:$DOCKER_IMAGE_TAG /bin/bash -c "echo 'Atmos Container Built Successfully!'"
+          docker run --rm --name test $ECR_REGISTRY/$ECR_REPOSITORY:$DOCKER_IMAGE_TAG /bin/bash -c "echo 'Atmos Container Built Successfully!'"
