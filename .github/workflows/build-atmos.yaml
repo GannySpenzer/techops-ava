@@ -20,7 +20,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Configure AWS Credentials
+      - name: Set Envars
         uses: ifscore/devops-actions/tools/export-envars/v1@main
         with:
           file: docker_envars.env
