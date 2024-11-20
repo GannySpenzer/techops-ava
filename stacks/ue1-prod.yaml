@@ -12,12 +12,21 @@ components:
       metadata:
         component: github-runner
       vars:
+        efs: 
+          enabled: false
+          name: github-runner-prod-efs
+          encrypted: true
+          sg_description: "EFS for github-runner-prod"
         github_app_id: 913233
         github_app_secret_sm_name: github/runner/app/prod
         github_organization: ifscore
         github_organization_runner_enabled: true
         instance_lifecycle_type: spot
         log_retention: 7
+        instance_ami_name: 
+          - github-runner-al2023-x86_64-2024*
+        instance_types: 
+          - t3.large
         runner_additional_security_group_ids:
           - sg-0f21b8551f9a0c017
           - sg-07f60d71d4fb91106
