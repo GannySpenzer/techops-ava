@@ -41,6 +41,7 @@ jobs:
           ECR_REPOSITORY: ${{ env.DOCKER_IMAGE_NAME }}
         run: |
           docker build \
+            -f Dockerfile_ubuntu_x86 \
             --build-arg UBUNTU_VERSION=${UBUNTU_VERSION} \
             --build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
             --build-arg ATMOS_VERSION=${ATMOS_VERSION} \
