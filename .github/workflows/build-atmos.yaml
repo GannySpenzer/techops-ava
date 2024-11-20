@@ -2,8 +2,9 @@ name: Build and Push Atmos Docker Image to ECR
 
 on:
   push:
-    branches:
-      - DEVOPS-758-gh-prebuild-amis
+    paths:
+      ./Dockerfile_ubuntu_x86
+      ./docker_envars.env
   workflow_dispatch:
 
 permissions:
