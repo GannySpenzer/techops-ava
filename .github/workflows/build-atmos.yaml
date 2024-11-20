@@ -6,6 +6,11 @@ on:
       - DEVOPS-758-gh-prebuild-amis
   workflow_dispatch:
 
+permissions:
+  packages: write
+  contents: read
+  id-token: write
+
 jobs:
   build:
     name: Build and Push Docker Image to ECR
