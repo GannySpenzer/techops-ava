@@ -145,7 +145,7 @@ variable "instance_lifecycle_type" {
   }
 }
 
-variable userdata_enabled {
+variable enable_userdata {
   type        = bool
   description = "Toggle to enable userdata for the runner."
   default     = false

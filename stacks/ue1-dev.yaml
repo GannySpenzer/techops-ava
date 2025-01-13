@@ -25,7 +25,7 @@ components:
         github_organization_runner_enabled: true
         instance_lifecycle_type: spot
         instance_ami_name: 
-          - github-runner-al2023-x86_64-2024*
+          - github-runner-al2023-x86_64-202501131703*
         instance_types: 
           - t3.large
         key_pair_name: gh-runner
