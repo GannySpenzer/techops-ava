@@ -24,7 +24,7 @@ components:
         instance_lifecycle_type: spot
         log_retention: 7
         instance_ami_name: 
-          - github-runner-al2023-x86_64-2024*
+          - github-runner-al2023-x86_64-2025*
         instance_types: 
           - t3.large
         runner_additional_security_group_ids:

@@ -1,6 +1,6 @@
 locals {
   enabled = coalesce(var.enabled, module.this.enabled, true)
-  name    = coalesce(var.name, module.this.name, "github-runner-${random_string.github_runner_random_suffix.result}")
+  name    = coalesce(var.name, module.this.name, "github-runner-${random_string.github_runner_random_suffix.result}") 
   runner_module_version = "v5.14.1"
 
   aws_account_id   = module.this.enabled && var.aws_account_id != "" ? var.aws_account_id : try(data.aws_caller_identity.current[0].account_id, "")
@@ -59,7 +59,7 @@ module "github_runner" {
 
   aws_region                        = local.aws_region_name
   delay_webhook_event               = var.delay_webhook_event
-  enable_userdata                   = var.userdata_enabled
+  enable_userdata                   = var.enable_userdata
   userdata_content                  = local.userdata_data
   enable_runner_detailed_monitoring = true
   enable_ssm_on_runners             = true

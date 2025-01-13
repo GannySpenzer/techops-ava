@@ -9,7 +9,7 @@ packer {
 
 variable "runner_version" {
   description = "The version (no v prefix) of the runner software to install https://github.com/actions/runner/releases. The latest release will be fetched from GitHub if not provided."
-  default     = "2.320.0"
+  default     = "2.321.0"
 }
 
 variable "region" {
@@ -93,7 +93,7 @@ data "http" github_runner_release_json {
 }
 
 locals {
-  runner_version = coalesce(var.runner_version, trimprefix(jsondecode(data.http.github_runner_release_json.body).tag_name, "v"))
+  runner_version = coalesce(trimprefix(jsondecode(data.http.github_runner_release_json.body).tag_name, "v"), var.runner_version)
 }
 
 source "amazon-ebs" "githubrunner" {
@@ -106,7 +106,7 @@ source "amazon-ebs" "githubrunner" {
   temporary_security_group_source_public_ip = var.temporary_security_group_source_public_ip
   source_ami_filter {
     filters = {
-      name = "al2023-ami-2023.6.20241010.0-kernel-6.1-x86_64"
+      name = "al2023-ami-2023.*-kernel-6.*-x86_64"
       root-device-type    = "ebs"
       virtualization-type = "hvm"
     }
@@ -155,8 +155,8 @@ build {
   }
 
   provisioner "file" {
-    content = templatefile("../install-runner.sh", {
-      install_runner = templatefile("../../modules/terraform-aws-github-runner/runners/install-runner.sh", {
+    content = templatefile("../../install-runner.sh", {
+      install_runner = templatefile("../../../modules/terraform-aws-github-runner/runners/install-runner.sh", {
         ARM_PATCH                       = ""
         S3_LOCATION_RUNNER_DISTRIBUTION = ""
         RUNNER_ARCHITECTURE             = "x64"
@@ -177,8 +177,8 @@ build {
   }
 
   provisioner "file" {
-    content = templatefile("../start-runner.sh", {
-      start_runner = templatefile("../../modules/terraform-aws-github-runner/runners/start-runner.sh", { metadata_tags = "enabled" })
+    content = templatefile("../../start-runner.sh", {
+      start_runner = templatefile("../../../modules/terraform-aws-github-runner/runners/start-runner.sh", { metadata_tags = "enabled" })
     })
     destination = "/tmp/start-runner.sh"
   }

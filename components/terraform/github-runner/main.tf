@@ -26,7 +26,7 @@ module "github_runner" {
   runner_min_running_time            = var.runner_min_running_time
   runner_pool_config                 = var.runner_pool_config
   runner_labels                      = var.runner_labels
-  userdata_enabled                   = var.userdata_enabled
+  enable_userdata                    = var.enable_userdata
   vpc_id                             = var.vpc_id
   vpc_subnet_ids                     = var.vpc_subnet_ids
 }

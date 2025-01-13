@@ -42,7 +42,7 @@ variable "github_organization_runner_enabled" {
   default     = true
 }
 
-variable userdata_enabled {
+variable enable_userdata {
   type        = bool
   description = "Toggle to enable userdata for the runner."
   default     = false
