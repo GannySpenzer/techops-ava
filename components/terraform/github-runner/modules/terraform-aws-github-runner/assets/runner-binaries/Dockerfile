@@ -4,8 +4,8 @@ WORKDIR /tmp/runner-binaries
 
 RUN apk add --no-cache curl
 
-ENV RUNNER_RELEASE_ARTIFACT_BASE_URL=https://github.com/philips-labs/terraform-aws-github-runner/releases/download
-ARG RUNNER_VERSION=4.2.3
+ENV RUNNER_RELEASE_ARTIFACT_BASE_URL=https://github.com/github-aws-runners/terraform-aws-github-runner/releases/tag/
+ARG RUNNER_VERSION=6.2.3
 
 RUN curl -L "${RUNNER_RELEASE_ARTIFACT_BASE_URL}/v${RUNNER_VERSION}/runner-binaries-syncer.zip" -o runner-binaries-syncer.zip && \
     curl -L "${RUNNER_RELEASE_ARTIFACT_BASE_URL}/v${RUNNER_VERSION}/runners.zip" -o runners.zip && \
