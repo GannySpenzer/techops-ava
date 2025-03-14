@@ -9,5 +9,5 @@ jobs:
     runs-on: dev-k8s1
     steps:
     - run: | 
-        sleep 5m
+        sleep 20m
         echo "🎉 This job uses runner scale set runners!"
