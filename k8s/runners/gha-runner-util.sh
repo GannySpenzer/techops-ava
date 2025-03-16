@@ -1,0 +1,197 @@
+#!/bin/bash
+set -e
+
+COMMAND="$1"
+ENV="$2"
+
+export CHART_CONTROLLER="oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller"
+export CHART_RUNNER="oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set"
+export CLUSTER_NAME=""
+export CONTROLLER_VALUES="$ENV/scaleset-controller-values.yaml"
+export GITHUB_SECRET_NAME="arc-runners-token"
+export INSTALLATION_NAME="$ENV-k8s"
+export NODEGROUP_NAME="github-runners-nodegroup"
+export NODEGROUP_VALUES="$ENV/nodegroup.yaml"
+export PVC_VALUES="$ENV/gh-runner-work-pvc.yaml"
+export RELEASE_CONTROLLER="github-arc-system"
+export RUNNER_VALUES="$ENV/scaleset-values.yaml"
+export RUNNERS_NAMESPACE="github-arc-runners"
+export RUNNERS_SYSTEM_NAMESPACE="github-arc-runners-system"
+
+usage() {
+    echo ""
+    echo "Usage: $0 <install|upgrade|uninstall> <dev|prod>"
+    echo ""
+    echo "Examples:"
+    echo "  $0 install dev"
+    echo "  $0 uninstall prod"
+    echo ""
+    exit 1
+}
+
+install_environment() {
+    # Check and install nodegroup if missing
+    if ! eksctl get nodegroup --cluster "$CLUSTER_NAME" --name "$NODEGROUP_NAME" 2>/dev/null | grep -q "$NODEGROUP_NAME"; then
+        echo "📦 NodeGroup not found for $ENV. Installing..."
+        install_nodegroup
+    else
+        echo "✅ NodeGroup already exists for $ENV. Checking readiness..."
+    fi
+
+    # Install ARC controller only if not installed
+    if ! helm status "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE" >/dev/null 2>&1; then
+        echo "🚀 Installing ARC controller in namespace $RUNNERS_SYSTEM_NAMESPACE..."
+        helm install "$RELEASE_CONTROLLER" "$CHART_CONTROLLER" \
+            --namespace "$RUNNERS_SYSTEM_NAMESPACE" \
+            --create-namespace \
+            -f "$CONTROLLER_VALUES"
+    else
+        echo "✅ ARC controller already installed in namespace $RUNNERS_SYSTEM_NAMESPACE. Skipping."
+    fi
+
+    if ! kubectl get namespace "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        echo "📁 Namespace $RUNNERS_NAMESPACE does not exist. Creating..."
+        kubectl create namespace "$RUNNERS_NAMESPACE"
+    else
+        echo "✅ Namespace $RUNNERS_NAMESPACE already exists."
+    fi
+
+    # Check if GitHub token secret exists
+  if ! kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        echo "🔐 Retrieving GitHub PAT from AWS Secrets Manager..."
+        
+        GITHUB_PAT=$(aws secretsmanager get-secret-value \
+        --secret-id "$ENV/github-bot-pat" \
+        --query SecretString \
+        --output text)
+
+        if [[ -z "$GITHUB_PAT" ]]; then
+        echo "❌ Failed to retrieve GitHub PAT from AWS Secrets Manager."
+        exit 1
+        fi
+
+        echo "🔐 Creating Kubernetes secret $GITHUB_SECRET_NAME..."
+        kubectl create secret generic "$GITHUB_SECRET_NAME" \
+        --from-literal=github_token="$GITHUB_PAT" \
+        -n "$RUNNERS_NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
+  else
+        echo "✅ GitHub PAT secret $GITHUB_SECRET_NAME already exists in namespace $RUNNERS_NAMESPACE. Skipping."
+  fi
+
+    # Install runner scale set only if not installed
+    if ! helm status "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        echo "🚀 Installing runner scale set $INSTALLATION_NAME..."
+        helm install "$INSTALLATION_NAME" "$CHART_RUNNER" \
+            --namespace "$RUNNERS_NAMESPACE" \
+            --create-namespace \
+            -f "$RUNNER_VALUES"
+    else
+        echo "✅ Runner scale set $INSTALLATION_NAME already installed. Skipping."
+    fi
+
+    # Apply PVC only if it doesn't exist
+    PVC_NAME=$(grep -E '^  name:' "$PVC_VALUES" | awk '{print $2}' || echo "gha-runner-work")
+    if [[ -f "$PVC_VALUES" ]] && ! kubectl get pvc "$PVC_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        echo "🚀 Creating PVC $PVC_NAME for runner scale set $INSTALLATION_NAME..."
+        kubectl apply -f "$PVC_VALUES" -n "$RUNNERS_NAMESPACE"
+    else
+        echo "✅ PVC $PVC_NAME already exists in $RUNNERS_NAMESPACE. Skipping."
+    fi
+}
+
+
+upgrade_controller() {
+    echo "🔄 Upgrading ARC controller in namespace $RUNNERS_SYSTEM_NAMESPACE..."
+    helm upgrade "$RELEASE_CONTROLLER" "$CHART_CONTROLLER" \
+        --namespace "$RUNNERS_SYSTEM_NAMESPACE" \
+        -f "$CONTROLLER_VALUES"
+}
+
+upgrade_scaleset() {
+    echo "🔄 Upgrading runner scale set $INSTALLATION_NAME..."
+    helm upgrade "$INSTALLATION_NAME" "$CHART_RUNNER" \
+        --namespace "$RUNNERS_NAMESPACE" \
+        -f "$RUNNER_VALUES"
+}
+
+uninstall_environment() {
+    echo "🗑 Uninstalling runner scale set $INSTALLATION_NAME..."
+    helm uninstall "$INSTALLATION_NAME" --namespace "$RUNNERS_NAMESPACE"
+
+    echo "🗑 Uninstalling ARC controller $RELEASE_CONTROLLER..."
+    helm uninstall "$RELEASE_CONTROLLER" --namespace "$RUNNERS_SYSTEM_NAMESPACE"
+    
+    echo "🗑 Deleting GitHub token secret: $GITHUB_SECRET_NAME"
+    kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE"
+    echo "🧹 Deleting all pods in namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
+
+    echo "🗑 Cleaning up zombie pods..."
+    kubectl delete pods --all -n "$RUNNERS_NAMESPACE" || true
+    kubectl delete pods --all -n "$RUNNERS_SYSTEM_NAMESPACE" || true
+
+    echo "🗑 Cleaning up volume claims..."
+    kubectl delete pv gha-runner-efs-pv
+    kubectl patch pv gha-runner-efs-pv -p '{"metadata":{"finalizers":null}}' --type=merge
+    kubectl delete pvc gha-runner-work -n "$RUNNERS_NAMESPACE"
+
+    echo "💣 Forcing deletion of namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
+    kubectl delete ns "$RUNNERS_NAMESPACE" --grace-period=0 --force || true
+    kubectl delete ns "$RUNNERS_SYSTEM_NAMESPACE" --grace-period=0 --force || true
+    kubectl get namespace "$RUNNERS_SYSTEM_NAMESPACE" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$RUNNERS_SYSTEM_NAMESPACE/finalize" -f - > /dev/null
+    kubectl get namespace "$RUNNERS_NAMESPACE" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$RUNNERS_NAMESPACE/finalize" -f - > /dev/null
+}
+
+uninstall_nodegroup() {
+  echo "🗑 Uninstalling NodeGroup for $ENV..."
+  eksctl delete nodegroup -f "$NODEGROUP_VALUES"
+}
+
+install_nodegroup() {
+  echo "🗑 Installing NodeGroup for $ENV..."
+  eksctl create nodegroup -f "$NODEGROUP_VALUES"
+}
+
+# Validate Arguments
+if [[ $# -ne 2 ]]; then
+  usage
+fi
+
+case "$ENV" in
+  dev)
+    CLUSTER_NAME="dev1-k8s"
+    ENV="dev"
+    ;;
+  prod)
+    CLUSTER_NAME="prod1-east1-k8s"
+    ENV="prod"
+    ;;
+  *)
+    echo "❌ Invalid environment: $ENV"
+    usage
+    ;;
+esac
+
+case "$COMMAND" in
+    install)
+        install_environment
+        ;;
+    upgrade-controller)
+        upgrade_controller
+        ;;
+    upgrade-scaleset)
+        upgrade_scaleset
+        ;;
+    uninstall)
+        uninstall_environment
+        ;;
+    install-nodegroup)
+        install_nodegroup
+        ;;
+    uninstall-nodegroup)
+        uninstall_nodegroup
+        ;;
+    *)
+        echo "❌ Unknown command: $COMMAND"
+        usage
+        ;;
+esac

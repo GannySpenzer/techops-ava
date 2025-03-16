@@ -1,7 +1,7 @@
 githubConfigUrl: "https://github.com/ifscore"
 
 ## githubConfigSecret is the k8s secret information to use when authenticating via the GitHub API.
-githubConfigSecret: dev-arc-runners-token
+githubConfigSecret: arc-runners-token
 
 ## maxRunners is the max number of runners the autoscaling runner set will scale up to.
 maxRunners: 20
@@ -37,6 +37,8 @@ listenerTemplate:
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 template:
     spec:
+      securityContext:
+        fsGroup: 1001
       initContainers:
       - name: init-dind-externals
         image: ghcr.io/actions/actions-runner:latest
@@ -68,8 +70,6 @@ template:
         securityContext:
           privileged: true
         volumeMounts:
-          - name: work
-            mountPath: /home/runner/_work
           - name: dind-sock
             mountPath: /var/run
       - name: dind
@@ -84,15 +84,11 @@ template:
         securityContext:
           privileged: true
         volumeMounts:
-          - name: work
-            mountPath: /home/runner/_work
           - name: dind-sock
             mountPath: /var/run
           - name: dind-externals
             mountPath: /home/runner/externals
       volumes:
-      - name: work
-        emptyDir: {}
       - name: dind-sock
         emptyDir: {}
       - name: dind-externals

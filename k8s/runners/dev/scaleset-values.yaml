@@ -1,0 +1,108 @@
+githubConfigUrl: "https://github.com/ifscore"
+
+## githubConfigSecret is the k8s secret information to use when authenticating via the GitHub API.
+githubConfigSecret: arc-runners-token
+
+## maxRunners is the max number of runners the autoscaling runner set will scale up to.
+maxRunners: 20
+
+## minRunners is the min number of idle runners. The target number of runners created will be
+## calculated as a sum of minRunners and the number of jobs assigned to the scale set.
+minRunners: 0
+
+## listenerTemplate is the PodSpec for each listener Pod
+## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
+listenerTemplate:
+  spec:
+    containers:
+    - name: listener
+      securityContext:
+        runAsUser: 1000
+    tolerations:
+    - key: "dedicated"
+      operator: "Equal"
+      value: "gha-runner"
+      effect: "NoSchedule"
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: nodegroup-type
+              operator: In
+              values:
+              - github-runner
+
+## template is the PodSpec for each runner Pod
+## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
+template:
+    spec:
+      securityContext:
+        fsGroup: 1001
+      initContainers:
+      - name: set-cache-dir-perms
+        image: busybox
+        command: ["sh", "-c", "chown -R 1001:1001 /mnt/efs && echo 'gha-runner:x:1001:runner' >> /etc/group"]
+        volumeMounts:
+          - name: cache
+            mountPath: /mnt/efs
+      - name: init-dind-externals
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["cp", "-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
+        volumeMounts:
+          - name: dind-externals
+            mountPath: /home/runner/tmpDir
+      tolerations:
+          - key: "dedicated"
+            operator: "Equal"
+            value: "gha-runner"
+            effect: "NoSchedule" 
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: nodegroup-type
+                operator: In
+                values:
+                - github-runner
+      containers:
+      - name: runner
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["/home/runner/run.sh"]
+        env:
+          - name: DOCKER_HOST
+            value: unix:///var/run/docker.sock
+        securityContext:
+          privileged: true
+        volumeMounts:
+          - name: cache
+            mountPath: /mnt/efs
+          - name: dind-sock
+            mountPath: /var/run
+      - name: dind
+        image: docker:dind
+        args:
+          - dockerd
+          - --host=unix:///var/run/docker.sock
+          - --group=123
+        env:
+          - name: DOCKER_GROUP_GID
+            value: "123"
+        securityContext:
+          privileged: true
+        volumeMounts:
+          - name: cache
+            mountPath: /mnt/efs
+          - name: dind-sock
+            mountPath: /var/run
+          - name: dind-externals
+            mountPath: /home/runner/externals
+      volumes:
+      - name: cache
+        persistentVolumeClaim:
+          claimName: gha-runner-cache
+      - name: dind-sock
+        emptyDir: {}
+      - name: dind-externals
+        emptyDir: {}

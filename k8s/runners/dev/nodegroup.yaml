@@ -1,0 +1,33 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: dev1-k8s
+  region: us-east-1
+  version: "1.31"
+
+managedNodeGroups:
+  - name: github-runners-nodegroup
+    instanceType: m6a.xlarge
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 5
+    volumeSize: 50
+    volumeType: gp2
+    amiFamily: AmazonLinux2
+    disableIMDSv1: false
+    labels:
+      nodegroup-type: github-runner
+    taints:
+      - key: dedicated
+        value: gha-runner
+        effect: NoSchedule
+    iam:
+      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev1-k8s-nodegroup-nodegro-NodeInstanceRole-5KK4RTV50LOH
+      # withAddonPolicies:
+      #   autoScaler: true
+    privateNetworking: true
+    subnets:
+      - subnet-029d2d2578982ddff 
+      - subnet-02435fc4bf72a3b81 
+      - subnet-084b35e7b6d0f5578 
