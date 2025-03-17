@@ -23,7 +23,7 @@ managedNodeGroups:
         value: gha-runner
         effect: NoSchedule
     iam:
-      instanceRoleARN: arn:aws:iam::503706709474:role/eksctl-prod1-east1-k8s-cluster-ServiceRole-nfpoz98dyDRX
+      instanceRoleARN: arn:aws:iam::503706709474:role/eksctl-prod1-east1-k8s-nodegroup-n-NodeInstanceRole-FWoInTJQWHjJ
       # withAddonPolicies:
       #   autoScaler: true
     privateNetworking: true
