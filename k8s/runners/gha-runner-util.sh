@@ -57,26 +57,26 @@ install_environment() {
     fi
 
     # Check if GitHub token secret exists
-  if ! kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
-        echo "🔐 Retrieving GitHub PAT from AWS Secrets Manager..."
-        
-        GITHUB_PAT=$(aws secretsmanager get-secret-value \
-        --secret-id "$ENV/github-bot-pat" \
-        --query SecretString \
-        --output text)
+    if ! kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+            echo "🔐 Retrieving GitHub PAT from AWS Secrets Manager..."
+            
+            GITHUB_PAT=$(aws secretsmanager get-secret-value \
+            --secret-id "$ENV/github-bot-pat" \
+            --query SecretString \
+            --output text)
 
-        if [[ -z "$GITHUB_PAT" ]]; then
-        echo "❌ Failed to retrieve GitHub PAT from AWS Secrets Manager."
-        exit 1
-        fi
+            if [[ -z "$GITHUB_PAT" ]]; then
+            echo "❌ Failed to retrieve GitHub PAT from AWS Secrets Manager."
+            exit 1
+            fi
 
-        echo "🔐 Creating Kubernetes secret $GITHUB_SECRET_NAME..."
-        kubectl create secret generic "$GITHUB_SECRET_NAME" \
-        --from-literal=github_token="$GITHUB_PAT" \
-        -n "$RUNNERS_NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
-  else
-        echo "✅ GitHub PAT secret $GITHUB_SECRET_NAME already exists in namespace $RUNNERS_NAMESPACE. Skipping."
-  fi
+            echo "🔐 Creating Kubernetes secret $GITHUB_SECRET_NAME..."
+            kubectl create secret generic "$GITHUB_SECRET_NAME" \
+            --from-literal=github_token="$GITHUB_PAT" \
+            -n "$RUNNERS_NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
+    else
+            echo "✅ GitHub PAT secret $GITHUB_SECRET_NAME already exists in namespace $RUNNERS_NAMESPACE. Skipping."
+    fi
 
     # Install runner scale set only if not installed
     if ! helm status "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
@@ -116,29 +116,57 @@ upgrade_scaleset() {
 
 uninstall_environment() {
     echo "🗑 Uninstalling runner scale set $INSTALLATION_NAME..."
-    helm uninstall "$INSTALLATION_NAME" --namespace "$RUNNERS_NAMESPACE"
+    if helm status "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        helm uninstall "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE"
+    else
+        echo "ℹ️ Runner Helm release $INSTALLATION_NAME not found. Skipping."
+    fi
 
     echo "🗑 Uninstalling ARC controller $RELEASE_CONTROLLER..."
-    helm uninstall "$RELEASE_CONTROLLER" --namespace "$RUNNERS_SYSTEM_NAMESPACE"
-    
+    if helm status "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE" >/dev/null 2>&1; then
+        helm uninstall "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE"
+    else
+        echo "ℹ️ Controller Helm release $RELEASE_CONTROLLER not found. Skipping."
+    fi
+
     echo "🗑 Deleting GitHub token secret: $GITHUB_SECRET_NAME"
-    kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE"
+    if kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE"
+    else
+        echo "ℹ️ GitHub secret $GITHUB_SECRET_NAME not found. Skipping."
+    fi
+
     echo "🧹 Deleting all pods in namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
+    kubectl delete pods --all -n "$RUNNERS_NAMESPACE" 2>/dev/null || true
+    kubectl delete pods --all -n "$RUNNERS_SYSTEM_NAMESPACE" 2>/dev/null || true
 
-    echo "🗑 Cleaning up zombie pods..."
-    kubectl delete pods --all -n "$RUNNERS_NAMESPACE" || true
-    kubectl delete pods --all -n "$RUNNERS_SYSTEM_NAMESPACE" || true
+    if [[ -f "$PVC_VALUES" ]]; then
+        PVC_NAME=$(grep -E '^  name:' "$PVC_VALUES" | awk '{print $2}' || echo "gha-runner-work")
+        if kubectl get pvc "$PVC_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+            echo "🗑 Deleting PVC: $PVC_NAME"
+            kubectl delete pvc "$PVC_NAME" -n "$RUNNERS_NAMESPACE"
+        else
+            echo "ℹ️ PVC $PVC_NAME not found. Skipping."
+        fi
 
-    echo "🗑 Cleaning up volume claims..."
-    kubectl delete pv gha-runner-efs-pv
-    kubectl patch pv gha-runner-efs-pv -p '{"metadata":{"finalizers":null}}' --type=merge
-    kubectl delete pvc gha-runner-work -n "$RUNNERS_NAMESPACE"
+        if kubectl get pv gha-runner-efs-pv >/dev/null 2>&1; then
+            echo "🗑 Deleting PersistentVolume gha-runner-efs-pv"
+            kubectl delete pv gha-runner-efs-pv || true
+            kubectl patch pv gha-runner-efs-pv -p '{"metadata":{"finalizers":null}}' --type=merge || true
+        else
+            echo "ℹ️ PV gha-runner-efs-pv not found. Skipping."
+        fi
+    fi
 
     echo "💣 Forcing deletion of namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
-    kubectl delete ns "$RUNNERS_NAMESPACE" --grace-period=0 --force || true
-    kubectl delete ns "$RUNNERS_SYSTEM_NAMESPACE" --grace-period=0 --force || true
-    kubectl get namespace "$RUNNERS_SYSTEM_NAMESPACE" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$RUNNERS_SYSTEM_NAMESPACE/finalize" -f - > /dev/null
-    kubectl get namespace "$RUNNERS_NAMESPACE" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$RUNNERS_NAMESPACE/finalize" -f - > /dev/null
+    for NS in "$RUNNERS_NAMESPACE" "$RUNNERS_SYSTEM_NAMESPACE"; do
+        if kubectl get ns "$NS" >/dev/null 2>&1; then
+            kubectl delete ns "$NS" --grace-period=0 --force || true
+            kubectl get namespace "$NS" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$NS/finalize" -f - || true
+        else
+            echo "ℹ️ Namespace $NS not found. Skipping."
+        fi
+    done
 }
 
 uninstall_nodegroup() {
