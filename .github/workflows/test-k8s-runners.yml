@@ -6,7 +6,7 @@ on:
 
 jobs:
   Explore-GitHub-Actions:
-    runs-on: dev-k8s
+    runs-on: prod-k8s
     steps:
     - run: | 
         sleep 20m
