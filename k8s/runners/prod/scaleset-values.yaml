@@ -10,6 +10,10 @@ maxRunners: 20
 ## calculated as a sum of minRunners and the number of jobs assigned to the scale set.
 minRunners: 0
 
+controllerServiceAccount:
+  namespace: github-arc-runners-system
+  name: github-arc-system-gha-runner-scale-set-controller
+
 ## listenerTemplate is the PodSpec for each listener Pod
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 listenerTemplate:

@@ -7,7 +7,7 @@ replicaCount: 1
 
 image:
   repository: "ghcr.io/actions/gha-runner-scale-set-controller"
-  pullPolicy: always
+  pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
 
@@ -34,7 +34,7 @@ serviceAccount:
   # The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
   # You can not use the default service account for this.
-  name: ""
+  name: "github-arc-system-gha-runner-scale-set-controller"
 
 podAnnotations: {}
 
