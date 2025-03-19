@@ -16,4 +16,6 @@ jobs:
             run: |
                 pwd
                 env
+                NAME=World envsubst <<< 'Hello, $NAME!'
+                echo "github workdir ${{ github.workspace }}"
                 sleep 20m
