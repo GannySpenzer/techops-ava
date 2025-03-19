@@ -20,7 +20,7 @@ export RUNNERS_SYSTEM_NAMESPACE="github-arc-runners-system"
 
 usage() {
     echo ""
-    echo "Usage: $0 <install|upgrade|uninstall> <dev|prod>"
+    echo "Usage: $0 <install|install-nodegroup|upgrade-scaleset|upgrade-controller|uninstall|uninstall-nodegroup> <dev|prod>"
     echo ""
     echo "Examples:"
     echo "  $0 install dev"
@@ -97,6 +97,18 @@ install_environment() {
     else
         echo "✅ PVC $PVC_NAME already exists in $RUNNERS_NAMESPACE. Skipping."
     fi
+
+    # Apply all RBAC files in ./<env>/rbac/ if any exist
+        RBAC_DIR="./$ENV/rbac"
+        if [[ -d "$RBAC_DIR" ]] && compgen -G "$RBAC_DIR/*.yaml" > /dev/null; then
+            echo "🔐 Applying all YAML files in $RBAC_DIR..."
+            for file in "$RBAC_DIR"/*.yaml; do
+                echo "⚙️ Applying RBAC file: $file"
+                kubectl apply -f "$file"
+            done
+        else
+            echo "ℹ️ No YAML files found in $RBAC_DIR. Skipping."
+        fi
 }
 
 

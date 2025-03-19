@@ -6,11 +6,14 @@ The script is idempotent, therefore if install fails at anypoint you can re-run 
 ---
 
 ## 📂 Features
-- Full Install of k8s ARC controller and scale sets for github self hosted runners
+- Full Install of k8s ARC controller, scalesets and nodegroups for github self hosted runners
 - Full Uninstall of ARC environment
 - Install and uninstall EKS node groups
-- Automatically configuration based on environment (`dev`, `prod`)
+- Supports upgrades of individual helm charts for both the arc scaleset and the scaleset controller
+- Automatic configuration based on environment (`dev`, `prod`)
 - Supports persistent volume configuration
+- Supports RBAC configuration
+  - *NOTE*: if RBAC is need create an RBAC subfolder under the env folder labeled 'RBAC'  place any RBAC related yaml files there
 
 ---
 
@@ -23,8 +26,9 @@ The script is idempotent, therefore if install fails at anypoint you can re-run 
 ### 🔧 Commands
 | Command | Description |
 |--------|-------------|
-| `install` | Installs the ARC controller, runner scale set, and node group (if missing) |
-| `upgrade` | Upgrades existing ARC controller and runner scale set deployments |
+| `install` | Installs the ARC controller, runner scale set, rbac (optional) and node group (if missing) |
+| `upgrade-controller` | Upgrades existing ARC controller deployment |
+| `upgrade-scaleset` | Upgrades existing ARC scale set deployment |
 | `uninstall` | Uninstalls Helm deployments and force-deletes namespaces (Does not delete the nodegroup) |
 | `install-nodegroup` | Creates the EKS node group only |
 | `uninstall-nodegroup` | Deletes the EKS node group only |
@@ -47,6 +51,10 @@ The script is idempotent, therefore if install fails at anypoint you can re-run 
 │   └── scaleset-controller-values.yaml
 ├── prod/
 │   ├── nodegroup.yaml
+│   ├── rbac/
+│   │   ├── gha-controller-manager.yaml
+│   │   ├── gha-controller-role.yaml
+│   │   ├── values.yaml
 │   ├── scaleset-values.yaml
 │   └── scaleset-controller-values.yaml
 ```
@@ -90,8 +98,11 @@ During install, the script will prompt for a GitHub Personal Access Token (PAT) 
 # Install dev environment
 ./gha-runner-util.sh install dev
 
-# Upgrade prod environment
-./gha-runner-util.sh upgrade prod
+# Upgrade prod scalset environment
+./gha-runner-util.sh upgrade-scaleset prod
+
+# Upgrade prod controller environment
+./gha-runner-util.sh upgrade-controller prod
 
 # Uninstall dev environment completely
 ./gha-runner-util.sh uninstall dev
