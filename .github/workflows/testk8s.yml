@@ -1,0 +1,19 @@
+name: Slack Notify
+on: 
+    push:
+        branches: k8s-runners
+
+jobs:
+    test:
+        runs-on: k8s-dev
+        name: 'Github Notify'
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
+
+          - name: Debug
+            shell: bash
+            run: |
+                pwd
+                env
+                sleep 20m
