@@ -5,7 +5,7 @@ on:
 
 jobs:
     test:
-        runs-on: k8s-dev
+        runs-on: dev-k8s
         name: 'Github Notify'
         steps:
           - name: Checkout repository
