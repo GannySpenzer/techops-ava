@@ -1,0 +1,43 @@
+name: Build and Push to ECR
+
+on:
+  push:
+    branches: k8s-runners
+    paths:
+      - ./k8s/runners/Dockerfile
+      - .github/workflows/build-and-push-ecr.yml
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: k8s-gha-runner
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: ifscore/devops-actions/aws/assume-role/v1@main
+        with:
+            role-to-assume: arn:aws:iam::503706709474:role/${{ secrets.AWS_ROLE_NAME }}
+            region: us-east-1
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push image to ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: k8s-gha-runner
+        run: |
+          IMAGE_TAG=latest
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      - name: Output pushed image
+        run: |  
+          echo "Image pushed: ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:latest"
