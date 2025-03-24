@@ -1,7 +1,7 @@
-name: Slack Notify
+name: test k8s runners
 on: 
     push:
-        branches: k8s-runners
+        # branches: k8s-runners
 
 jobs:
     test:

@@ -3,9 +3,9 @@ name: Build and Push to ECR
 on:
   push:
     branches: k8s-runners
-    paths:
-      - ./k8s/runners/Dockerfile
-      - .github/workflows/build-and-push-ecr.yml
+    # paths:
+    #   - ./k8s/runners/Dockerfile
+    #   - .github/workflows/build-and-push-ecr.yml
   workflow_dispatch:
 
 env:
