@@ -8,6 +8,15 @@ on:
     #   - .github/workflows/build-and-push-ecr.yml
   workflow_dispatch:
 
+permissions:
+  packages: write
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   IMAGE_NAME: k8s-gha-runner
 
@@ -41,7 +50,7 @@ jobs:
         run: |
           IMAGE_TAG=latest
           docker buildx build ./k8s/runners -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f ./k8s/runners/Dockerfile --push --provenance=false
-          
+
       - name: Output pushed image
         run: |  
           echo "Image pushed: ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:latest"
