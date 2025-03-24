@@ -46,10 +46,12 @@ jobs:
       - name: Build, tag, and push image to ECR
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: k8s-gha-runner
+          ECR_REPOSITORY: k8s-gh-runner
         run: |
           IMAGE_TAG=latest
-          docker buildx build ./k8s/runners -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f ./k8s/runners/Dockerfile --push --provenance=false
+          docker buildx build ./k8s/runners -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f ./k8s/runners/Dockerfile --push --provenance=false \
+            --cache-to=type=registry,ref="$ECR_REPOSITORY:buildcache",image-manifest=true,oci-mediatypes=true,mode=max \
+            --cache-from=type=registry,ref="$$ECR_REPOSITORY:buildcache" 
 
       - name: Output pushed image
         run: |  
