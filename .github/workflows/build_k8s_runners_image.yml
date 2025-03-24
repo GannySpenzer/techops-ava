@@ -19,15 +19,20 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v3
 
-      - name: Configure AWS Credentials
-        uses: ifscore/devops-actions/aws/assume-role/v1@main
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-            role-to-assume: arn:aws:iam::503706709474:role/${{ secrets.AWS_ROLE_NAME }}
-            region: us-east-1
+          role-to-assume: arn:aws:iam::630232151802:role/Github-Actions-Container-Registry-Access
+          role-duration-seconds: 900
+          role-session-name: GitHub_to_AWS
+          aws-region: us-east-1
 
       - name: Log in to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Build, tag, and push image to ECR
         env:
@@ -35,9 +40,8 @@ jobs:
           ECR_REPOSITORY: k8s-gha-runner
         run: |
           IMAGE_TAG=latest
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
-          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-
+          docker buildx build ./k8s/runners -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f ./k8s/runners/Dockerfile --push --provenance=false
+          
       - name: Output pushed image
         run: |  
           echo "Image pushed: ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:latest"
