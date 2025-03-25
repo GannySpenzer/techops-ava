@@ -6,7 +6,7 @@ on:
       - main
       - k8s/runners
     paths:
-      - 'k8s/runners/Dockerfile'
+      - 'k8s/runners/**'
   workflow_dispatch:
 
 permissions:
