@@ -1,8 +1,12 @@
-name: Build and Push to ECR
+name: Build and Push K8s Runners Image
 
 on:
   push:
-    branches: k8s-runners
+    branches: 
+      - main
+      - k8s/runners
+    paths:
+      - 'k8s/runners/Dockerfile'
   workflow_dispatch:
 
 permissions:
@@ -31,48 +35,48 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Login & Push to Primary AWS Account (630232151802)
-        id: push-primary
+      - name: Login & Push to dev AWS Account (630232151802)
+        id: push-dev
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::630232151802:role/Github-Actions-Container-Registry-Access
           aws-region: us-east-1
 
-      - name: Login to Primary ECR
-        id: login-primary
+      - name: Login to dev ECR
+        id: login-dev
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build & Push to Primary ECR
+      - name: Build & Push to dev ECR
         run: |
           docker buildx build ${{ env.CONTEXT }} \
             --load \
             -f ${{ env.DOCKERFILE_PATH }} \
-            -t ${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} \
+            -t ${{ steps.login-dev.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} \
             --push \
             --provenance=false \
-            --cache-to=type=registry,ref="${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache",image-manifest=true,oci-mediatypes=true,mode=max \
-            --cache-from=type=registry,ref="${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache"
+            --cache-to=type=registry,ref="${{ steps.login-dev.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache",image-manifest=true,oci-mediatypes=true,mode=max \
+            --cache-from=type=registry,ref="${{ steps.login-dev.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache"
 
-      - name: Output Primary ECR Image
+      - name: Output dev ECR Image
         run: |
-          echo "Pushed to Primary: ${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
+          echo "Pushed to dev: ${{ steps.login-dev.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
 
-      - name: Login & Push to Secondary AWS Account (503706709474)
-        id: push-secondary
+      - name: Login & Push to prod AWS Account (503706709474)
+        id: push-prod
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::503706709474:role/${{ secrets.AWS_ROLE_NAME }}
           aws-region: us-east-1
 
-      - name: Login to Dev ECR
-        id: login-secondary
+      - name: Login to prod ECR
+        id: login-prod
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Tag & Push to Secondary ECR
+      - name: Tag & Push to prod ECR
         run: |
-          docker tag ${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} ${{ steps.login-secondary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
-          docker push ${{ steps.login-secondary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          docker tag ${{ steps.login-dev.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} ${{ steps.login-prod.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          docker push ${{ steps.login-prod.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
 
-      - name: Output Secondary ECR Image
+      - name: Output prod ECR Image
         run: |
-          echo "Pushed to Secondary: ${{ steps.login-secondary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
+          echo "Pushed to prod: ${{ steps.login-prod.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
