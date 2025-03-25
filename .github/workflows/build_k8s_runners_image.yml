@@ -45,6 +45,7 @@ jobs:
       - name: Build & Push to Primary ECR
         run: |
           docker buildx build ${{ env.CONTEXT }} \
+            --load \
             -f ${{ env.DOCKERFILE_PATH }} \
             -t ${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} \
             --push \
@@ -63,7 +64,7 @@ jobs:
           role-to-assume: arn:aws:iam::503706709474:role/${{ secrets.AWS_ROLE_NAME }}
           aws-region: us-east-1
 
-      - name: Login to Secondary ECR
+      - name: Login to Dev ECR
         id: login-secondary
         uses: aws-actions/amazon-ecr-login@v2
 
@@ -75,7 +76,3 @@ jobs:
       - name: Output Secondary ECR Image
         run: |
           echo "Pushed to Secondary: ${{ steps.login-secondary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
-
-
-          630232151802.dkr.ecr.us-east-1.amazonaws.com/k8s-gh-runner\
-          https://630232151802.dkr.ecr.us-east-1.amazonaws.com/v2/k8s-gh-runner/manifests/buildcache:
