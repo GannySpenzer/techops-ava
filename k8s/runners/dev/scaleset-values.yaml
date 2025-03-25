@@ -10,14 +10,16 @@ maxRunners: 20
 ## calculated as a sum of minRunners and the number of jobs assigned to the scale set.
 minRunners: 0
 
+controllerServiceAccount:
+  namespace: github-arc-runners-system
+  name: github-arc-system-gha-runner-scale-set-controller
+
 ## listenerTemplate is the PodSpec for each listener Pod
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 listenerTemplate:
   spec:
     containers:
     - name: listener
-      securityContext:
-        runAsUser: 1000
     tolerations:
     - key: "dedicated"
       operator: "Equal"
@@ -37,15 +39,7 @@ listenerTemplate:
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 template:
     spec:
-      securityContext:
-        fsGroup: 1001
       initContainers:
-      - name: set-cache-dir-perms
-        image: busybox
-        command: ["sh", "-c", "chown -R 1001:1001 /mnt/efs && echo 'gha-runner:x:1001:runner' >> /etc/group"]
-        volumeMounts:
-          - name: cache
-            mountPath: /mnt/efs
       - name: init-dind-externals
         image: ghcr.io/actions/actions-runner:latest
         command: ["cp", "-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
@@ -68,7 +62,7 @@ template:
                 - github-runner
       containers:
       - name: runner
-        image: ghcr.io/actions/actions-runner:latest
+        image: 630232151802.dkr.ecr.us-east-1.amazonaws.com/k8s-gh-runner:latest
         command: ["/home/runner/run.sh"]
         env:
           - name: DOCKER_HOST
@@ -80,6 +74,8 @@ template:
             mountPath: /mnt/efs
           - name: dind-sock
             mountPath: /var/run
+          - name: work
+            mountPath: /home/runner/_work
       - name: dind
         image: docker:dind
         args:
@@ -92,8 +88,6 @@ template:
         securityContext:
           privileged: true
         volumeMounts:
-          - name: cache
-            mountPath: /mnt/efs
           - name: dind-sock
             mountPath: /var/run
           - name: dind-externals
@@ -105,4 +99,6 @@ template:
       - name: dind-sock
         emptyDir: {}
       - name: dind-externals
+        emptyDir: {}
+      - name: work
         emptyDir: {}

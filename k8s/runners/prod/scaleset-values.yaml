@@ -20,8 +20,6 @@ listenerTemplate:
   spec:
     containers:
     - name: listener
-      securityContext:
-        runAsUser: 1000
     tolerations:
     - key: "dedicated"
       operator: "Equal"
@@ -41,8 +39,6 @@ listenerTemplate:
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 template:
     spec:
-      securityContext:
-        fsGroup: 1001
       initContainers:
       - name: init-dind-externals
         image: ghcr.io/actions/actions-runner:latest
@@ -66,14 +62,14 @@ template:
                 - github-runner
       containers:
       - name: runner
-        image: ghcr.io/actions/actions-runner:latest
+        image: 503706709474.dkr.ecr.us-east-1.amazonaws.com/k8s-gh-runner:latest
         command: ["/home/runner/run.sh"]
         env:
           - name: DOCKER_HOST
             value: unix:///var/run/docker.sock
-        securityContext:
-          privileged: true
         volumeMounts:
+          - name: work
+            mountPath: /home/runner/_work
           - name: dind-sock
             mountPath: /var/run
       - name: dind
@@ -88,11 +84,15 @@ template:
         securityContext:
           privileged: true
         volumeMounts:
+          - name: work
+            mountPath: /home/runner/_work
           - name: dind-sock
             mountPath: /var/run
           - name: dind-externals
             mountPath: /home/runner/externals
       volumes:
+      - name: work
+        emptyDir: {}
       - name: dind-sock
         emptyDir: {}
       - name: dind-externals

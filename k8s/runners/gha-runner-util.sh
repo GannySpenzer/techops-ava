@@ -175,10 +175,22 @@ uninstall_environment() {
         if kubectl get ns "$NS" >/dev/null 2>&1; then
             kubectl delete ns "$NS" --grace-period=0 --force || true
             kubectl get namespace "$NS" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$NS/finalize" -f - || true
+            kubectl get namespace  dev-arc-runners -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/ dev-arc-runners/finalize" -f - || true
         else
             echo "ℹ️ Namespace $NS not found. Skipping."
         fi
     done
+    # Delete any lingering CRs (check first!)
+    kubectl delete autoscalingrunnerset -n "$RUNNERS_NAMESPACE" --all
+    kubectl delete autoscalinglistener -n "$RUNNERS_SYSTEM_NAMESPACE" --all
+
+    # Double-check nothing old is still hanging around
+    kubectl get autoscalingrunnersets.actions.github.com --all-namespaces
+    kubectl get autoscalinglisteners.actions.github.com --all-namespaces
+
+    # Optionally, nuke Helm releases
+    helm list -A | grep k8s | awk '{print $1, $2}' | while read rel ns; do helm uninstall "$rel" -n "$ns"; done
+
 }
 
 uninstall_nodegroup() {
