@@ -49,7 +49,7 @@ jobs:
             -t ${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} \
             --push \
             --provenance=false \
-            --cache-to=type=registry,ref="${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache",mode=max,oci-mediatypes=true \
+            --cache-to=type=registry,ref="${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache",image-manifest=true,oci-mediatypes=true,mode=max \
             --cache-from=type=registry,ref="${{ steps.login-primary.outputs.registry }}/${{ env.IMAGE_NAME }}:buildcache"
 
       - name: Output Primary ECR Image
@@ -75,3 +75,7 @@ jobs:
       - name: Output Secondary ECR Image
         run: |
           echo "Pushed to Secondary: ${{ steps.login-secondary.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}"
+
+
+          630232151802.dkr.ecr.us-east-1.amazonaws.com/k8s-gh-runner\
+          https://630232151802.dkr.ecr.us-east-1.amazonaws.com/v2/k8s-gh-runner/manifests/buildcache:
