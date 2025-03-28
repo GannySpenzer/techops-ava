@@ -37,6 +37,7 @@ The script is idempotent, therefore if install fails at anypoint you can re-run 
 | Name | Description |
 |------|-------------|
 | `dev` | Development environment, reads values from `./dev/` |
+| `stage` | Staging environment, reads values from `./stage/` |
 | `prod` | Production environment, reads values from `./prod/` |
 
 ---
@@ -44,12 +45,7 @@ The script is idempotent, therefore if install fails at anypoint you can re-run 
 ## 📁 Directory Structure
 ```
 ├── gha-runner-util.sh
-├── dev/
-│   ├── gh-runner-work-pvc.yaml
-│   ├── nodegroup.yaml
-│   ├── scaleset-values.yaml
-│   └── scaleset-controller-values.yaml
-├── prod/
+├── <env-name>/
 │   ├── nodegroup.yaml
 │   ├── rbac/
 │   │   ├── gha-controller-manager.yaml

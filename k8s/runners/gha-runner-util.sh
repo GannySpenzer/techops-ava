@@ -20,7 +20,7 @@ export RUNNERS_SYSTEM_NAMESPACE="github-arc-runners-system"
 
 usage() {
     echo ""
-    echo "Usage: $0 <install|install-nodegroup|upgrade-scaleset|upgrade-controller|uninstall|uninstall-nodegroup> <dev|prod>"
+    echo "Usage: $0 <install|install-nodegroup|upgrade-scaleset|upgrade-controller|uninstall|uninstall-nodegroup> <dev|stage|prod>"
     echo ""
     echo "Examples:"
     echo "  $0 install dev"
@@ -116,6 +116,8 @@ upgrade_controller() {
     echo "🔄 Upgrading ARC controller in namespace $RUNNERS_SYSTEM_NAMESPACE..."
     helm upgrade "$RELEASE_CONTROLLER" "$CHART_CONTROLLER" \
         --namespace "$RUNNERS_SYSTEM_NAMESPACE" \
+        --install \
+        --set installCRDs=true \
         -f "$CONTROLLER_VALUES"
 }
 
@@ -199,8 +201,12 @@ uninstall_nodegroup() {
 }
 
 install_nodegroup() {
-  echo "🗑 Installing NodeGroup for $ENV..."
-  eksctl create nodegroup -f "$NODEGROUP_VALUES"
+    if [[ -f "$NODEGROUP_VALUES" ]]; then
+        echo "📦 Installing NodeGroup for $ENV..."
+        echo eksctl create nodegroup -f "$NODEGROUP_VALUES"
+    else
+        echo "❌ NodeGroup values file not found: $NODEGROUP_VALUES. Skipping"
+    fi
 }
 
 # Validate Arguments
@@ -209,18 +215,22 @@ if [[ $# -ne 2 ]]; then
 fi
 
 case "$ENV" in
-  dev)
-    CLUSTER_NAME="dev1-k8s"
-    ENV="dev"
-    ;;
-  prod)
-    CLUSTER_NAME="prod1-east1-k8s"
-    ENV="prod"
-    ;;
-  *)
-    echo "❌ Invalid environment: $ENV"
-    usage
-    ;;
+    dev)
+        CLUSTER_NAME="dev1-k8s"
+        ENV="dev"
+        ;;
+    stage)
+        CLUSTER_NAME="stage1-k8s"
+        ENV="stage"
+        ;;
+    prod)
+        CLUSTER_NAME="prod1-east1-k8s"
+        ENV="prod"
+        ;;
+    *)
+        echo "❌ Invalid environment: $ENV"
+        usage
+        ;;
 esac
 
 case "$COMMAND" in

@@ -1,20 +1,13 @@
 githubConfigUrl: "https://github.com/ifscore"
-
-## githubConfigSecret is the k8s secret information to use when authenticating via the GitHub API.
 githubConfigSecret: arc-runners-token
 
-## maxRunners is the max number of runners the autoscaling runner set will scale up to.
 maxRunners: 20
-
-## minRunners is the min number of idle runners. The target number of runners created will be
-## calculated as a sum of minRunners and the number of jobs assigned to the scale set.
 minRunners: 0
 
 controllerServiceAccount:
   namespace: github-arc-runners-system
   name: github-arc-system-gha-runner-scale-set-controller
 
-## listenerTemplate is the PodSpec for each listener Pod
 ## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 listenerTemplate:
   spec:
@@ -35,8 +28,6 @@ listenerTemplate:
               values:
               - github-runner
 
-## template is the PodSpec for each runner Pod
-## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
 template:
     spec:
       initContainers:
