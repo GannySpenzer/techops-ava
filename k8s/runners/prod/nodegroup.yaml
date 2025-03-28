@@ -30,18 +30,3 @@ managedNodeGroups:
     subnets:
       - subnet-062b2866cc496c04f 
       - subnet-0881a2ea0e8c957de 
-
-      # AmazonEC2ContainerRegistryReadOnly
-# AWS managed
-# 10
-# AmazonECSTaskExecutionRolePolicy
-# AWS managed
-# 5
-# AmazonEKS_CNI_Policy
-# AWS managed
-# 11
-# AmazonEKSWorkerNodePolicy
-# AWS managed
-# 8
-# AmazonSSMManagedInstanceCore
-# AWS managed
