@@ -1,0 +1,90 @@
+githubConfigUrl: "https://github.com/ifscore"
+githubConfigSecret: arc-runners-token
+
+maxRunners: 20
+minRunners: 0
+
+controllerServiceAccount:
+  namespace: github-arc-runners-system
+  name: github-arc-system-gha-runner-scale-set-controller
+
+## For reference: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec
+listenerTemplate:
+  spec:
+    containers:
+    - name: listener
+    tolerations:
+    - key: "dedicated"
+      operator: "Equal"
+      value: "gha-runner"
+      effect: "NoSchedule"
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: nodegroup-type
+              operator: In
+              values:
+              - github-runner
+
+template:
+    spec:
+      initContainers:
+      - name: init-dind-externals
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["cp", "-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
+        volumeMounts:
+          - name: dind-externals
+            mountPath: /home/runner/tmpDir
+      tolerations:
+          - key: "dedicated"
+            operator: "Equal"
+            value: "gha-runner"
+            effect: "NoSchedule" 
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: nodegroup-type
+                operator: In
+                values:
+                - github-runner
+      containers:
+      - name: runner
+        image: 503706709474.dkr.ecr.us-east-1.amazonaws.com/k8s-gh-runner:latest
+        command: ["/home/runner/run.sh"]
+        env:
+          - name: DOCKER_HOST
+            value: unix:///var/run/docker.sock
+        volumeMounts:
+          - name: work
+            mountPath: /home/runner/_work
+          - name: dind-sock
+            mountPath: /var/run
+      - name: dind
+        image: docker:dind
+        args:
+          - dockerd
+          - --host=unix:///var/run/docker.sock
+          - --group=123
+        env:
+          - name: DOCKER_GROUP_GID
+            value: "123"
+        securityContext:
+          privileged: true
+        volumeMounts:
+          - name: work
+            mountPath: /home/runner/_work
+          - name: dind-sock
+            mountPath: /var/run
+          - name: dind-externals
+            mountPath: /home/runner/externals
+      volumes:
+      - name: work
+        emptyDir: {}
+      - name: dind-sock
+        emptyDir: {}
+      - name: dind-externals
+        emptyDir: {}
