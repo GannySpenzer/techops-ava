@@ -1,0 +1,33 @@
+name: Backup Repo To S3
+on: 
+  schedule:
+    - cron: '22 6 * * 0' # Every Sunday at 06:22 UTC (2am EDT )
+
+permissions:
+  packages: write
+  contents: read
+  id-token: write
+
+jobs:
+  s3-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials For Dev Env
+        uses: ifscore/devops-actions/aws/assume-role/v1@main
+        with:
+          role-to-assume: arn:aws:iam::630232151802:role/${{ secrets.AWS_ROLE_NAME }}
+          region: us-east-1
+
+      - name: "Upload repo to S3"
+        uses: ifscore/devops-actions/aws/S3/v1@main
+        with:
+          aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY }}
+          s3-bucket: "operix-github"
+          source-path: .
+          destination-path: "backup/repos/${{ github.repository }}"
+          operation: upload
+          recursive: true
