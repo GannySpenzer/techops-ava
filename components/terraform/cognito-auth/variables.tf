@@ -1,11 +1,11 @@
 variable "cognito_name" {
-  description = "Name of the EFS file system"
+  description = "name of the cognito user pool"
   type        = string
-  default     = "my-efs"
+  default     = ""
 }
 
 variable "cognito_enabled" {
-  description = "Whether to create the EFS file system"
+  description = "enables cognito user pool"
   type        = bool
   default     = true
 }
