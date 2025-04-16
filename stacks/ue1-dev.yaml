@@ -15,7 +15,7 @@ components:
         component: github-runner
       vars:
         efs: 
-            enabled: true
+            enabled: false
             name: github-runner-dev-efs
             encrypted: true
             sg_description: "EFS for github-runner-dev"
@@ -53,7 +53,7 @@ components:
         component: github-runner
       vars:
         efs: 
-          enabled: true
+          enabled: false
           name: github-runner-test-efs
           encrypted: true
           # performance_mode: maxIO
@@ -99,4 +99,19 @@ components:
         vpc_subnet_ids:
           - subnet-084b35e7b6d0f5578
 
+    operix-core-auth:
+      metadata:
+        component: cognito-auth
+      vars:
+        enabled: true
+        name: cognito
+        schemas:
+          - name: "email"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: false
+            required: true
+            string_attribute_constraints:
+              min_length: 5
+              max_length: 50
   
