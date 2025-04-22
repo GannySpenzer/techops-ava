@@ -1,23 +1,31 @@
 locals {
-  enabled = coalesce(var.enabled, module.this.enabled, true)
-  cognito_name    = coalesce(var.name, module.this.name)
-} 
+  enabled   = coalesce(var.enabled, module.this.enabled, true)
+  pool_name = coalesce(var.pool_name, module.this.name)
+}
 
 module "cognito_label" {
   source  = "cloudposse/label/null"
   version = "0.25.0"
 
   enabled = local.enabled
-  name    = local.cognito_name
+  name    = local.pool_name
   context = module.this.context
 }
 
+module "cognito_lambdas" {
+  source = "../modules/cognito_lambdas"
+
+  lambda_role_arn = aws_iam_role.cognito_lambda_role.arn
+
+  lambdas = var.lambdas
+  enabled = local.enabled
+}
 
 resource "aws_cognito_user_pool" "this" {
-  name = local.cognito_name
+  name = local.pool_name
 
-  username_attributes = ["email"]
-  auto_verified_attributes = ["email"]
+  username_attributes      = var.user_attributes
+  auto_verified_attributes = var.auto_verified_attributes
 
   dynamic "schema" {
     for_each = var.schemas
@@ -43,19 +51,13 @@ resource "aws_cognito_user_pool" "this" {
     pre_token_generation           = aws_lambda_function.pre_token_generation.arn
     pre_authentication             = aws_lambda_function.pre_auth.arn
   }
-
-  token_validity_units {
-    access_token = "minutes"
-  }
-
-  access_token_validity = 60
 }
 
 resource "aws_apigatewayv2_authorizer" "jwt_auth" {
-  name                            = "cognito-authorizer"
-  api_id                          = aws_apigatewayv2_api.api.id
-  authorizer_type                 = "JWT"
-  identity_sources                = ["$request.header.Authorization"]
+  name             = var.api_gateway_authorizer.name
+  api_id           = aws_apigatewayv2_api.api.id
+  authorizer_type  = var.api_gateway_authorizer.type
+  identity_sources = var.api_gateway_authorizer.indentity_sources
   jwt_configuration {
     audience = [aws_cognito_user_pool_client.backend_client.id]
     issuer   = "https://${aws_cognito_user_pool.backend_users.endpoint}"

@@ -104,7 +104,11 @@ components:
         component: cognito-auth
       vars:
         enabled: true
-        name: cognito
+        pool_name: operix-core-pool
+        user_attributes:
+          - "email"
+        auto_verified_attributes:
+          - "email"
         schemas:
           - name: "email"
             attribute_data_type: "String"
@@ -114,4 +118,39 @@ components:
             string_attribute_constraints:
               min_length: 5
               max_length: 50
-  
+          - lambdas:
+            - define-auth-challenge: 
+              path: authentication/cognito-define-auth-challenge
+              handler: index.js
+              runtime: nodejs22.x
+              memory_size: 128
+              timeout: 10
+            - create-auth-challenge: 
+              path: authentication/cognito-create-auth-challenge
+              handler: index.js
+              runtime: nodejs22.x
+              memory_size: 128
+              timeout: 10
+            - verify-auth-challenge: 
+              path: authentication/cognito-verify-auth-challenge
+              handler: index.js
+              runtime: nodejs22.x
+              memory_size: 128
+              timeout: 10
+            - pre-token-generation: 
+              path: authentication/cognito-pre-token-generation
+              handler: index.js
+              runtime: nodejs22.x
+              memory_size: 128
+              timeout: 10
+            - pre-signup: 
+              path: authentication/cognito-pre-signup
+              handler: index.js
+              runtime: nodejs22.x
+              memory_size: 128
+              timeout: 10
+        api_gateway_authorizer:
+          name: cognito-authorizer
+          type: JWT
+          indentity_sources:
+            - "$request.header.Authorization"
