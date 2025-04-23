@@ -8,6 +8,6 @@ terraform {
     dynamodb_table = "oprx-gbl-root-tfstate-lock"
     profile        = ""
     role_arn       = "arn:aws:iam::503706709474:role/CICD"
-    encrypt        = "true"
+    encrypt        = true
   }
 }

@@ -41,7 +41,7 @@ resource "aws_iam_policy" "customer_managed" {
   path        = each.value.path
   description = each.value.description
   policy      = each.value.policy
-  tags        = var.tags
+  tags        = module.iam_label.tags
 }
 
 resource "aws_iam_role_policy_attachment" "customer_managed" {
