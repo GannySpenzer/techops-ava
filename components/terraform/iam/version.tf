@@ -4,4 +4,4 @@ terraform {
       source = "hashicorp/aws"
     }
   }
-}
+} 
