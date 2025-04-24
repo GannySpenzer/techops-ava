@@ -44,3 +44,4 @@ terraform.rc
 
 # Other
 **/dist/*
+.DS_Store
