@@ -13,12 +13,9 @@ module "cognito_label" {
 }
 
 module "cognito_lambdas" {
-  source = "../modules/cognito_lambdas"
-
-  lambda_role_arn = aws_iam_role.cognito_lambda_role.arn
-
-  lambdas = var.lambdas
-  enabled = local.enabled
+  source    = "./modules/cognito_lambdas"
+  lambdas   = var.lambdas
+  iam_roles = var.iam_roles
 }
 
 resource "aws_cognito_user_pool" "this" {
@@ -44,23 +41,22 @@ resource "aws_cognito_user_pool" "this" {
   }
 
   lambda_config {
-    create_auth_challenge          = aws_lambda_function.create_auth_challenge.arn
-    define_auth_challenge          = aws_lambda_function.define_auth_challenge.arn
-    verify_auth_challenge_response = aws_lambda_function.verify_auth_challenge_response.arn
-    pre_sign_up                    = aws_lambda_function.pre_sign_up.arn
-    pre_token_generation           = aws_lambda_function.pre_token_generation.arn
-    pre_authentication             = aws_lambda_function.pre_auth.arn
+    create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
+    define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
+    verify_auth_challenge_response = module.cognito_lambdas.lambda_arns["verify-auth-challenge"]
+    pre_sign_up                    = module.cognito_lambdas.lambda_arns["pre-signup"]
+    pre_token_generation           = module.cognito_lambdas.lambda_arns["pre-token-generation"]
+    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-signup"]
   }
 }
 
-resource "aws_apigatewayv2_authorizer" "jwt_auth" {
-  name             = var.api_gateway_authorizer.name
-  api_id           = aws_apigatewayv2_api.api.id
-  authorizer_type  = var.api_gateway_authorizer.type
-  identity_sources = var.api_gateway_authorizer.indentity_sources
-  jwt_configuration {
-    audience = [aws_cognito_user_pool_client.backend_client.id]
-    issuer   = "https://${aws_cognito_user_pool.backend_users.endpoint}"
-  }
-}
-
+# resource "aws_apigatewayv2_authorizer" "jwt_auth" {
+#   name             = var.api_gateway_authorizer.name
+#   api_id           = aws_apigatewayv2_api.api.id
+#   authorizer_type  = var.api_gateway_authorizer.type
+#   identity_sources = var.api_gateway_authorizer.indentity_sources
+#   jwt_configuration {
+#     audience = [aws_cognito_user_pool_client.this.id]
+#     issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
+#   }
+# }

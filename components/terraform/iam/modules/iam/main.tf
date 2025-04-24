@@ -1,16 +1,14 @@
 locals {
-  enabled            = coalesce(var.enabled, module.this.enabled, true)
-  role_name          = var.role_name
-  assume_role_policy = can(fileexists(var.assume_role_policy_file)) && endswith(var.assume_role_policy_file, ".json") ? file(var.assume_role_policy_file) : var.assume_role_policy_string
-
-  resolved_customer_managed_policy_arns = [
-    for p in var.customer_managed_policies : {
-      name        = p.name
-      description = try(p.description, "")
-      path        = try(p.path, "/")
-      policy      = can(fileexists(p.policy)) && endswith(p.policy, ".json") ? file(p.policy) : p.policy
+  enabled   = coalesce(var.enabled, module.this.enabled, true)
+  role_name = var.role_name
+  resolved_customer_managed_policy_arns = {
+    for name, policy in var.customer_managed_policies : name => {
+      name        = policy.name
+      description = try(policy.description, "")
+      path        = try(policy.path, "/")
+      policy      = can(fileexists(policy.policy)) && endswith(policy.policy, ".json") ? file(policy.policy) : policy.policy
     }
-  ]
+  }
 }
 
 module "iam_label" {
@@ -27,7 +25,7 @@ module "iam_label" {
 
 resource "aws_iam_role" "this" {
   name                 = local.role_name
-  assume_role_policy   = local.assume_role_policy
+  assume_role_policy   = var.assume_role_policy_string
   description          = var.description
   max_session_duration = var.max_session_duration
   path                 = var.path
@@ -35,7 +33,7 @@ resource "aws_iam_role" "this" {
 }
 
 resource "aws_iam_policy" "customer_managed" {
-  for_each = { for p in local.resolved_customer_managed_policy_arns : p.name => p }
+  for_each = local.resolved_customer_managed_policy_arns
 
   name        = each.value.name
   path        = each.value.path

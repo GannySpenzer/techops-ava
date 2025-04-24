@@ -1,9 +1,3 @@
-variable "assume_role_policy_file" {
-  type        = string
-  description = "IAM trust policy"
-  default     = ""
-}
-
 variable "assume_role_policy_string" {
   type        = string
   description = "IAM trust policy"
@@ -11,14 +5,14 @@ variable "assume_role_policy_string" {
 }
 
 variable "customer_managed_policies" {
-  description = "List of customer-managed policies to create and attach"
-  type = list(object({
+  description = "Map of customer-managed policies to create and attach"
+  type = map(object({
     name        = string
     description = optional(string, "")
     path        = optional(string, "/")
     policy      = string # JSON policy document or abs path to json file
   }))
-  default = []
+  default = {}
 }
 
 variable "description" {

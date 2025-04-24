@@ -12,7 +12,8 @@ components:
         role_name: simple-s3-role
         description: "Simple S3 role"
         customer_managed_policies:
-          - name: list-s3
+          list-s3:
+            name: list-s3
             policy: /root/techops/config/aws/iam/dev/example_S3_policy.json
             description: "List S3 buckets"
         assume_role_policy_file: /root/techops/config/aws/iam/dev/example_EC2_trust.json

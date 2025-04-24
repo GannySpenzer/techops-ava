@@ -118,37 +118,52 @@ components:
             string_attribute_constraints:
               min_length: 5
               max_length: 50
-          - lambdas:
-            - define-auth-challenge: 
-              path: authentication/cognito-define-auth-challenge
-              handler: index.js
-              runtime: nodejs22.x
-              memory_size: 128
-              timeout: 10
-            - create-auth-challenge: 
-              path: authentication/cognito-create-auth-challenge
-              handler: index.js
-              runtime: nodejs22.x
-              memory_size: 128
-              timeout: 10
-            - verify-auth-challenge: 
-              path: authentication/cognito-verify-auth-challenge
-              handler: index.js
-              runtime: nodejs22.x
-              memory_size: 128
-              timeout: 10
-            - pre-token-generation: 
-              path: authentication/cognito-pre-token-generation
-              handler: index.js
-              runtime: nodejs22.x
-              memory_size: 128
-              timeout: 10
-            - pre-signup: 
-              path: authentication/cognito-pre-signup
-              handler: index.js
-              runtime: nodejs22.x
-              memory_size: 128
-              timeout: 10
+        lambdas:
+          define-auth-challenge:
+            path: authentication/cognito-define-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          create-auth-challenge:
+            path: authentication/cognito-create-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          verify-auth-challenge:
+            path: authentication/cognito-verify-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          pre-token-generation:
+            path: authentication/cognito-pre-token-generation
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          pre-signup:
+            path: authentication/cognito-pre-signup
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+        iam_roles:
+          lambda-cognito-auth:
+            role_name: lambda-cognito-auth
+            description: "Allows lambda to interact with cognito"
+            customer_managed_policies:
+              cognito-auth-lambda-policy:
+                name: cognito-user-access
+                description: "List S3 buckets"
+                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
+            max_session_duration: 3600
         api_gateway_authorizer:
           name: cognito-authorizer
           type: JWT
