@@ -25,9 +25,14 @@ module "lambda_label" {
 
 module "artifact_packager" {
   source               = "cruxstack/artifact-packager/docker"
-  version              = "1.3.7"
-  for_each             = local.enabled ? var.lambdas : {}
-  docker_build_context = "${path.module}/lambdas/${each.value.path}" # Changed from each.key to each.value
+  version             = "1.3.7"
+  for_each            = local.enabled ? var.lambdas : {}
+  
+  docker_build_context = "${path.module}/lambdas/${each.value.path}"
+  docker_build_args = {
+    force_remove = true
+    no_cache     = false
+  }
   docker_build_target  = "package"
   artifact_src_path    = "/tmp/package.zip"
 }
@@ -57,7 +62,11 @@ resource "aws_lambda_function" "cognito_lambdas" {
   source_code_hash = filebase64sha256(module.artifact_packager[each.key].artifact_package_path)
 
   lifecycle {
-    ignore_changes = [source_code_hash]
+    create_before_destroy = true
+    ignore_changes = [
+      source_code_hash,
+      filename
+    ]
   }
 
   tags       = module.lambda_label.tags

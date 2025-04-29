@@ -39,7 +39,7 @@ resource "aws_cognito_user_pool" "this" {
       }
     }
   }
-
+  
   lambda_config {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
@@ -50,13 +50,51 @@ resource "aws_cognito_user_pool" "this" {
   }
 }
 
-# resource "aws_apigatewayv2_authorizer" "jwt_auth" {
-#   name             = var.api_gateway_authorizer.name
-#   api_id           = aws_apigatewayv2_api.api.id
-#   authorizer_type  = var.api_gateway_authorizer.type
-#   identity_sources = var.api_gateway_authorizer.indentity_sources
-#   jwt_configuration {
-#     audience = [aws_cognito_user_pool_client.this.id]
-#     issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
-#   }
-# }
+resource "aws_cognito_resource_server" "this" {
+  for_each = { for rs in var.resource_servers : rs.identifier => rs }
+
+  name       = each.value.name
+  identifier = each.value.identifier
+  user_pool_id = aws_cognito_user_pool.this.id
+
+  dynamic "scope" {
+    for_each = each.value.scopes
+    content {
+      scope_name        = scope.value.scope_name
+      scope_description = scope.value.scope_description
+    }
+  }
+}
+
+resource "aws_cognito_user_pool_client" "this" {
+  name         = var.cognito_user_pool_client.name
+  user_pool_id = aws_cognito_user_pool.this.id
+
+  generate_secret                      = var.cognito_user_pool_client.generate_secret
+  explicit_auth_flows                  = var.cognito_user_pool_client.explicit_auth_flows
+  allowed_oauth_flows                  = var.cognito_user_pool_client.allowed_oauth_flows
+  allowed_oauth_scopes                 = var.cognito_user_pool_client.allowed_oauth_scopes
+  allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
+  callback_urls                        = var.cognito_user_pool_client.callback_urls
+  logout_urls                         = var.cognito_user_pool_client.logout_urls
+
+}
+
+resource "aws_apigatewayv2_api" "api" {
+  name          = var.api_gateway.name
+  protocol_type = var.api_gateway.protocol_type
+  description   = try(var.api_gateway.description, null)
+
+  tags = module.cognito_label.tags
+}
+
+resource "aws_apigatewayv2_authorizer" "jwt_auth" {
+  name             = var.api_gateway_authorizer.name
+  api_id           = aws_apigatewayv2_api.api.id
+  authorizer_type  = var.api_gateway_authorizer.type
+  identity_sources = var.api_gateway_authorizer.indentity_sources
+  jwt_configuration {
+    audience = [aws_cognito_user_pool_client.this.id]
+    issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
+  }
+}
