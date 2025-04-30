@@ -52,7 +52,7 @@ resource "aws_lambda_function" "cognito_lambdas" {
   for_each = local.enabled ? var.lambdas : {}
 
   function_name = each.key
-  role          = module.iam.lambda-cognito-auth.role_arn # Fixed IAM role reference
+  role          = module.iam.lambda-cognito-auth.role_arn
   handler       = each.value.handler
   runtime       = each.value.runtime
   timeout       = each.value.timeout

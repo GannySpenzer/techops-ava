@@ -92,7 +92,7 @@ resource "aws_apigatewayv2_authorizer" "jwt_auth" {
   name             = var.api_gateway_authorizer.name
   api_id           = aws_apigatewayv2_api.api.id
   authorizer_type  = var.api_gateway_authorizer.type
-  identity_sources = var.api_gateway_authorizer.indentity_sources
+  identity_sources = var.api_gateway_authorizer.identity_sources
   jwt_configuration {
     audience = [aws_cognito_user_pool_client.this.id]
     issuer   = "https://${aws_cognito_user_pool.this.endpoint}"

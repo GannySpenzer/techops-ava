@@ -12,7 +12,7 @@ variable "api_gateway_authorizer" {
   type = object({
     name              = string
     type              = string
-    indentity_sources = list(string)
+    identity_sources = list(string)
   })
 }
 
@@ -111,4 +111,3 @@ variable "user_attributes" {
   type        = list(string)
   default     = []
 }
-

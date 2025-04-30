@@ -172,7 +172,7 @@ components:
         api_gateway_authorizer:
           name: "cognito-authorizer"
           type: "JWT"
-          indentity_sources: 
+          identity_sources: 
             - "$request.header.Authorization"
         lambdas:
           define-auth-challenge:
