@@ -1,5 +1,7 @@
 exports.handler = async (event) => {
-  const expectedAnswer = event.request.privateChallengeParameters.answer;
+  if (!event.request) event.request = {};
+  if (!event.response) event.response = {};
+  const expectedAnswer = event.request.privateChallengeParameters?.answer;
   const userAnswer = event.request.challengeAnswer;
 
   event.response.answerCorrect = userAnswer === expectedAnswer;

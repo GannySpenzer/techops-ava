@@ -1,5 +1,6 @@
 exports.handler = async (event) => {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
+  if (!event.response) event.response = {};
 
   event.response.publicChallengeParameters = { code };
   event.response.privateChallengeParameters = { answer: code };
