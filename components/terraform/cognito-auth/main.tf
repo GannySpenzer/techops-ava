@@ -1,0 +1,100 @@
+locals {
+  enabled   = coalesce(var.enabled, module.this.enabled, true)
+  pool_name = coalesce(var.pool_name, module.this.name)
+}
+
+module "cognito_label" {
+  source  = "cloudposse/label/null"
+  version = "0.25.0"
+
+  enabled = local.enabled
+  name    = local.pool_name
+  context = module.this.context
+}
+
+module "cognito_lambdas" {
+  source    = "./modules/cognito_lambdas"
+  lambdas   = var.lambdas
+  iam_roles = var.iam_roles
+}
+
+resource "aws_cognito_user_pool" "this" {
+  name = local.pool_name
+
+  username_attributes      = var.user_attributes
+  auto_verified_attributes = var.auto_verified_attributes
+
+  dynamic "schema" {
+    for_each = var.schemas
+    content {
+      name                     = schema.value.name
+      attribute_data_type      = schema.value.attribute_data_type
+      developer_only_attribute = schema.value.developer_only_attribute
+      mutable                  = schema.value.mutable
+      required                 = schema.value.required
+
+      string_attribute_constraints {
+        min_length = schema.value.string_attribute_constraints.min_length
+        max_length = schema.value.string_attribute_constraints.max_length
+      }
+    }
+  }
+  
+  lambda_config {
+    create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
+    define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
+    verify_auth_challenge_response = module.cognito_lambdas.lambda_arns["verify-auth-challenge"]
+    pre_sign_up                    = module.cognito_lambdas.lambda_arns["pre-signup"]
+    pre_token_generation           = module.cognito_lambdas.lambda_arns["pre-token-generation"]
+    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-signup"]
+  }
+}
+
+resource "aws_cognito_resource_server" "this" {
+  for_each = { for rs in var.resource_servers : rs.identifier => rs }
+
+  name       = each.value.name
+  identifier = each.value.identifier
+  user_pool_id = aws_cognito_user_pool.this.id
+
+  dynamic "scope" {
+    for_each = each.value.scopes
+    content {
+      scope_name        = scope.value.scope_name
+      scope_description = scope.value.scope_description
+    }
+  }
+}
+
+resource "aws_cognito_user_pool_client" "this" {
+  name         = var.cognito_user_pool_client.name
+  user_pool_id = aws_cognito_user_pool.this.id
+
+  generate_secret                      = var.cognito_user_pool_client.generate_secret
+  explicit_auth_flows                  = var.cognito_user_pool_client.explicit_auth_flows
+  allowed_oauth_flows                  = var.cognito_user_pool_client.allowed_oauth_flows
+  allowed_oauth_scopes                 = var.cognito_user_pool_client.allowed_oauth_scopes
+  allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
+  callback_urls                        = var.cognito_user_pool_client.callback_urls
+  logout_urls                          = var.cognito_user_pool_client.logout_urls
+
+}
+
+resource "aws_apigatewayv2_api" "api" {
+  name          = var.api_gateway.name
+  protocol_type = var.api_gateway.protocol_type
+  description   = try(var.api_gateway.description, null)
+
+  tags = module.cognito_label.tags
+}
+
+resource "aws_apigatewayv2_authorizer" "jwt_auth" {
+  name             = var.api_gateway_authorizer.name
+  api_id           = aws_apigatewayv2_api.api.id
+  authorizer_type  = var.api_gateway_authorizer.type
+  identity_sources = var.api_gateway_authorizer.identity_sources
+  jwt_configuration {
+    audience = [aws_cognito_user_pool_client.this.id]
+    issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
+  }
+}

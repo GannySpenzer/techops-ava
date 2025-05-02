@@ -15,7 +15,7 @@ components:
         component: github-runner
       vars:
         efs: 
-            enabled: true
+            enabled: false
             name: github-runner-dev-efs
             encrypted: true
             sg_description: "EFS for github-runner-dev"
@@ -53,7 +53,7 @@ components:
         component: github-runner
       vars:
         efs: 
-          enabled: true
+          enabled: false
           name: github-runner-test-efs
           encrypted: true
           # performance_mode: maxIO
@@ -99,4 +99,124 @@ components:
         vpc_subnet_ids:
           - subnet-084b35e7b6d0f5578
 
-  
+    operix-core-auth:
+      metadata:
+        component: cognito-auth
+      vars:
+        enabled: true
+        pool_name: operix-core-pool
+        user_attributes:
+          - "email"
+        auto_verified_attributes:
+          - "email"
+        schemas:
+          - name: "email"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: false
+            required: true
+            string_attribute_constraints:
+              min_length: 5
+              max_length: 50
+          - name: "name"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: true
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 100
+          - name: "custom:application"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: false  
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 50
+          - name: "custom:tenant"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: false  # Must be false for custom attributes
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 50
+        cognito_user_pool_client:
+          name: "operix-core-client"
+          generate_secret: true
+          explicit_auth_flows:
+            - "CUSTOM_AUTH_FLOW_ONLY"
+          allowed_oauth_flows:
+            - "client_credentials"
+          allowed_oauth_scopes:
+            - "api/read.app1"  # Format: {identifier}/{scope_name}
+            - "api/write.app2"
+          allowed_oauth_flows_user_pool_client: true
+          callback_urls:
+            - "https://example.com/callback"
+          logout_urls:
+            - "https://example.com/logout"
+        resource_servers:
+          - identifier: "api"
+            name: "API"
+            scopes:
+              - scope_name: "read.app1"  
+                scope_description: "Read access for app1"
+              - scope_name: "write.app2"  
+                scope_description: "Write access for app2"
+        api_gateway:
+          name: "operix-core-api"
+          protocol_type: "HTTP"
+          description: "Core API Gateway"
+        api_gateway_authorizer:
+          name: "cognito-authorizer"
+          type: "JWT"
+          identity_sources: 
+            - "$request.header.Authorization"
+        lambdas:
+          define-auth-challenge:
+            path: authentication/cognito-define-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          create-auth-challenge:
+            path: authentication/cognito-create-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          verify-auth-challenge:
+            path: authentication/cognito-verify-auth-challenge
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          pre-token-generation:
+            path: authentication/cognito-pre-token-generation
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+          pre-signup:
+            path: authentication/cognito-pre-signup
+            handler: index.js
+            runtime: nodejs22.x
+            memory_size: 128
+            timeout: 10
+            role_name: lambda-cognito-auth
+        iam_roles:
+          lambda-cognito-auth:
+            role_name: lambda-cognito-auth
+            description: "Allows lambda to interact with cognito"
+            customer_managed_policies:
+              cognito-auth-lambda-policy:
+                name: cognito-user-access
+                description: "List S3 buckets"
+                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
+            max_session_duration: 3600
