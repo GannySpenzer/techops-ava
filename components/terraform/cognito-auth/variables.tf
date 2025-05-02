@@ -12,7 +12,7 @@ variable "api_gateway_authorizer" {
   type = object({
     name              = string
     type              = string
-    identity_sources = list(string)
+    identity_sources  = list(string)
   })
 }
 
@@ -38,7 +38,7 @@ variable "cognito_user_pool_client" {
     allowed_oauth_scopes                  = optional(list(string))
     allowed_oauth_flows_user_pool_client  = optional(bool)
     callback_urls                         = optional(list(string))
-    logout_urls                          = optional(list(string))
+    logout_urls                           = optional(list(string))
   })
 }
 

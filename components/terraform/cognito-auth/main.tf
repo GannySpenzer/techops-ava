@@ -76,7 +76,7 @@ resource "aws_cognito_user_pool_client" "this" {
   allowed_oauth_scopes                 = var.cognito_user_pool_client.allowed_oauth_scopes
   allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
   callback_urls                        = var.cognito_user_pool_client.callback_urls
-  logout_urls                         = var.cognito_user_pool_client.logout_urls
+  logout_urls                          = var.cognito_user_pool_client.logout_urls
 
 }
 
