@@ -1,4 +1,4 @@
-export const handler = async (event: any) => {
+export const handler = async (event) => {
   const { request } = event;
   
   // Check for required custom attributes

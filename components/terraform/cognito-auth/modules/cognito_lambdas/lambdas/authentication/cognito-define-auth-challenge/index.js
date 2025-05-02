@@ -1,4 +1,6 @@
 exports.handler = async (event) => {
+  if (!event.request) event.request = {};
+  if (!event.response) event.response = {};
   const session = event.request.session || [];
 
   if (session.length === 0) {
