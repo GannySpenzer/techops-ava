@@ -1,4 +1,4 @@
-exports.handler = async (event) => {
+const handler = async (event) => {
   if (!event.request) event.request = {};
   console.log('Pre token generation event:', JSON.stringify(event, null, 2));
 
@@ -11,7 +11,6 @@ exports.handler = async (event) => {
   }
 
   // Convert application string to scope format
-  // Format: api/{application}.{permission}
   const applications = application.split(',').map(app => app.trim());
   const scopes = applications.flatMap(app => [
     `api/${app}.read`,
@@ -22,8 +21,7 @@ exports.handler = async (event) => {
     claimsOverrideDetails: {
       claimsToAddOrOverride: {
         scope: scopes.join(' '),
-        application: application, // Add original application attribute
-        // Include resource server identifier in token
+        application: application,
         resource: 'api'
       }
     }
@@ -32,3 +30,5 @@ exports.handler = async (event) => {
   console.log('Modified token claims:', JSON.stringify(event.response, null, 2));
   return event;
 };
+
+module.exports = { handler };

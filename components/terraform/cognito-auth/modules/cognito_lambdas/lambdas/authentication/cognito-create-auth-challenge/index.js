@@ -1,5 +1,7 @@
-exports.handler = async (event) => {
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
+const generateCode = () => Math.floor(100000 + Math.random() * 900000).toString();
+
+const handler = async (event) => {
+  const code = generateCode();
   if (!event.response) event.response = {};
 
   event.response.publicChallengeParameters = { code };
@@ -10,3 +12,6 @@ exports.handler = async (event) => {
 
   return event;
 };
+
+// Use CommonJS exports for AWS Lambda compatibility
+module.exports = { handler };

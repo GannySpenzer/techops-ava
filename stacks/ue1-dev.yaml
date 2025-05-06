@@ -177,35 +177,35 @@ components:
         lambdas:
           define-auth-challenge:
             path: authentication/cognito-define-auth-challenge
-            handler: index.js
+            handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth
           create-auth-challenge:
             path: authentication/cognito-create-auth-challenge
-            handler: index.js
+            handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
-            handler: index.js
+            handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
-            handler: index.js
+            handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth
           pre-signup:
             path: authentication/cognito-pre-signup
-            handler: index.js
+            handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10

@@ -1,4 +1,4 @@
-exports.handler = async (event) => {
+const handler = async (event) => {
   // Validate event structure
   if (!event?.request?.privateChallengeParameters) {
     console.error('Missing required challenge parameters:', JSON.stringify(event, null, 2));
@@ -19,3 +19,5 @@ exports.handler = async (event) => {
   console.log(`Challenge verification result: ${event.response.answerCorrect}`);
   return event;
 };
+
+module.exports = { handler };
