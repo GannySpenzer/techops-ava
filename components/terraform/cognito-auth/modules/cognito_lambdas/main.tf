@@ -31,7 +31,7 @@ module "artifact_packager" {
   docker_build_context = "${path.module}/lambdas/${each.value.path}"
   docker_build_args = {
     force_remove = true
-    no_cache     = false
+    no_cache     = true
   }
   docker_build_target  = "package"
   artifact_src_path    = "/tmp/package.zip"
@@ -63,13 +63,24 @@ resource "aws_lambda_function" "cognito_lambdas" {
 
   lifecycle {
     create_before_destroy = true
-    ignore_changes = [
-      source_code_hash,
-      filename
-    ]
+    # ignore_changes = [
+    #   source_code_hash,
+    #   filename
+    # ]
   }
 
   tags       = module.lambda_label.tags
   depends_on = [module.iam, module.artifact_packager]
+}
+
+resource "aws_lambda_permission" "cognito_invoke" {
+  for_each = local.enabled ? var.lambdas : {}
+
+  statement_id  = "AllowCognitoInvoke"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.cognito_lambdas[each.key].function_name
+  principal     = "cognito-idp.amazonaws.com"
+  
+  source_arn = var.user_pool_arn
 }
 

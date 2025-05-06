@@ -1,4 +1,4 @@
-exports.handler = async (event) => {
+const handler = async (event) => {
   if (!event.request) event.request = {};
   if (!event.response) event.response = {};
   const session = event.request.session || [];
@@ -21,3 +21,5 @@ exports.handler = async (event) => {
 
   return event;
 };
+
+module.exports = { handler };

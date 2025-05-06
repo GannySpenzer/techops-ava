@@ -1,7 +1,9 @@
-export const handler = async (event) => {
-  const { request } = event;
+const validateAttributes = (request) => {
+  if (!request?.userAttributes) {
+    console.error('Missing userAttributes in request');
+    throw new Error('Invalid request: missing userAttributes');
+  }
   
-  // Check for required custom attributes
   if (!request.userAttributes['custom:application']) {
     throw new Error('Application attribute is required');
   }
@@ -9,7 +11,12 @@ export const handler = async (event) => {
   if (!request.userAttributes['custom:tenant']) {
     throw new Error('Tenant attribute is required');
   }
-  
-  // If all checks pass, allow the sign-up
+};
+
+const handler = async (event) => {
+  const { request } = event;
+  validateAttributes(request);
   return event;
 };
+
+module.exports = { handler };

@@ -24,3 +24,7 @@ variable "lambdas" {
   }))
 }
 
+variable "user_pool_arn" {
+  description = "ARN of the Cognito User Pool"
+  type        = string
+}
