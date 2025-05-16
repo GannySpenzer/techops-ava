@@ -1,0 +1,51 @@
+name: Deploy to K8s Template
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        description: Environment to deploy to
+        required: true
+      region:
+        type: string
+        description: Region to deploy to
+        required: true
+        default: us-east-1
+
+permissions:
+  packages: write
+  contents: read
+  id-token: write
+
+jobs:
+  deploy-terraform:
+    name: Deploy terraform
+    runs-on: dev-k8s
+    environment: ${{ inputs.environment }}
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+    
+    - name: Set target aws account id
+      run: |
+        if [[ "${{ inputs.environment }}" == "prod" ]]; then
+          echo "TARGET_ACCOUNT_ID=${{ vars.AWS_PROD_ACCOUNT_ID }}" >> $GITHUB_ENV
+        else
+          echo "TARGET_ACCOUNT_ID=${{ vars.AWS_DEV_ACCOUNT_ID }}" >> $GITHUB_ENV
+        fi
+
+    - name: Configure AWS Credentials for ${{ inputs.environment }} 
+      uses: ifscore/devops-actions/aws/assume-role/v1@main
+      with:
+        role-to-assume: arn:aws:iam::${{ env.TARGET_ACCOUNT_ID }}:role/${{ secrets.AWS_ROLE_NAME }}
+        region: ${{ inputs.region }}
+    
+    - uses: hashicorp/setup-terraform@v3
+
+    - name: Setup Atmos
+      uses: cloudposse/github-action-setup-atmos
+
+
+
+    

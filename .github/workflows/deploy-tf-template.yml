@@ -1,0 +1,56 @@
+name: Deploy to K8s Template
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        description: Environment to deploy to
+        required: true
+      region:
+        type: string
+        description: Region to deploy to
+        required: true
+        default: us-east-1
+
+permissions:
+  packages: write
+  contents: read
+  id-token: write
+
+jobs:
+  deploy-terraform:
+    name: Deploy terraform
+    runs-on: dev-k8s
+    environment: ${{ inputs.environment }}
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+
+    - name: Configure AWS Credentials Prod ECR 
+      uses: ifscore/devops-actions/aws/assume-role/v1@main
+      with:
+        role-to-assume: arn:aws:iam::${{ vars.AWS_PROD_ACCOUNT_ID }}:role/${{ secrets.AWS_ROLE_NAME }}
+        region: ${{ inputs.region }}
+    
+    - name: Pull atmos image from ECR
+      run: |
+        echo "Pulling atmos image from ECR"
+        docker pull 503706709474.dkr.ecr.${{ inputs.region }}.amazonaws.com/atmos:1.0.0
+
+    - name: Configure AWS dev credentials
+      uses: ifscore/devops-actions/aws/assume-role/v1@main
+      with:
+        role-to-assume: arn:aws:iam::${{ vars.AWS_DEV_ACCOUNT_ID }}:role/${{ secrets.AWS_ROLE_NAME }}
+        region: ${{ inputs.region }}
+
+    - name: Run atmos
+      run: |
+        echo "Running atmos"
+        docker run --rm -v ${{ github.workspace }}:/atmos -w /atmos \
+          -e AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }} \
+          -e AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }} \
+          -e AWS_SESSION_TOKEN=${{ secrets.AWS_SESSION_TOKEN }} \
+          503706709474.dkr.ecr.${{ inputs.region }}.amazonaws.com/atmos:1.0.0 \
+          atmos deploy --env ${{ inputs.environment }} --region ${{ inputs.region }} --force
+    

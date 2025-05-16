@@ -1,0 +1,20 @@
+name: Deploy To Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: string
+        description: Environment to deploy to
+        required: true
+        default: dev
+    
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    uses: ./.github/workflows/deploy-tf-template.yml
+    with:
+      environment: stage
+      region: us-east-1
+    secrets: inherit
+    
