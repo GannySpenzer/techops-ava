@@ -126,7 +126,7 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 100
-          - name: "custom:application"
+          - name: "application"
             attribute_data_type: "String"
             developer_only_attribute: false
             mutable: true
@@ -134,11 +134,11 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 50
-          - name: "custom:tenant"
+          - name: "instance"
             attribute_data_type: "String"
             developer_only_attribute: false
             mutable: true
-            required: false  # Must be false for custom attributes
+            required: false  
             string_attribute_constraints:
               min_length: 1
               max_length: 50

@@ -3,8 +3,8 @@ name: Build and Push Atmos Docker Image to ECR
 on:
   push:
     paths:
-      ./Dockerfile_ubuntu_x86
-      ./docker_envars.env
+      - ./Dockerfile_ubuntu_x86
+      - ./docker_envars.env
   workflow_dispatch:
 
 permissions:
