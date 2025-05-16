@@ -13,9 +13,10 @@ module "cognito_label" {
 }
 
 module "cognito_lambdas" {
-  source    = "./modules/cognito_lambdas"
-  lambdas   = var.lambdas
-  iam_roles = var.iam_roles
+  source        = "./modules/cognito_lambdas"
+  lambdas       = var.lambdas
+  iam_roles     = var.iam_roles
+  user_pool_arn = aws_cognito_user_pool.this.arn
 }
 
 resource "aws_cognito_user_pool" "this" {

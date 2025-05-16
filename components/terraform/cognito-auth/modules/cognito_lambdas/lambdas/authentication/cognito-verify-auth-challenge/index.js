@@ -28,3 +28,5 @@ const handler = async (event) => {
     throw error;
   }
 };
+
+module.exports = { handler };

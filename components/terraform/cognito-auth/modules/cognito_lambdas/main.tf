@@ -79,10 +79,6 @@ resource "aws_lambda_function" "cognito_lambdas" {
 
   lifecycle {
     create_before_destroy = true
-    ignore_changes = [
-      source_code_hash,
-      filename
-    ]
   }
 
   # Add tags from context

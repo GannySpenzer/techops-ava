@@ -47,3 +47,5 @@ const handler = async (event) => {
     return event;
   }
 };
+
+module.exports = { handler };
