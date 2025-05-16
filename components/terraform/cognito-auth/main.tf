@@ -104,7 +104,7 @@ resource "aws_lambda_permission" "cognito_invoke" {
 
   statement_id  = "AllowCognitoInvoke"
   action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.cognito_lambdas[each.key].function_name
+  function_name = module.cognito_lambdas.mapped_lambdas[each.key].name
   principal     = "cognito-idp.amazonaws.com"
 
   source_arn = aws_cognito_user_pool.this.arn

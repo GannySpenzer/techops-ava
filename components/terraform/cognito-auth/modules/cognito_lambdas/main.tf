@@ -15,12 +15,24 @@ locals {
   })
 }
 
-module "lambda_label" {
-  source  = "cloudposse/label/null"
-  version = "0.25.0"
+resource "random_string" "lambda" {
+  for_each = local.enabled ? var.lambdas : {}
 
-  enabled = local.enabled
-  context = module.this.context
+  length  = 8
+  special = false
+  lower   = true
+  upper   = false
+  numeric = true
+}
+
+resource "random_string" "iam" {
+  for_each = var.iam_roles
+
+  length  = 8
+  special = false
+  lower   = true
+  upper   = false
+  numeric = true
 }
 
 module "artifact_packager" {
@@ -34,22 +46,29 @@ module "artifact_packager" {
   artifact_src_path    = "/tmp/package.zip"
 }
 
+# IAM roles with simple random string suffix
 module "iam" {
   source   = "../../../iam/modules/iam"
   for_each = var.iam_roles
 
-  role_name                 = each.value.role_name
+  # Simple format: role_name-randomstring
+  role_name                 = "${each.value.role_name}-${random_string.iam[each.key].result}"
   description               = each.value.description
   assume_role_policy_string = local.assume_role_policy_string
   customer_managed_policies = each.value.customer_managed_policies
   max_session_duration      = each.value.max_session_duration
+
+  # Add tags from context
+  tags = module.this.tags
 }
 
+# Lambda functions with random string suffix
 resource "aws_lambda_function" "cognito_lambdas" {
   for_each = local.enabled ? var.lambdas : {}
 
-  function_name = each.key
-  role          = module.iam.lambda-cognito-auth.role_arn
+  # Simple format: function_name-randomstring
+  function_name = "${each.key}-${random_string.lambda[each.key].result}"
+  role          = module.iam["lambda-cognito-auth"].role_arn
   handler       = each.value.handler
   runtime       = each.value.runtime
   timeout       = each.value.timeout
@@ -66,6 +85,7 @@ resource "aws_lambda_function" "cognito_lambdas" {
     ]
   }
 
-  tags       = module.lambda_label.tags
+  # Add tags from context
+  tags       = module.this.tags
   depends_on = [module.iam, module.artifact_packager]
 }
