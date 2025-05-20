@@ -2,6 +2,28 @@ const handler = async (event) => {
   console.debug('[DEBUG] define-auth-challenge - Event received:', JSON.stringify(event, null, 2));
   
   try {
+    // Handle PreSignUp trigger specifically
+    if (event.triggerSource && event.triggerSource.startsWith('PreSignUp_')) {
+      console.debug('[DEBUG] define-auth-challenge - Handling PreSignUp trigger');
+      event.response = {
+        autoConfirmUser: true,
+        autoVerifyEmail: true,
+        autoVerifyPhone: false
+      };
+      return event;
+    }
+
+    // Check if this is a CUSTOM_AUTH flow without challenges
+    if (event.callerContext && event.callerContext.clientId && 
+        event.request && event.request.session && event.request.session.length === 0) {
+      console.debug('[DEBUG] define-auth-challenge - CUSTOM_AUTH flow detected, issuing tokens directly');
+      event.response = {
+        issueTokens: true,
+        failAuthentication: false
+      };
+      return event;
+    }
+
     if (!event.request) event.request = {};
     if (!event.response) event.response = {};
     const session = event.request.session || [];
@@ -32,8 +54,23 @@ const handler = async (event) => {
     return event;
   } catch (error) {
     console.error('[ERROR] define-auth-challenge -', error);
-    error.message = `[define-auth-challenge] ${error.message}`;
-    throw error;
+    
+    // IMPORTANT: Return a properly formatted response instead of throwing
+    // This prevents the "Unrecognizable lambda output" error
+    if (event.triggerSource && event.triggerSource.startsWith('PreSignUp_')) {
+      event.response = {
+        autoConfirmUser: false,
+        autoVerifyEmail: false,
+        autoVerifyPhone: false
+      };
+    } else {
+      event.response = event.response || {};
+      event.response.issueTokens = false;
+      event.response.failAuthentication = true;
+    }
+    
+    console.error(`[define-auth-challenge] ${error.message}`);
+    return event;  
   }
 };
 

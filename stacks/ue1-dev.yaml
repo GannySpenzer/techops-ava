@@ -144,19 +144,28 @@ components:
               max_length: 50
         cognito_user_pool_client:
           name: "operix-core-client"
-          generate_secret: true
+          generate_secret: false
+          prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
-            - "CUSTOM_AUTH_FLOW_ONLY"
+            - "ALLOW_CUSTOM_AUTH"  
+            - "ALLOW_ADMIN_USER_PASSWORD_AUTH"
           allowed_oauth_flows:
             - "client_credentials"
           allowed_oauth_scopes:
-            - "api/read.app1"  # Format: {identifier}/{scope_name}
+            - "api/read.app1" 
             - "api/write.app2"
           allowed_oauth_flows_user_pool_client: true
           callback_urls:
             - "https://example.com/callback"
           logout_urls:
             - "https://example.com/logout"
+          access_token_validity: 1
+          id_token_validity: 1
+          refresh_token_validity: 30
+          token_validity_units:
+            access_token: "hours"
+            id_token: "hours"
+            refresh_token: "days"
         resource_servers:
           - identifier: "api"
             name: "API"
@@ -268,8 +277,10 @@ components:
         cognito_user_pool_client:
           name: "operix-core-client-test"
           generate_secret: true
+          prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
-            - "CUSTOM_AUTH_FLOW_ONLY"
+            - "ALLOW_CUSTOM_AUTH"  
+            - "ALLOW_ADMIN_USER_PASSWORD_AUTH"
           allowed_oauth_flows:
             - "client_credentials"
           allowed_oauth_scopes:
@@ -281,6 +292,13 @@ components:
             - "https://example.com/callback"
           logout_urls:
             - "https://example.com/logout"
+          access_token_validity: 1
+          id_token_validity: 1
+          refresh_token_validity: 30
+          token_validity_units:
+            access_token: "hours"
+            id_token: "hours"
+            refresh_token: "days"
         resource_servers:
           - identifier: "operix"
             name: "Operix API"
@@ -303,35 +321,35 @@ components:
         lambdas:
           define-auth-challenge:
             path: authentication/cognito-define-auth-challenge
-            handler: index.js
+            handler: index.handler  
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth-test
           create-auth-challenge:
             path: authentication/cognito-create-auth-challenge
-            handler: index.js
+            handler: index.handler 
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth-test
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
-            handler: index.js
+            handler: index.handler 
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth-test
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
-            handler: index.js
+            handler: index.handler  # Changed from index.js
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth-test
           pre-signup:
             path: authentication/cognito-pre-signup
-            handler: index.js
+            handler: index.handler  
             runtime: nodejs22.x
             memory_size: 128
             timeout: 10

@@ -78,7 +78,19 @@ resource "aws_cognito_user_pool_client" "this" {
   allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
   callback_urls                        = var.cognito_user_pool_client.callback_urls
   logout_urls                          = var.cognito_user_pool_client.logout_urls
-  depends_on                           = [aws_cognito_resource_server.this]
+  prevent_user_existence_errors        = try(var.cognito_user_pool_client.prevent_user_existence_errors, "ENABLED")
+
+  access_token_validity  = try(var.cognito_user_pool_client.access_token_validity, 1)
+  id_token_validity      = try(var.cognito_user_pool_client.id_token_validity, 1)
+  refresh_token_validity = try(var.cognito_user_pool_client.refresh_token_validity, 30)
+
+  token_validity_units {
+    access_token  = try(var.cognito_user_pool_client.token_validity_units.access_token, "hours")
+    id_token      = try(var.cognito_user_pool_client.token_validity_units.id_token, "hours")
+    refresh_token = try(var.cognito_user_pool_client.token_validity_units.refresh_token, "days")
+  }
+
+  depends_on = [aws_cognito_resource_server.this]
 }
 
 resource "aws_apigatewayv2_api" "api" {
