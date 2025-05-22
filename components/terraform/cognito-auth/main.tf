@@ -40,7 +40,7 @@ resource "aws_cognito_user_pool" "this" {
       }
     }
   }
-  
+
   lambda_config {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
@@ -54,8 +54,8 @@ resource "aws_cognito_user_pool" "this" {
 resource "aws_cognito_resource_server" "this" {
   for_each = { for rs in var.resource_servers : rs.identifier => rs }
 
-  name       = each.value.name
-  identifier = each.value.identifier
+  name         = each.value.name
+  identifier   = each.value.identifier
   user_pool_id = aws_cognito_user_pool.this.id
 
   dynamic "scope" {
@@ -78,7 +78,19 @@ resource "aws_cognito_user_pool_client" "this" {
   allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
   callback_urls                        = var.cognito_user_pool_client.callback_urls
   logout_urls                          = var.cognito_user_pool_client.logout_urls
+  prevent_user_existence_errors        = try(var.cognito_user_pool_client.prevent_user_existence_errors, "ENABLED")
 
+  access_token_validity  = try(var.cognito_user_pool_client.access_token_validity, 1)
+  id_token_validity      = try(var.cognito_user_pool_client.id_token_validity, 1)
+  refresh_token_validity = try(var.cognito_user_pool_client.refresh_token_validity, 30)
+
+  token_validity_units {
+    access_token  = try(var.cognito_user_pool_client.token_validity_units.access_token, "hours")
+    id_token      = try(var.cognito_user_pool_client.token_validity_units.id_token, "hours")
+    refresh_token = try(var.cognito_user_pool_client.token_validity_units.refresh_token, "days")
+  }
+
+  depends_on = [aws_cognito_resource_server.this]
 }
 
 resource "aws_apigatewayv2_api" "api" {
@@ -98,4 +110,16 @@ resource "aws_apigatewayv2_authorizer" "jwt_auth" {
     audience = [aws_cognito_user_pool_client.this.id]
     issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
   }
+}
+
+resource "aws_lambda_permission" "cognito_invoke" {
+  for_each = local.enabled ? var.lambdas : {}
+
+  statement_id  = "AllowCognitoInvoke"
+  action        = "lambda:InvokeFunction"
+  function_name = module.cognito_lambdas.mapped_lambdas[each.key].name
+  principal     = "cognito-idp.amazonaws.com"
+
+  source_arn = aws_cognito_user_pool.this.arn
+  depends_on = [aws_cognito_user_pool.this]
 }

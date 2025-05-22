@@ -10,9 +10,9 @@ variable "api_gateway" {
 variable "api_gateway_authorizer" {
   description = "API Gateway authorizer configuration"
   type = object({
-    name              = string
-    type              = string
-    identity_sources  = list(string)
+    name             = string
+    type             = string
+    identity_sources = list(string)
   })
 }
 
@@ -29,17 +29,26 @@ variable "cognito_enabled" {
 }
 
 variable "cognito_user_pool_client" {
-  description = "Cognito User Pool Client configuration"
   type = object({
-    name                                  = string
-    generate_secret                       = optional(bool, false)
-    explicit_auth_flows                   = optional(list(string))
-    allowed_oauth_flows                   = optional(list(string))
-    allowed_oauth_scopes                  = optional(list(string))
-    allowed_oauth_flows_user_pool_client  = optional(bool)
-    callback_urls                         = optional(list(string))
-    logout_urls                           = optional(list(string))
+    name                                 = string
+    generate_secret                      = bool
+    explicit_auth_flows                  = list(string)
+    allowed_oauth_flows                  = list(string)
+    allowed_oauth_scopes                 = list(string)
+    allowed_oauth_flows_user_pool_client = bool
+    callback_urls                        = list(string)
+    logout_urls                          = list(string)
+    prevent_user_existence_errors        = optional(string)
+    access_token_validity                = optional(number)
+    id_token_validity                    = optional(number)
+    refresh_token_validity               = optional(number)
+    token_validity_units = optional(object({
+      access_token  = optional(string)
+      id_token      = optional(string)
+      refresh_token = optional(string)
+    }))
   })
+  description = "Configuration for the Cognito User Pool Client"
 }
 
 variable "iam_roles" {
