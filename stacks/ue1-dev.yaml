@@ -147,10 +147,11 @@ components:
           generate_secret: false
           prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
-            - "ALLOW_CUSTOM_AUTH"  
-            - "ALLOW_ADMIN_USER_PASSWORD_AUTH"
+            - "ALLOW_USER_SRP_AUTH"  # Allow username-only auth
+            - "ALLOW_REFRESH_TOKEN_AUTH"
+            - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
-            - "client_credentials"
+            - "implicit" 
           allowed_oauth_scopes:
             - "api/read.app1" 
             - "api/write.app2"
@@ -276,13 +277,14 @@ components:
               max_length: 50
         cognito_user_pool_client:
           name: "operix-core-client-test"
-          generate_secret: true
+          generate_secret: false
           prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
-            - "ALLOW_CUSTOM_AUTH"  
-            - "ALLOW_ADMIN_USER_PASSWORD_AUTH"
+            - "ALLOW_USER_SRP_AUTH"  # Allow username-only auth
+            - "ALLOW_REFRESH_TOKEN_AUTH"
+            - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
-            - "client_credentials"
+            - "implicit"  # Changed from client_credentials since we don't have a secret
           allowed_oauth_scopes:
             - "operix/env"
             - "operix/app"

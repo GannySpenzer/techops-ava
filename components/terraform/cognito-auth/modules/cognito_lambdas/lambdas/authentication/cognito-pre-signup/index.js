@@ -1,5 +1,5 @@
 const validateAttributes = (request) => {
-  console.debug('[DEBUG] pre-signup - Validating attributes:', JSON.stringify(request?.userAttributes, null, 2));
+  console.debug('[DEBUG] pre-signup - Full request:', JSON.stringify(request, null, 2));
   
   if (!request?.userAttributes) {
     console.error('[ERROR] pre-signup - Missing userAttributes in request');
