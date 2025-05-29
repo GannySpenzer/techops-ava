@@ -1,25 +1,47 @@
 const handler = async (event) => {
-  if (!event.request) event.request = {};
-  if (!event.response) event.response = {};
-  const session = event.request.session || [];
+  console.debug('[DEBUG] define-auth-challenge - Event received:', JSON.stringify(event, null, 2));
+  
+  try {
+    // Store ClientMetadata in session for later use in pre-token-generation
+    if (event.request && event.request.clientMetadata) {
+      if (!event.response) event.response = {};
+      if (!event.response.sessionAttributes) event.response.sessionAttributes = {};
+      
+      // Store all the clientMetadata in sessionAttributes
+      Object.keys(event.request.clientMetadata).forEach(key => {
+        event.response.sessionAttributes[`clientMetadata_${key}`] = event.request.clientMetadata[key];
+      });
+      
+      console.debug('[DEBUG] define-auth-challenge - Stored ClientMetadata in session for pre-token-generation', 
+                    JSON.stringify(event.request.clientMetadata, null, 2));
+    }
 
-  if (session.length === 0) {
-    event.response.challengeName = 'CUSTOM_CHALLENGE';
-    event.response.issueTokens = false;
-    event.response.failAuthentication = false;
-  } else if (session.slice(-1)[0].challengeResult === true) {
+    // Handle PreSignUp trigger specifically
+    if (event.triggerSource && event.triggerSource.startsWith('PreSignUp_')) {
+      console.debug('[DEBUG] define-auth-challenge - Handling PreSignUp trigger');
+      event.response = {
+        autoConfirmUser: true,
+        autoVerifyEmail: true,
+        autoVerifyPhone: false
+      };
+      return event;
+    }
+
+    // For all authentication flows, always issue tokens directly without challenges
+    console.debug('[DEBUG] define-auth-challenge - Auth flow detected, issuing tokens directly');
+    event.response = event.response || {};
     event.response.issueTokens = true;
     event.response.failAuthentication = false;
-  } else if (session.length >= 3) {
+    
+    return event;
+  } catch (error) {
+    // Error handling remains the same
+    console.error('[ERROR] define-auth-challenge -', error);
+    event.response = event.response || {};
     event.response.issueTokens = false;
     event.response.failAuthentication = true;
-  } else {
-    event.response.challengeName = 'CUSTOM_CHALLENGE';
-    event.response.issueTokens = false;
-    event.response.failAuthentication = false;
+    return event;
   }
-
-  return event;
 };
 
 module.exports = { handler };
