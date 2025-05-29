@@ -6,7 +6,7 @@ locals {
       name        = policy.name
       description = try(policy.description, "")
       path        = try(policy.path, "/")
-      policy      = can(fileexists(policy.policy)) && endswith(policy.policy, ".json") ? file(policy.policy) : policy.policy
+      policy      = can(fileexists("${path.cwd}/${policy.policy}")) && endswith("${path.cwd}/${policy.policy}", ".json") ? file("${path.cwd}/${policy.policy}") : "${path.cwd}/${policy.policy}"
     }
   }
 }

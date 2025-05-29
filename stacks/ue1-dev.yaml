@@ -5,7 +5,9 @@ vars:
   stage: dev
 components:
   terraform:
-    s3-buckets:
+    s3-bucket-test:
+      metadata:
+        component: s3-buckets
       vars:
         name: colby-test
         acl-enabled: false
@@ -364,6 +366,6 @@ components:
               cognito-auth-lambda-policy:
                 name: cognito-user-access-test
                 description: "List S3 buckets"
-                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json # path is relative to the component root
             max_session_duration: 3600
 
