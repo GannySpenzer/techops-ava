@@ -8,6 +8,11 @@ on:
         description: Environment to deploy to
         required: true
         default: dev
+      component:
+        type: string
+        description: Atmos component to deploy
+        required: true
+        default: ''
     
 jobs:
   deploy-staging:

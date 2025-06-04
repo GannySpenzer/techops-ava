@@ -1,4 +1,4 @@
-name: Deploy to K8s Template
+name: Deploy Terraform Template
 on:
   workflow_call:
     inputs:
@@ -11,6 +11,11 @@ on:
         description: Region to deploy to
         required: true
         default: us-east-1
+      component:
+        type: string
+        description: Atmos component to deploy
+        required: true
+        default: ''
 
 permissions:
   packages: write
@@ -48,9 +53,25 @@ jobs:
       run: |
         echo "Running atmos"
         docker run --rm -v ${{ github.workspace }}:/atmos -w /atmos \
+          -v /var/run/docker.sock:/var/run/docker.sock \
           -e AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }} \
           -e AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }} \
           -e AWS_SESSION_TOKEN=${{ secrets.AWS_SESSION_TOKEN }} \
           503706709474.dkr.ecr.${{ inputs.region }}.amazonaws.com/atmos:1.0.0 \
-          atmos deploy --env ${{ inputs.environment }} --region ${{ inputs.region }} --force
+          atmos terraform deploy ${{ inputs.component }} -s "ue1-${{ inputs.environment }}"
     
+
+          docker run --rm -v $PWD:/root/techops -w /root/techops \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -e AWS_ACCESS_KEY_ID \
+            -e AWS_SECRET_ACCESS_KEY \
+            -e AWS_SESSION_TOKEN \
+            -e AWS_DEFAULT_REGION \
+            atmos:1.0.0_arm  \
+            atmos terraform plan operix-core-auth-test -s ue1-dev
+
+
+            # -v /var/run/docker.sock:/var/run/docker.sock \
+            -v ~/.aws:/root/.aws \
+            -e AWS_CONFIG_FILE="/root/.aws/config" \
+            -e AWS_SHARED_CREDENTIALS_FILE="/root/.aws/credentials" \
