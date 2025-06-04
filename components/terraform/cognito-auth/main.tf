@@ -24,6 +24,7 @@ resource "aws_cognito_user_pool" "this" {
 
   username_attributes      = var.user_attributes
   auto_verified_attributes = var.auto_verified_attributes
+  mfa_configuration        = "OPTIONAL"
 
   dynamic "schema" {
     for_each = var.schemas
@@ -45,9 +46,11 @@ resource "aws_cognito_user_pool" "this" {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
     verify_auth_challenge_response = module.cognito_lambdas.lambda_arns["verify-auth-challenge"]
-    pre_sign_up                    = module.cognito_lambdas.lambda_arns["pre-signup"]
-    pre_token_generation           = module.cognito_lambdas.lambda_arns["pre-token-generation"]
-    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-signup"]
+    pre_token_generation_config {
+      lambda_version = "V3_0"
+      lambda_arn                   = module.cognito_lambdas.lambda_arns["pre-token-generation"]
+    }
+    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-authentication"]
   }
 }
 

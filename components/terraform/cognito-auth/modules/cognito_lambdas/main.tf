@@ -81,6 +81,12 @@ resource "aws_lambda_function" "cognito_lambdas" {
     create_before_destroy = true
   }
 
+  environment {
+    variables = {
+      ENVIRONMENT = var.environment
+    }
+  }
+
   # Add tags from context
   tags       = module.this.tags
   depends_on = [module.iam, module.artifact_packager]
