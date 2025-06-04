@@ -26,6 +26,10 @@ resource "aws_cognito_user_pool" "this" {
   auto_verified_attributes = var.auto_verified_attributes
   mfa_configuration        = "OPTIONAL"
 
+  software_token_mfa_configuration {
+    enabled = true
+  }
+
   dynamic "schema" {
     for_each = var.schemas
     content {
