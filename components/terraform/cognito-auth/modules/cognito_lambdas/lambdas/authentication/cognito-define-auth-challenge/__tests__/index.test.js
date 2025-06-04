@@ -27,8 +27,8 @@ describe('DefineAuthChallenge Lambda', () => {
                 account: 'test-account'
             },
             userAttributes: {
-                'custom:application': 'test-app',
-                'custom:instance': 'test-instance'
+                'dev:custom:applications': 'test-app some-other-app',
+                'dev:custom:instances': 'test-instance'
             }
         },
         response: {}
@@ -111,7 +111,7 @@ describe('DefineAuthChallenge Lambda', () => {
           UserPoolId: mockEvent.userPoolId,
           Username: mockEvent.userName,
           UserAttributes: [{
-            Name: 'custom:last_mfa_ts',
+            Name: 'dev:custom:last_mfa_ts',
             Value: expect.any(String)
           }]
         });

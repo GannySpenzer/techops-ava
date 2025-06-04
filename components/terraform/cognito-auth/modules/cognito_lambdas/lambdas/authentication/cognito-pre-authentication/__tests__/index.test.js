@@ -20,7 +20,7 @@ describe('Pre-auth Lambda Handler', () => {
     userPoolId: 'test-pool',
     request: {
       userAttributes: {
-        'custom:last_mfa_ts': new Date().toISOString()
+        'dev:custom:last_mfa_ts': new Date().toISOString()
       },
       validationData: {}
     }
@@ -88,7 +88,7 @@ describe('Pre-auth Lambda Handler', () => {
       request: {
         ...mockEvent.request,
         userAttributes: {
-          'custom:last_mfa_ts': new Date(Date.now() - 31 * 24 * 60 * 60 * 1000).toISOString() // 31 days ago
+          'dev:custom:last_mfa_ts': new Date(Date.now() - 31 * 24 * 60 * 60 * 1000).toISOString() // 31 days ago
         },
         validationData: {
           skipMfaIfPossible: 'true'
@@ -117,7 +117,7 @@ describe('Pre-auth Lambda Handler', () => {
       request: {
         ...mockEvent.request,
         userAttributes: {
-          'custom:last_mfa_ts': new Date(Date.now() - 4 * 60 * 1000).toISOString() // 4 minutes ago
+          'dev:custom:last_mfa_ts': new Date(Date.now() - 4 * 60 * 1000).toISOString() // 4 minutes ago
         },
         validationData: {
           skipMfaIfPossible: 'true'

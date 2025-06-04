@@ -38,7 +38,7 @@ const setMfaStatus = async (event, isEnabled) => {
 export const handler = async (event) => {
     console.log('Pre-authentication trigger:', JSON.stringify(event, null, 2));
   
-    const { 'custom:last_mfa_ts': lastMfaTs } = event.request.userAttributes;
+    const { 'dev:custom:last_mfa_ts': lastMfaTs } = event.request.userAttributes;
 
     if (!lastMfaTs) { // user has no MFA set
       console.log('User has no MFA yet set');

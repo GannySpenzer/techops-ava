@@ -53,7 +53,7 @@ const updateLastMfaDate = async (event) => {
     await cognito.send(new AdminUpdateUserAttributesCommand({
         UserPoolId: event.userPoolId,
         Username: event.userName,
-        UserAttributes: [{ Name: 'custom:last_mfa_ts', Value: nowIso }]
+        UserAttributes: [{ Name: 'dev:custom:last_mfa_ts', Value: nowIso }]
     }));
 };
 
@@ -69,7 +69,7 @@ const validateRequestedScope = (event) => {
         throw new Error('Invalid scope has been requested');
     }
 
-    const { 'custom:application': userApplications, 'custom:instance': userInstances } = event.request.userAttributes;
+    const { 'dev:custom:applications': userApplications, 'dev:custom:instances': userInstances } = event.request.userAttributes;
     if (!userApplications) {
         throw new Error('User does not have any applications assigned');
     }
