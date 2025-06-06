@@ -100,6 +100,25 @@ resource "aws_cognito_user_pool_client" "this" {
   depends_on = [aws_cognito_resource_server.this]
 }
 
+resource "aws_secretsmanager_secret" "cognito_credentials" {
+  name        = "${module.this.stage}/cognito/${var.cognito_secret_name}"
+  description = "Cognito credentials for ${module.this.stage} environment"
+  
+  tags = module.cognito_label.tags
+}
+
+resource "aws_secretsmanager_secret_version" "cognito_credentials" {
+  secret_id = aws_secretsmanager_secret.cognito_credentials.id
+  
+  secret_string = jsonencode({
+    AWS_COGNITO_APP_CLIENT_ID     = aws_cognito_user_pool_client.this.id
+    AWS_COGNITO_APP_CLIENT_SECRET = aws_cognito_user_pool_client.this.client_secret
+    AWS_COGNITO_USER_POOL_ID      = aws_cognito_user_pool.this.id
+  })
+  
+  depends_on = [aws_cognito_user_pool.this, aws_cognito_user_pool_client.this]
+}
+
 resource "aws_apigatewayv2_api" "api" {
   name          = var.api_gateway.name
   protocol_type = var.api_gateway.protocol_type

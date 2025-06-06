@@ -237,6 +237,7 @@ components:
         component: cognito-auth
       vars:
         enabled: true
+        cognito_secret_name: "test"
         pool_name: operix-core-pool-test
         user_attributes:
           - "email"

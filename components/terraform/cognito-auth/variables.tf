@@ -51,6 +51,12 @@ variable "cognito_user_pool_client" {
   description = "Configuration for the Cognito User Pool Client"
 }
 
+variable "cognito_secret_name" {
+  description = "Name of the Cognito secret in AWS Secrets Manager"
+  type        = string
+  default     = ""
+}
+
 variable "iam_roles" {
   description = "List of customer-managed policies to create and attach"
   type = map(object({
