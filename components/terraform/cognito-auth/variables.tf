@@ -51,6 +51,12 @@ variable "cognito_user_pool_client" {
   description = "Configuration for the Cognito User Pool Client"
 }
 
+variable "cognito_secret_name" {
+  description = "Name of the Cognito secret in AWS Secrets Manager"
+  type        = string
+  default     = ""
+}
+
 variable "iam_roles" {
   description = "List of customer-managed policies to create and attach"
   type = map(object({
@@ -70,7 +76,7 @@ variable "lambdas" {
   description = "Map of Lambda function names to local source code paths"
   type = map(object({
     path        = string
-    runtime     = optional(string, "nodejs18.x")
+    runtime     = optional(string, "nodejs22.x")
     handler     = optional(string, "index.handler")
     timeout     = optional(number, 10)
     memory_size = optional(number, 128)

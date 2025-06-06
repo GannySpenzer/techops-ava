@@ -17,7 +17,7 @@ variable "lambdas" {
   description = "Map of Lambda function names to local source code paths"
   type = map(object({
     path        = string
-    runtime     = optional(string, "nodejs18.x")
+    runtime     = optional(string, "nodejs22.x")
     handler     = optional(string, "index.handler")
     timeout     = optional(number, 10)
     memory_size = optional(number, 128)

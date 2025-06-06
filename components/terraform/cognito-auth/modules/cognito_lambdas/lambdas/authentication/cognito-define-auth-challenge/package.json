@@ -1,9 +1,16 @@
 {
   "name": "cognito-define-auth-challenge",
   "version": "1.0.0",
+  "description": "DefineAuthChallenge trigger for Cognito custom authentication",
   "main": "index.js",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
-    "build": "echo 'Nothing to build'"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.511.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
   }
-}
+} 

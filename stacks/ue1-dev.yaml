@@ -213,8 +213,8 @@ components:
             memory_size: 128
             timeout: 10
             role_name: lambda-cognito-auth
-          pre-signup:
-            path: authentication/cognito-pre-signup
+          pre-authentication:
+            path: authentication/cognito-pre-authentication
             handler: index.handler
             runtime: nodejs22.x
             memory_size: 128
@@ -237,6 +237,7 @@ components:
         component: cognito-auth
       vars:
         enabled: true
+        cognito_secret_name: "test"
         pool_name: operix-core-pool-test
         user_attributes:
           - "email"
@@ -259,28 +260,35 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 100
-          - name: "application"
+          - name: "applications"
             attribute_data_type: "String"
-            developer_only_attribute: false
+            developer_only_attribute: true
             mutable: true
             required: false  
             string_attribute_constraints:
               min_length: 1
-              max_length: 50
-          - name: "instance"
+              max_length: 2048
+          - name: "instances"
             attribute_data_type: "String"
-            developer_only_attribute: false
+            developer_only_attribute: true
             mutable: true
             required: false  
             string_attribute_constraints:
               min_length: 1
-              max_length: 50
+              max_length: 2048
+          - name: "last_mfa_ts"
+            attribute_data_type: "String"
+            developer_only_attribute: true
+            mutable: true
+            required: false  
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 256
         cognito_user_pool_client:
           name: "operix-core-client-test"
-          generate_secret: false
+          generate_secret: true
           prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
-            - "ALLOW_USER_SRP_AUTH"  # Allow username-only auth
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
@@ -323,38 +331,18 @@ components:
         lambdas:
           define-auth-challenge:
             path: authentication/cognito-define-auth-challenge
-            handler: index.handler  
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
             role_name: lambda-cognito-auth-test
           create-auth-challenge:
             path: authentication/cognito-create-auth-challenge
-            handler: index.handler 
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
             role_name: lambda-cognito-auth-test
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
-            handler: index.handler 
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
             role_name: lambda-cognito-auth-test
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
-            handler: index.handler  # Changed from index.js
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
             role_name: lambda-cognito-auth-test
-          pre-signup:
-            path: authentication/cognito-pre-signup
-            handler: index.handler  
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
+          pre-authentication:
+            path: authentication/cognito-pre-authentication
             role_name: lambda-cognito-auth-test
         iam_roles:
           lambda-cognito-auth:

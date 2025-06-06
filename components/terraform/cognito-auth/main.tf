@@ -24,6 +24,11 @@ resource "aws_cognito_user_pool" "this" {
 
   username_attributes      = var.user_attributes
   auto_verified_attributes = var.auto_verified_attributes
+  mfa_configuration        = "OPTIONAL"
+
+  software_token_mfa_configuration {
+    enabled = true
+  }
 
   dynamic "schema" {
     for_each = var.schemas
@@ -45,9 +50,11 @@ resource "aws_cognito_user_pool" "this" {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
     verify_auth_challenge_response = module.cognito_lambdas.lambda_arns["verify-auth-challenge"]
-    pre_sign_up                    = module.cognito_lambdas.lambda_arns["pre-signup"]
-    pre_token_generation           = module.cognito_lambdas.lambda_arns["pre-token-generation"]
-    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-signup"]
+    pre_token_generation_config {
+      lambda_version = "V3_0"
+      lambda_arn                   = module.cognito_lambdas.lambda_arns["pre-token-generation"]
+    }
+    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-authentication"]
   }
 }
 
@@ -91,6 +98,25 @@ resource "aws_cognito_user_pool_client" "this" {
   }
 
   depends_on = [aws_cognito_resource_server.this]
+}
+
+resource "aws_secretsmanager_secret" "cognito_credentials" {
+  name        = "${module.this.stage}/cognito/${var.cognito_secret_name}"
+  description = "Cognito credentials for ${module.this.stage} environment"
+  
+  tags = module.cognito_label.tags
+}
+
+resource "aws_secretsmanager_secret_version" "cognito_credentials" {
+  secret_id = aws_secretsmanager_secret.cognito_credentials.id
+  
+  secret_string = jsonencode({
+    AWS_COGNITO_APP_CLIENT_ID     = aws_cognito_user_pool_client.this.id
+    AWS_COGNITO_APP_CLIENT_SECRET = aws_cognito_user_pool_client.this.client_secret
+    AWS_COGNITO_USER_POOL_ID      = aws_cognito_user_pool.this.id
+  })
+  
+  depends_on = [aws_cognito_user_pool.this, aws_cognito_user_pool_client.this]
 }
 
 resource "aws_apigatewayv2_api" "api" {
