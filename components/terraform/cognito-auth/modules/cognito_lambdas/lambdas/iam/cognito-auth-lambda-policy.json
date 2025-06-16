@@ -15,8 +15,9 @@
             "Sid": "CognitoUserAccess",
             "Effect": "Allow",
             "Action": [
-                "cognito-idp:AdminGetUser",
-                "cognito-idp:ListUsers"
+                "cognito-idp:AdminSetUserMFAPreference",
+                "cognito-idp:AdminUpdateUserAttributes",
+                "cognito-idp:AdminGetUser"
             ],
             "Resource": "*"
         }
