@@ -149,9 +149,6 @@ components:
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
             role_name: lambda-cognito-auth-stage
-          pre-authentication:
-            path: authentication/cognito-pre-authentication
-            role_name: lambda-cognito-auth-stage
         iam_roles:
           lambda-cognito-auth:
             role_name: lambda-cognito-auth-stage

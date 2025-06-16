@@ -99,139 +99,6 @@ components:
         vpc_subnet_ids:
           - subnet-084b35e7b6d0f5578
 
-    operix-core-auth: 
-      metadata:
-        component: cognito-auth
-      vars:
-        enabled: true
-        pool_name: operix-core-pool
-        user_attributes:
-          - "email"
-        auto_verified_attributes:
-          - "email"
-        schemas:
-          - name: "email"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: false
-            required: true
-            string_attribute_constraints:
-              min_length: 5
-              max_length: 50
-          - name: "name"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: true
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 100
-          - name: "application"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: false  
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 50
-          - name: "instance"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: false  
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 50
-        cognito_user_pool_client:
-          name: "operix-core-client"
-          generate_secret: false
-          prevent_user_existence_errors: "ENABLED"
-          explicit_auth_flows:
-            - "ALLOW_USER_SRP_AUTH"  # Allow username-only auth
-            - "ALLOW_REFRESH_TOKEN_AUTH"
-            - "ALLOW_CUSTOM_AUTH"
-          allowed_oauth_flows:
-            - "implicit" 
-          allowed_oauth_scopes:
-            - "api/read.app1" 
-            - "api/write.app2"
-          allowed_oauth_flows_user_pool_client: true
-          callback_urls:
-            - "https://example.com/callback"
-          logout_urls:
-            - "https://example.com/logout"
-          access_token_validity: 1
-          id_token_validity: 1
-          refresh_token_validity: 30
-          token_validity_units:
-            access_token: "hours"
-            id_token: "hours"
-            refresh_token: "days"
-        resource_servers:
-          - identifier: "api"
-            name: "API"
-            scopes:
-              - scope_name: "read.app1"  
-                scope_description: "Read access for app1"
-              - scope_name: "write.app2"  
-                scope_description: "Write access for app2"
-        api_gateway:
-          name: "operix-core-api"
-          protocol_type: "HTTP"
-          description: "Core API Gateway"
-        api_gateway_authorizer:
-          name: "cognito-authorizer"
-          type: "JWT"
-          identity_sources: 
-            - "$request.header.Authorization"
-        lambdas:
-          define-auth-challenge:
-            path: authentication/cognito-define-auth-challenge
-            handler: index.handler
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
-            role_name: lambda-cognito-auth
-          create-auth-challenge:
-            path: authentication/cognito-create-auth-challenge
-            handler: index.handler
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
-            role_name: lambda-cognito-auth
-          verify-auth-challenge:
-            path: authentication/cognito-verify-auth-challenge
-            handler: index.handler
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
-            role_name: lambda-cognito-auth
-          pre-token-generation:
-            path: authentication/cognito-pre-token-generation
-            handler: index.handler
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
-            role_name: lambda-cognito-auth
-          pre-authentication:
-            path: authentication/cognito-pre-authentication
-            handler: index.handler
-            runtime: nodejs22.x
-            memory_size: 128
-            timeout: 10
-            role_name: lambda-cognito-auth
-        iam_roles:
-          lambda-cognito-auth:
-            role_name: lambda-cognito-auth
-            description: "Allows lambda to interact with cognito"
-            customer_managed_policies:
-              cognito-auth-lambda-policy:
-                name: cognito-user-access
-                description: "List S3 buckets"
-                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
-            max_session_duration: 3600
-
-
     operix-core-auth-test:
       metadata:
         component: cognito-auth
@@ -292,7 +159,7 @@ components:
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
-            - "implicit"  # Changed from client_credentials since we don't have a secret
+            - "implicit"  
           allowed_oauth_scopes:
             - "operix/env"
             - "operix/app"
@@ -340,9 +207,6 @@ components:
             role_name: lambda-cognito-auth-test
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
-            role_name: lambda-cognito-auth-test
-          pre-authentication:
-            path: authentication/cognito-pre-authentication
             role_name: lambda-cognito-auth-test
         iam_roles:
           lambda-cognito-auth:
