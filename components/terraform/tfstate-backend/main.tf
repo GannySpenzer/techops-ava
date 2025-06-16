@@ -12,7 +12,8 @@ resource "aws_s3_bucket" "default" {
 
 module "tfstate_backend" {
   source = "cloudposse/tfstate-backend/aws"
-  version     = "1.1.1"
+  # version     = "1.1.1"
+  version   = "1.5.0"
   
   name = local.name
   force_destroy = true

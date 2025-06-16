@@ -160,5 +160,5 @@ components:
               cognito-auth-lambda-policy:
                 name: cognito-user-access-stage
                 description: "Basic cognito access and cloudwatch logs"
-                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
             max_session_duration: 3600
