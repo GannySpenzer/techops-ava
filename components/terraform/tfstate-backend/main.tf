@@ -33,5 +33,8 @@ module "tfstate_backend" {
   
   bucket_ownership_enforced_enabled = true
 
+  s3_replication_enabled = true
+  s3_replica_bucket_arn  = var.s3_replica_bucket_arn
+
   context = module.this.context
 }

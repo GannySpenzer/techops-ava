@@ -12,4 +12,6 @@ components:
         enable_server_side_encryption: true
         force_destroy: false
         prevent_unencrypted_uploads: true
+        s3_replica_bucket_arn: arn:aws:s3:::operix-tfstate-replica
+        assume_role:
         role_arn: arn:aws:iam::503706709474:role/CICD
