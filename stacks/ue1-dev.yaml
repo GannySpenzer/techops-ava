@@ -5,7 +5,9 @@ vars:
   stage: dev
 components:
   terraform:
-    s3-buckets:
+    s3-bucket-test:
+      metadata:
+        component: s3-buckets
       vars:
         name: colby-test
         acl-enabled: false
@@ -46,47 +48,6 @@ components:
         vpc_id: vpc-09282777707751d2f
         vpc_subnet_ids: 
           - subnet-084b35e7b6d0f5578
-
-  # dev test runners
-    github-runner-test:
-      metadata:
-        component: github-runner
-      vars:
-        efs: 
-          enabled: false
-          name: github-runner-test-efs
-          encrypted: true
-          # performance_mode: maxIO
-          # throughput_mode: provisioned
-          # provisioned_throughput_in_mibps: 20
-          sg_description: "EFS for github-runner-test"
-        github_app_id: 397085
-        github_app_secret_sm_name: github/runner/app/dev-test2
-        github_organization: ifscore
-        github_organization_runner_enabled: true
-        delay_webhook_event: 0
-        instance_lifecycle_type: spot
-        instance_ami_name: 
-          - github-runner-al2023-x86_64-2024*
-        instance_types: 
-          - t3.large
-        key_pair_name: github-runner-test
-        log_retention: 7
-        userdata_enabled: true
-        runner_additional_security_group_ids:
-          - sg-0e0d2aef8183b7a77
-        runner_ephemeral_mode_enabled: true
-        runner_labels: 
-          - test
-        runner_maximum_count: 5
-        runner_min_running_time: 30
-        # runner_pool_config:
-        #   - cron: "* * * * * 1-5"
-        #     tz: "US/Eastern"
-        #     count: 1
-        vpc_id: vpc-09282777707751d2f
-        vpc_subnet_ids: 
-          - subnet-084b35e7b6d0f5578
     
     github-runner-efs:
       metadata:
@@ -99,13 +60,13 @@ components:
         vpc_subnet_ids:
           - subnet-084b35e7b6d0f5578
 
-    operix-core-auth-test:
+    operix-core-auth-dev:
       metadata:
         component: cognito-auth
       vars:
         enabled: true
-        cognito_secret_name: "test"
-        pool_name: operix-core-pool-test
+        cognito_secret_name: "dev"
+        pool_name: operix-core-pool-dev
         user_attributes:
           - "email"
         auto_verified_attributes:
@@ -152,7 +113,7 @@ components:
               min_length: 1
               max_length: 256
         cognito_user_pool_client:
-          name: "operix-core-client-test"
+          name: "operix-core-client-dev"
           generate_secret: true
           prevent_user_existence_errors: "ENABLED"
           explicit_auth_flows:
@@ -169,7 +130,7 @@ components:
             - "https://example.com/callback"
           logout_urls:
             - "https://example.com/logout"
-          access_token_validity: 1
+          access_token_validity: 12
           id_token_validity: 1
           refresh_token_validity: 30
           token_validity_units:
@@ -187,35 +148,35 @@ components:
               - scope_name: "entity"  
                 scope_description: "Access to entity resources"
         api_gateway:
-          name: "operix-core-api-test"
+          name: "operix-core-api-dev"
           protocol_type: "HTTP"
           description: "Core API Gateway"
         api_gateway_authorizer:
-          name: "cognito-authorizer-test"
+          name: "cognito-authorizer-dev"
           type: "JWT"
           identity_sources: 
             - "$request.header.Authorization"
         lambdas:
           define-auth-challenge:
             path: authentication/cognito-define-auth-challenge
-            role_name: lambda-cognito-auth-test
+            role_name: lambda-cognito-auth-dev
           create-auth-challenge:
             path: authentication/cognito-create-auth-challenge
-            role_name: lambda-cognito-auth-test
+            role_name: lambda-cognito-auth-dev
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
-            role_name: lambda-cognito-auth-test
+            role_name: lambda-cognito-auth-dev
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
-            role_name: lambda-cognito-auth-test
+            role_name: lambda-cognito-auth-dev
         iam_roles:
           lambda-cognito-auth:
-            role_name: lambda-cognito-auth-test
+            role_name: lambda-cognito-auth-dev
             description: "Allows lambda to interact with cognito"
             customer_managed_policies:
               cognito-auth-lambda-policy:
-                name: cognito-user-access-test
+                name: cognito-user-access-dev
                 description: "List S3 buckets"
-                policy: "/root/techops/components/terraform/cognito-auth/modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
             max_session_duration: 3600
 

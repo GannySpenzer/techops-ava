@@ -12,4 +12,7 @@ components:
         enable_server_side_encryption: true
         force_destroy: false
         prevent_unencrypted_uploads: true
+        dynamodb_enabled: false
+        s3_replication_enabled: true
+        s3_replica_bucket_arn: "arn:aws:s3:::oprx-gbl-root-tfstate-replica"
         role_arn: arn:aws:iam::503706709474:role/CICD

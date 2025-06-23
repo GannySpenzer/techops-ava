@@ -12,11 +12,13 @@ resource "aws_s3_bucket" "default" {
 
 module "tfstate_backend" {
   source = "cloudposse/tfstate-backend/aws"
-  version     = "1.1.1"
+  version   = "1.5.0"
   
   name = local.name
+
   force_destroy = true
 
+  s3_bucket_name = var.s3_bucket_name
   bucket_enabled   = var.bucket_enabled
   dynamodb_enabled = var.dynamodb_enabled
   role_arn = var.role_arn
@@ -31,6 +33,9 @@ module "tfstate_backend" {
   terraform_backend_config_file_name = "backend.tf"
   
   bucket_ownership_enforced_enabled = true
+
+  s3_replication_enabled = true
+  s3_replica_bucket_arn  = var.s3_replica_bucket_arn
 
   context = module.this.context
 }
