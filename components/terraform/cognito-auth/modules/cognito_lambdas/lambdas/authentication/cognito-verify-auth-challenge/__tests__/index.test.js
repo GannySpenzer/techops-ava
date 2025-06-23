@@ -62,7 +62,7 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
         expect(result.response.answerCorrect).toBe(false);
     });
 
-    test('should verify invalid scope response', async () => {
+    test('should verify invalid context response', async () => {
         const event = {
             ...mockEvent,
             request: {
