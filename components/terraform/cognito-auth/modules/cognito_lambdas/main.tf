@@ -13,6 +13,18 @@ locals {
       }
     ]
   })
+  env_name_map = {
+    "prod"  = "production"
+    "stage" = "staging"
+    "dev"   = "development"
+  }
+}
+module "cognito_lambda_label" {
+  source  = "cloudposse/label/null"
+  version = "0.25.0"
+
+  enabled = local.enabled
+  context = var.label
 }
 
 resource "random_string" "lambda" {
@@ -58,11 +70,9 @@ module "iam" {
   customer_managed_policies = each.value.customer_managed_policies
   max_session_duration      = each.value.max_session_duration
 
-  # Add tags from context
-  tags = module.this.tags
+  tags = module.cognito_lambda_label.tags
 }
 
-# Lambda functions with random string suffix
 resource "aws_lambda_function" "cognito_lambdas" {
   for_each = local.enabled ? var.lambdas : {}
 
@@ -80,14 +90,13 @@ resource "aws_lambda_function" "cognito_lambdas" {
   lifecycle {
     create_before_destroy = true
   }
-
   environment {
     variables = {
-      ENVIRONMENT = var.environment
+      ENVIRONMENT = lookup(local.env_name_map, module.cognito_lambda_label.stage, module.cognito_lambda_label.stage)
     }
   }
-
-  # Add tags from context
-  tags       = module.this.tags
+  tags       = module.cognito_lambda_label.tags
   depends_on = [module.iam, module.artifact_packager]
 }
+
+

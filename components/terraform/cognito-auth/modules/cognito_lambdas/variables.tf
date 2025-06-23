@@ -28,3 +28,8 @@ variable "user_pool_arn" {
   description = "ARN of the Cognito User Pool"
   type        = string
 }
+
+variable "label" {
+  description = "Label for the Cognito Lambda module"
+  type        = any
+}

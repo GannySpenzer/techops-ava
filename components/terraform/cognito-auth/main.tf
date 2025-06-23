@@ -9,6 +9,7 @@ module "cognito_label" {
 
   enabled = local.enabled
   name    = local.pool_name
+  stage   = module.this.stage
   context = module.this.context
 }
 
@@ -17,6 +18,8 @@ module "cognito_lambdas" {
   lambdas       = var.lambdas
   iam_roles     = var.iam_roles
   user_pool_arn = aws_cognito_user_pool.this.arn
+
+  label = module.cognito_label
 }
 
 resource "aws_cognito_user_pool" "this" {
@@ -52,7 +55,7 @@ resource "aws_cognito_user_pool" "this" {
     verify_auth_challenge_response = module.cognito_lambdas.lambda_arns["verify-auth-challenge"]
     pre_token_generation_config {
       lambda_version = "V3_0"
-      lambda_arn                   = module.cognito_lambdas.lambda_arns["pre-token-generation"]
+      lambda_arn     = module.cognito_lambdas.lambda_arns["pre-token-generation"]
     }
   }
 }
@@ -102,19 +105,19 @@ resource "aws_cognito_user_pool_client" "this" {
 resource "aws_secretsmanager_secret" "cognito_credentials" {
   name        = "${module.this.stage}/cognito/${var.cognito_secret_name}"
   description = "Cognito credentials for ${module.this.stage} environment"
-  
+
   tags = module.cognito_label.tags
 }
 
 resource "aws_secretsmanager_secret_version" "cognito_credentials" {
   secret_id = aws_secretsmanager_secret.cognito_credentials.id
-  
+
   secret_string = jsonencode({
     AWS_COGNITO_APP_CLIENT_ID     = aws_cognito_user_pool_client.this.id
     AWS_COGNITO_APP_CLIENT_SECRET = aws_cognito_user_pool_client.this.client_secret
     AWS_COGNITO_USER_POOL_ID      = aws_cognito_user_pool.this.id
   })
-  
+
   depends_on = [aws_cognito_user_pool.this, aws_cognito_user_pool_client.this]
 }
 
