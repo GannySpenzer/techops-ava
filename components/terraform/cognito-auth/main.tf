@@ -54,7 +54,6 @@ resource "aws_cognito_user_pool" "this" {
       lambda_version = "V3_0"
       lambda_arn                   = module.cognito_lambdas.lambda_arns["pre-token-generation"]
     }
-    pre_authentication             = module.cognito_lambdas.lambda_arns["pre-authentication"]
   }
 }
 

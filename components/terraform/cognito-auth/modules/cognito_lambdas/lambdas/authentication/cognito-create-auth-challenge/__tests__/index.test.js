@@ -9,7 +9,7 @@ describe('CreateAuthChallenge Lambda', () => {
     test('should set challenge parameters', async () => {
         const result = await handler(mockEvent);
         expect(result.response.publicChallengeParameters).toEqual({
-            text: 'Enter impersonation parameters:'
+            ANSWER: 'AUTHENTICATE|IMPERSONATE|MANAGE'
         });
     });
 }); 
