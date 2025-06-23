@@ -120,7 +120,7 @@ components:
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
-            - "implicit" 
+            - "implicit"  
           allowed_oauth_scopes:
             - "operix/env"
             - "operix/app"
@@ -130,7 +130,7 @@ components:
             - "https://example.com/callback"
           logout_urls:
             - "https://example.com/logout"
-          access_token_validity: 1
+          access_token_validity: 12
           id_token_validity: 1
           refresh_token_validity: 30
           token_validity_units:
@@ -169,9 +169,6 @@ components:
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
             role_name: lambda-cognito-auth-dev
-          pre-authentication:
-            path: authentication/cognito-pre-authentication
-            role_name: lambda-cognito-auth-dev
         iam_roles:
           lambda-cognito-auth:
             role_name: lambda-cognito-auth-dev
@@ -180,6 +177,6 @@ components:
               cognito-auth-lambda-policy:
                 name: cognito-user-access-dev
                 description: "List S3 buckets"
-                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json # path is relative to the component root
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json"
             max_session_duration: 3600
 

@@ -40,7 +40,7 @@ build_ubuntu_arm:
 					--build-arg PACKER_VERSION=${PACKER_VERSION} \
 					--build-arg ATMOS_VERSION=${ATMOS_VERSION} \
 					--build-arg AWS_CLI_VERSION=${AWS_CLI_VERSION} \
-					-t "${DOCKER_IMAGE_NAME}_arm" --no-cache
+					-t "${DOCKER_IMAGE_NAME}_arm"
 
 
 build_ubuntu_x86:

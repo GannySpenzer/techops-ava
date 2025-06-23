@@ -5,17 +5,7 @@ vars:
   stage: prod
 components:
   terraform:
-    tfstate-backend:
-      vars:
-        enabled: true
-        name: tfstate
-        enable_server_side_encryption: true
-        force_destroy: false
-        prevent_unencrypted_uploads: true
-        s3_replica_bucket_arn: arn:aws:s3:::operix-tfstate-replica
-        # assume_role:
-        role_arn: arn:aws:iam::503706709474:role/CICD
-
+  
     s3-bucket:
       vars:
         name: prod
@@ -112,7 +102,7 @@ components:
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
           allowed_oauth_flows:
-            - "implicit"  
+            - "implicit" 
           allowed_oauth_scopes:
             - "operix/env"
             - "operix/app"
@@ -172,5 +162,5 @@ components:
               cognito-auth-lambda-policy:
                 name: cognito-user-access-stage
                 description: "Basic cognito access and cloudwatch logs"
-                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json # path is relative to the component root
             max_session_duration: 3600

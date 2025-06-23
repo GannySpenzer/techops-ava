@@ -1,7 +1,6 @@
 vars:
   namespace: oprx
 terraform:
-  # backend_type: local
   backend_type: s3
   backend:
     s3:
