@@ -6,8 +6,7 @@ describe('Pre-token Lambda Handler', () => {
     request: {
       clientMetadata: {
         application: 'urn:operix:app:test-app',
-        company: 'urn:operix:company:test-company',
-        account: 'urn:operix:account:test-account',
+        context: 'urn:operix:account:test-account urn:operix:company:test-company',
         instance: 'test-instance'
       }
     },
@@ -29,9 +28,9 @@ describe('Pre-token Lambda Handler', () => {
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration).toBeDefined();
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
       'urn:operix:app:test-app',
+      'urn:operix:env:test:test-instance',
       'urn:operix:account:test-account',
-      'urn:operix:company:test-company',
-      'urn:operix:env:test:test-instance'
+      'urn:operix:company:test-company'
     ]);
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
       'aws.cognito.signin.user.admin'
@@ -54,9 +53,9 @@ describe('Pre-token Lambda Handler', () => {
 
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
       'urn:operix:app:test-app',
+      'urn:operix:env:test',
       'urn:operix:account:test-account',
       'urn:operix:company:test-company',
-      'urn:operix:env:test'
     ]);
   });
 

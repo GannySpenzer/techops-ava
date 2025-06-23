@@ -6,14 +6,20 @@
 const validateRequestedScope = (event) => {
 
   const prefix = 'urn:operix:';
-  const {application, company, account, instance} = event.request.clientMetadata;
+  const {application, instance, context} = event.request.clientMetadata;
 
-  if (!application || !company || !account) {
-    throw new Error('Invalid scope has been requested');
+  if (!application || !application.startsWith(prefix)) {
+    throw new Error('The requested application is invalid');
   }
 
-  if (!application.startsWith(prefix) || !company.startsWith(prefix) || !account.startsWith(prefix)) {
-    throw new Error('Invalid scope has been requested');
+  if (!context || typeof context !== 'string') {
+    throw new Error('The requested context is missing');
+  }
+
+  for (const c of context.split(' ')) {
+    if (!c.startsWith(prefix)) {
+      throw new Error(`Invalid context value: ${c}`);
+    }
   }
 
   const {

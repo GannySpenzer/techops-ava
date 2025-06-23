@@ -20,9 +20,8 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
             request: {
                 clientMetadata: { 
                     application: 'urn:operix:app:custom_portal',
-                    account: 'urn:operix:account:123',
-                    company: 'urn:operix:company:456',
                     instance: 'test',
+                    context: 'urn:operix:account:123 urn:operix:company:4563'
                  },
                 challengeAnswer: 'AUTHENTICATE',
                 userAttributes,
@@ -39,8 +38,7 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
             request: {
                 clientMetadata: { 
                     application: 'urn:operix:app:portal',
-                    account: 'urn:operix:account:123',
-                    company: 'urn:operix:company:456',
+                    context: 'urn:operix:account:123 urn:operix:company:4563',
                     instance: 'test',
                  },
                 challengeAnswer: 'AUTHENTICATE',
@@ -64,19 +62,35 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
         expect(result.response.answerCorrect).toBe(false);
     });
 
+    test('should verify invalid context response', async () => {
+        const event = {
+            ...mockEvent,
+            request: {
+                clientMetadata: { 
+                    application: 'urn:operix:app:custom_portal',
+                    context: 'test:context',
+                    instance: 'test',
+                },
+                challengeAnswer: 'IMPERSONATE',
+                userAttributes
+            }
+        };
+
+        const result = await handler(event);
+        expect(result.response.answerCorrect).toBe(false);
+    });
+
     test('should verify successful IMPERSONATE response', async () => {
         const event = {
             ...mockEvent,
             request: {
                 clientMetadata: { 
                     application: 'urn:operix:app:custom_portal',
-                    account: 'urn:operix:account:123',
-                    company: 'urn:operix:company:456',
+                    context: 'urn:operix:account:123 urn:operix:company:4563',
                     instance: 'test',
                 },
                 challengeAnswer: 'IMPERSONATE',
                 userAttributes
-
             }
         };
 

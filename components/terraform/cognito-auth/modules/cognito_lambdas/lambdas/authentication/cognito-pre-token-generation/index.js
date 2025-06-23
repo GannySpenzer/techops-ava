@@ -12,11 +12,12 @@ export const handler = async (event) => {
 
   if (event.request.clientMetadata) {
 
-    const {application, company, account, instance} = event.request.clientMetadata;
+    const { application, context, instance } = event.request.clientMetadata;
 
     scopesToAdd = [
-      application, account, company,
+      application,
       instance ? `urn:operix:env:${process.env.ENVIRONMENT}:${instance}` : `urn:operix:env:${process.env.ENVIRONMENT}`,
+      ...(typeof context === 'string' ? context.split(' ').filter(Boolean) : [])
     ];
 
     scopesToSuppress = ["aws.cognito.signin.user.admin"];
