@@ -106,6 +106,9 @@ resource "aws_secretsmanager_secret" "cognito_credentials" {
   name        = "${module.this.stage}/cognito/${var.cognito_secret_name}"
   description = "Cognito credentials for ${module.this.stage} environment"
 
+  lifecycle {
+    prevent_destroy = true
+  }
   tags = module.cognito_label.tags
 }
 
