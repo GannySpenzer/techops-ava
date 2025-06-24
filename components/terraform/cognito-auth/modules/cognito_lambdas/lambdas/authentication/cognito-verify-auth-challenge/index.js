@@ -23,8 +23,8 @@ const validateRequestedScope = (event) => {
   }
 
   const {
-    'custom:application': userApplications,
-    'custom:instance': userInstances
+    'custom:applications': userApplications,
+    'custom:instances': userInstances
   } = event.request.userAttributes;
   
   if (!userApplications) {
