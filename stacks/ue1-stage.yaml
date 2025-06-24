@@ -35,7 +35,7 @@ components:
               max_length: 100
           - name: "applications"
             attribute_data_type: "String"
-            developer_only_attribute: true
+            developer_only_attribute: false
             mutable: true
             required: false  
             string_attribute_constraints:
@@ -43,7 +43,7 @@ components:
               max_length: 2048
           - name: "instances"
             attribute_data_type: "String"
-            developer_only_attribute: true
+            developer_only_attribute: false
             mutable: true
             required: false  
             string_attribute_constraints:
@@ -51,7 +51,7 @@ components:
               max_length: 2048
           - name: "last_mfa_ts"
             attribute_data_type: "String"
-            developer_only_attribute: true
+            developer_only_attribute: false
             mutable: true
             required: false  
             string_attribute_constraints:
