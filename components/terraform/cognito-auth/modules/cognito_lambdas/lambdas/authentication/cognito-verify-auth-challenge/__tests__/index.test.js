@@ -10,8 +10,8 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
     };
 
     const userAttributes = {
-        'custom:application': 'urn:operix:app:custom_portal',
-        'custom:instance': 'test'
+        'custom:applications': 'urn:operix:app:custom_portal',
+        'custom:instances': 'test'
     };
 
     test('should verify successful AUTHENTICATE response', async () => {

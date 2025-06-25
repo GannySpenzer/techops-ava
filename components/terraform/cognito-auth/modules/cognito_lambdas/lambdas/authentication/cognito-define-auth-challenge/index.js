@@ -1,8 +1,3 @@
-import {
-  CognitoIdentityProviderClient,
-  AdminUpdateUserAttributesCommand
-} from '@aws-sdk/client-cognito-identity-provider';
-
 /**
  * Checks if this is the first request in the session
  * @param {Array} session - The session array
@@ -27,15 +22,6 @@ const isPasswordCheckSuccessfull = (session) => session && (session.length === 2
   session.at(-1).challengeName === 'PASSWORD_VERIFIER' && session.at(-1).challengeResult === true;
 
 /**
- * Checks if password and MFA verification were successful
- * @param {Array} session - The session array
- * @returns {boolean} Whether password and MFA verification were successful
- */
-const isPasswordWithMfaCheckSuccessfull = (session) => session && session.length === 3 &&
-  session[1].challengeName === 'PASSWORD_VERIFIER' && session[1].challengeResult === true &&
-  session[2].challengeName === 'SOFTWARE_TOKEN_MFA' && session[2].challengeResult === true;
-
-/**
  * Checks if custom challenge was successful
  * @param {Array} session - The session array
  * @returns {boolean} Whether custom challenge was successful
@@ -43,25 +29,6 @@ const isPasswordWithMfaCheckSuccessfull = (session) => session && session.length
 const isCustomChallengeSuccessfull = (session) =>
   (session && session.length === 1 && session[0].challengeName === 'CUSTOM_CHALLENGE' && session[0].challengeResult === true) ||
   (session && session.length === 3 && session[2].challengeName === 'CUSTOM_CHALLENGE' && session[2].challengeResult === true);
-
-/**
- * Updates the last MFA timestamp for a user
- * @param {Object} event - The Lambda event object
- */
-const updateLastMfaDate = async (event) => {
-  const cognito = new CognitoIdentityProviderClient();
-  const nowIso = new Date().toISOString();
-  console.log('Updating MFA last date for the user:', event.userName);
-
-  await cognito.send(new AdminUpdateUserAttributesCommand({
-    UserPoolId: event.userPoolId,
-    Username: event.userName,
-    UserAttributes: [{
-      Name: 'custom:last_mfa_ts',
-      Value: nowIso
-    }]
-  }));
-};
 
 /**
  * Handles the DefineAuthChallenge trigger for custom authentication
@@ -83,9 +50,6 @@ export const handler = async (event) => {
   else if (isSrpRequest(session)) {
     event.response.challengeName = "PASSWORD_VERIFIER";
   } else if (isPasswordCheckSuccessfull(session)) {
-    event.response.challengeName = "CUSTOM_CHALLENGE";
-  } else if (isPasswordWithMfaCheckSuccessfull(session)) {
-    await updateLastMfaDate(event);
     event.response.challengeName = "CUSTOM_CHALLENGE";
   } else if (isCustomChallengeSuccessfull(session)) {
     event.response.issueTokens = true;
