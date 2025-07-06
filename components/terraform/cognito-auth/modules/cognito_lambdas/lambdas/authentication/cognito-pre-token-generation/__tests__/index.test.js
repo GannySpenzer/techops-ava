@@ -4,9 +4,12 @@ import { handler } from '../index.js';
 describe('Pre-token Lambda Handler', () => {
   const mockEvent = {
     request: {
+      userAttributes: {
+        'custom:applications': 'urn:operix:app:test-app',
+        'custom:instances': 'test-instance'
+      },
       clientMetadata: {
         application: 'urn:operix:app:test-app',
-        context: 'urn:operix:account:test-account urn:operix:company:test-company',
         instance: 'test-instance'
       }
     },
@@ -28,23 +31,22 @@ describe('Pre-token Lambda Handler', () => {
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration).toBeDefined();
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
       'urn:operix:app:test-app',
-      'urn:operix:env:test:test-instance',
-      'urn:operix:account:test-account',
-      'urn:operix:company:test-company'
+      'urn:operix:env:test:test-instance'
     ]);
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
       'aws.cognito.signin.user.admin'
     ]);
   });
 
-  test('should add correct scopes when instance is not provided', async () => {
+  test('should add correct context when provided provided', async () => {
     const eventWithoutInstance = {
       ...mockEvent,
       request: {
         ...mockEvent.request,
         clientMetadata: {
           ...mockEvent.request.clientMetadata,
-          instance: undefined
+          instance: undefined,
+          context: 'urn:operix:context:test-context'
         }
       }
     };
@@ -53,9 +55,8 @@ describe('Pre-token Lambda Handler', () => {
 
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
       'urn:operix:app:test-app',
-      'urn:operix:env:test',
-      'urn:operix:account:test-account',
-      'urn:operix:company:test-company',
+      'urn:operix:env:test:test-instance',
+      'urn:operix:context:test-context'
     ]);
   });
 

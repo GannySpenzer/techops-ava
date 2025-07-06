@@ -49,14 +49,6 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 2048
-          - name: "last_mfa_ts"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: false  
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 256
         cognito_user_pool_client:
           name: "operix-core-client-stage"
           generate_secret: true

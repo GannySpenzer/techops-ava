@@ -12,13 +12,11 @@ const validateRequestedScope = (event) => {
     throw new Error('The requested application is invalid');
   }
 
-  if (!context || typeof context !== 'string') {
-    throw new Error('The requested context is missing');
-  }
-
-  for (const c of context.split(' ')) {
-    if (!c.startsWith(prefix)) {
-      throw new Error(`Invalid context value: ${c}`);
+  if (context && context.length > 0) {
+    for (const c of context.split(' ')) {
+      if (!c.startsWith(prefix)) {
+        throw new Error(`Invalid context value: ${c}`);
+      }
     }
   }
 
