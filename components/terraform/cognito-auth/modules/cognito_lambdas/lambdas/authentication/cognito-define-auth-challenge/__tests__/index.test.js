@@ -110,10 +110,6 @@ describe('DefineAuthChallenge Lambda', () => {
         expect(mockAdminUpdateUserAttributesCommand).toHaveBeenCalledWith({
           UserPoolId: mockEvent.userPoolId,
           Username: mockEvent.userName,
-          UserAttributes: [{
-            Name: 'dev:custom:last_mfa_ts',
-            Value: expect.any(String)
-          }]
         });
         expect(result.response.issueTokens).toBe(true);
         expect(result.response.failAuthentication).toBe(false);

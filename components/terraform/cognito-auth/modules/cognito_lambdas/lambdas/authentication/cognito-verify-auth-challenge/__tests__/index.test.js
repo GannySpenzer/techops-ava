@@ -32,6 +32,24 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
         expect(result.response.answerCorrect).toBe(true);
     });
 
+    
+    test('should verify successful AUTHENTICATE (without context) response', async () => {
+        const event = {
+            ...mockEvent,
+            request: {
+                clientMetadata: { 
+                    application: 'urn:operix:app:custom_portal',
+                    instance: 'test',
+                 },
+                challengeAnswer: 'AUTHENTICATE',
+                userAttributes,
+            }
+        };
+
+        const result = await handler(event);
+        expect(result.response.answerCorrect).toBe(true);
+    });
+
     test('should verify failed AUTHENTICATE response', async () => {
         const event = {
             ...mockEvent,

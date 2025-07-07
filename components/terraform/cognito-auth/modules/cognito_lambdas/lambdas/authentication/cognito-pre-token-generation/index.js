@@ -12,7 +12,9 @@ export const handler = async (event) => {
 
   if (event.request.clientMetadata) {
 
-    const { application, context, instance } = event.request.clientMetadata;
+    const application = event.request.userAttributes['custom:applications'];
+    const instance = event.request.userAttributes['custom:instances'];
+    const context = event.request.clientMetadata['context'];
 
     scopesToAdd = [
       application,
