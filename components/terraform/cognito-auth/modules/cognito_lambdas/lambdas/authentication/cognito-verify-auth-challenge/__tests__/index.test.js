@@ -120,7 +120,10 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
         const event = {
             ...mockEvent,
             request: {
-                challengeAnswer: 'MANAGE'
+                challengeAnswer: 'MANAGE',
+                clientMetadata: { 
+                    scope: 'MANAGE',
+                },
             }
         };
         const result = await handler(event);

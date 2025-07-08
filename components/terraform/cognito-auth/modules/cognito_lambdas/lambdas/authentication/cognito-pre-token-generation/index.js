@@ -10,17 +10,17 @@ export const handler = async (event) => {
   let scopesToAdd = [];
   let scopesToSuppress = [];
 
-  if (event.request.clientMetadata) {
+  const application = event.request.userAttributes['custom:applications'];
+  const instance = event.request.userAttributes['custom:instances'];
+  const context = event.request.clientMetadata['context'];
 
-    const application = event.request.userAttributes['custom:applications'];
-    const instance = event.request.userAttributes['custom:instances'];
-    const context = event.request.clientMetadata['context'];
+  scopesToAdd = [
+    application,
+    instance ? `urn:operix:env:${process.env.ENVIRONMENT}:${instance}` : `urn:operix:env:${process.env.ENVIRONMENT}`,
+    ...(typeof context === 'string' ? context.split(' ').filter(Boolean) : [])
+  ];
 
-    scopesToAdd = [
-      application,
-      instance ? `urn:operix:env:${process.env.ENVIRONMENT}:${instance}` : `urn:operix:env:${process.env.ENVIRONMENT}`,
-      ...(typeof context === 'string' ? context.split(' ').filter(Boolean) : [])
-    ];
+  if (event.request.clientMetadata['scope'] !== 'MANAGE') {
 
     scopesToSuppress = ["aws.cognito.signin.user.admin"];
   }
