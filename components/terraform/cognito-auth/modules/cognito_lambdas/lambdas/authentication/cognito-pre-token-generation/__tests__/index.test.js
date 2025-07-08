@@ -58,17 +58,48 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:env:test:test-instance',
       'urn:operix:context:test-context'
     ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
+      'aws.cognito.signin.user.admin'
+    ]);
   });
 
-  test('should have default scope', async () => {
+  test('should have the "manage" scope', async () => {
     const emptyMetadataEvent = {
-      request: {},
-      response: {}
+      ...mockEvent,
+      request: {
+        ...mockEvent.request,
+        clientMetadata: {
+          ...mockEvent.request.clientMetadata,
+          scope: 'MANAGE',
+        }
+      }
     };
 
     const result = await handler(emptyMetadataEvent);
 
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
+      'urn:operix:app:test-app',
+      'urn:operix:env:test:test-instance',
+    ]);
     expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
+  });
+
+  test('should have correct scope for refresh token', async () => {
+    const emptyMetadataEvent = {
+      ...mockEvent,
+      request: {
+        ...mockEvent.request
+      }
+    };
+
+    const result = await handler(emptyMetadataEvent);
+
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
+      'urn:operix:app:test-app',
+      'urn:operix:env:test:test-instance',
+    ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
+      'aws.cognito.signin.user.admin'
+    ]);
   });
 }); 
