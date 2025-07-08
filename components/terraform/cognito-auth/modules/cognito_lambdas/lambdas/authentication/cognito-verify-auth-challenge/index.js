@@ -68,11 +68,7 @@ export const handler = async (event) => {
 
     } else if (challengeAnswer === 'MANAGE') {
 
-      if (clientMetadata) {
-        throw new Error('Manage request should have NO ClientMetadata');
-      }
-
-      event.response.answerCorrect = true;
+      event.response.answerCorrect = (! event.request.clientMetadata['scope'] || event.request.clientMetadata['scope'] === 'MANAGE');
 
     } else {
 
