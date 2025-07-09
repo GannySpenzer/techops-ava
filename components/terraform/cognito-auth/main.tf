@@ -102,13 +102,27 @@ resource "aws_cognito_user_pool_client" "this" {
   depends_on = [aws_cognito_resource_server.this]
 }
 
+
+resource "null_resource" "secret_cleanup" {
+  count = local.enabled ? 1 : 0
+
+  triggers = {
+    secret_id = aws_secretsmanager_secret.cognito_credentials.id
+    region    = data.aws_region.current.name
+  }
+
+  provisioner "local-exec" {
+    when    = destroy
+    command = "${path.module}/scripts/delete_secret.sh ${self.triggers.secret_id} ${self.triggers.region} true"
+    interpreter = ["bash", "-c"]
+  }
+  depends_on = [aws_secretsmanager_secret.cognito_credentials]
+}
+
 resource "aws_secretsmanager_secret" "cognito_credentials" {
-  name        = "${module.this.stage}/cognito/${var.cognito_secret_name}"
+  name        = "${module.this.stage}/cognito"
   description = "Cognito credentials for ${module.this.stage} environment"
 
-  lifecycle {
-    prevent_destroy = true
-  }
   tags = module.cognito_label.tags
 }
 
@@ -120,7 +134,9 @@ resource "aws_secretsmanager_secret_version" "cognito_credentials" {
     AWS_COGNITO_APP_CLIENT_SECRET = aws_cognito_user_pool_client.this.client_secret
     AWS_COGNITO_USER_POOL_ID      = aws_cognito_user_pool.this.id
   })
-
+  lifecycle {
+    prevent_destroy = false
+  }
   depends_on = [aws_cognito_user_pool.this, aws_cognito_user_pool_client.this]
 }
 
