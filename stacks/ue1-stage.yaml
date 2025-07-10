@@ -20,7 +20,7 @@ components:
           - name: "email"
             attribute_data_type: "String"
             developer_only_attribute: false
-            mutable: false
+            mutable: true
             required: true
             string_attribute_constraints:
               min_length: 5
