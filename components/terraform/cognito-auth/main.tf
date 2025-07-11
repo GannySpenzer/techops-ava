@@ -3,6 +3,8 @@ locals {
   pool_name = coalesce(var.pool_name, module.this.name)
 }
 
+data "aws_region" "current" {}
+
 module "cognito_label" {
   source  = "cloudposse/label/null"
   version = "0.25.0"
