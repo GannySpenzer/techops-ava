@@ -12,7 +12,7 @@ export const handler = async (event) => {
 
   const application = event.request.userAttributes['custom:applications'];
   const instance = event.request.userAttributes['custom:instances'];
-  const context = event.request.clientMetadata['context'];
+  const context = event.request.clientMetadata ? event.request.clientMetadata['context'] : undefined;
 
   scopesToAdd = [
     application,
@@ -20,7 +20,7 @@ export const handler = async (event) => {
     ...(typeof context === 'string' ? context.split(' ').filter(Boolean) : [])
   ];
 
-  if (event.request.clientMetadata['scope'] !== 'MANAGE') {
+  if (!event.request.clientMetadata || event.request.clientMetadata['scope'] !== 'MANAGE') {
 
     scopesToSuppress = ["aws.cognito.signin.user.admin"];
   }
