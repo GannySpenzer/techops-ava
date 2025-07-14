@@ -68,7 +68,7 @@ export const handler = async (event) => {
 
     } else if (challengeAnswer === 'MANAGE') {
 
-      event.response.answerCorrect = (event.request.clientMetadata && event.request.clientMetadata['scope']) ? true : false;
+      event.response.answerCorrect = (! event.request.clientMetadata['scope'] || event.request.clientMetadata['scope'] === 'MANAGE');
 
     } else {
 
