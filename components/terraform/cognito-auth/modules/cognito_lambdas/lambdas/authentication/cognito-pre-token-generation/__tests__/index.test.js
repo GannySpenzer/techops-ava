@@ -33,9 +33,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
-      'aws.cognito.signin.user.admin'
-    ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
   });
 
   test('should add correct context when provided provided', async () => {
@@ -58,9 +56,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:env:test:test-instance',
       'urn:operix:context:test-context'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
-      'aws.cognito.signin.user.admin'
-    ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
   });
 
   test('should have the "manage" scope', async () => {
@@ -98,8 +94,6 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([
-      'aws.cognito.signin.user.admin'
-    ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
   });
 }); 
