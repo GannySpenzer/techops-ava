@@ -67,6 +67,7 @@ components:
         enabled: true
         cognito_secret_name: "dev"
         pool_name: operix-core-pool-dev
+        mfa_configuration: "ON"
         user_attributes:
           - "email"
         auto_verified_attributes:
@@ -111,6 +112,7 @@ components:
           explicit_auth_flows:
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
+            - "ALLOW_USER_PASSWORD_AUTH"
           allowed_oauth_flows:
             - "implicit"  
           allowed_oauth_scopes:

@@ -83,6 +83,12 @@ variable "lambdas" {
   }))
 }
 
+variable "mfa_configuration" {
+  description = "Sets mfa to optional or required"
+  type = string
+  default = "OPTIONAL"
+}
+
 variable "pool_name" {
   description = "name of the cognito user pool"
   type        = string
