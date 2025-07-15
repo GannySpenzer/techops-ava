@@ -158,6 +158,9 @@ components:
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
             role_name: lambda-cognito-auth-dev
+          pre-authentication:
+            path: authentication/cognito-pre-authentication
+            role_name: lambda-cognito-auth-dev
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
             role_name: lambda-cognito-auth-dev

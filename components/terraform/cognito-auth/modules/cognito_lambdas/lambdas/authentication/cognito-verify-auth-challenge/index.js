@@ -3,7 +3,7 @@
  * @param {Object} event - The Lambda event object
  * @throws {Error} If the scope is invalid or user doesn't have required attributes
  */
-const validateRequestedScope = (event) => {
+const isValidRequestedScope = (event) => {
 
   const prefix = 'urn:operix:';
   const {application, instance, context} = event.request.clientMetadata;
@@ -45,6 +45,8 @@ const validateRequestedScope = (event) => {
       throw new Error(`User does not have access to instance: ${instance}`);
     }
   }
+
+  return true;
 };
 
 /**
@@ -62,18 +64,16 @@ export const handler = async (event) => {
 
     if (challengeAnswer === 'AUTHENTICATE' || challengeAnswer === 'IMPERSONATE') {
 
-      validateRequestedScope(event);
-
-      event.response.answerCorrect = true;
+      event.response.answerCorrect = isValidRequestedScope(event);
 
     } else if (challengeAnswer === 'MANAGE') {
 
-      event.response.answerCorrect = (! event.request.clientMetadata || event.request.clientMetadata['scope'] === 'MANAGE');
+      event.response.answerCorrect = (! event.request.clientMetadata['scope'] || event.request.clientMetadata['scope'] === 'MANAGE');
 
     } else {
 
       throw new Error('Invalid challenge answer');
-    };
+    }
 
   } catch (error) {
 
@@ -82,4 +82,4 @@ export const handler = async (event) => {
   }
 
   return event;
-};
+}

@@ -42,15 +42,17 @@ export const handler = async (event) => {
   const {session} = event.request;
   event.response.issueTokens = false;
 
-  // Start impersonation flow
+  // Immediately issue tokens
   if (isFirstRequest(session)) {
-    event.response.challengeName = "CUSTOM_CHALLENGE";
+    event.response.issueTokens = true;
+    event.response.failAuthentication = false;
   }
   // regular flow, SRP_A was successful, move to PASSWORD_VERIFIER
   else if (isSrpRequest(session)) {
     event.response.challengeName = "PASSWORD_VERIFIER";
   } else if (isPasswordCheckSuccessfull(session)) {
-    event.response.challengeName = "CUSTOM_CHALLENGE";
+    event.response.issueTokens = true;
+    event.response.failAuthentication = false;
   } else if (isCustomChallengeSuccessfull(session)) {
     event.response.issueTokens = true;
     event.response.failAuthentication = false;

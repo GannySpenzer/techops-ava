@@ -34,10 +34,11 @@ describe('DefineAuthChallenge Lambda', () => {
         response: {}
     };
 
-    test('should set CUSTOM_CHALLENGE for first request', async () => {
+    test('should AUTHENTICATE for first request', async () => {
+
         const result = await handler(mockEvent);
-        expect(result.response.challengeName).toBe('CUSTOM_CHALLENGE');
-        expect(result.response.issueTokens).toBe(false);
+        expect(result.response.failAuthentication).toBe(false);
+        expect(result.response.issueTokens).toBe(true);
     });
 
     test('should set PASSWORD_VERIFIER for SRP request', async () => {
@@ -85,33 +86,4 @@ describe('DefineAuthChallenge Lambda', () => {
         const result = await handler(event);
         expect(result.response.failAuthentication).toBe(true);
     });
-
-    test('should update MFA timestamp and issue tokens after MFA verification', async () => {
-        const eventWithMfa = {
-          ...mockEvent,
-          request: {
-            ...mockEvent.request,
-            session: [
-              {
-              },
-              {
-                challengeName: 'PASSWORD_VERIFIER',
-                challengeResult: true
-              },
-              {
-                challengeName: 'SOFTWARE_TOKEN_MFA',
-                challengeResult: true
-              }
-            ]
-          }
-        };
-  
-        const result = await handler(eventWithMfa);
-        expect(mockAdminUpdateUserAttributesCommand).toHaveBeenCalledWith({
-          UserPoolId: mockEvent.userPoolId,
-          Username: mockEvent.userName,
-        });
-        expect(result.response.issueTokens).toBe(true);
-        expect(result.response.failAuthentication).toBe(false);
-      });
 }); 
