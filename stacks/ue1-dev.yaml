@@ -70,8 +70,15 @@ components:
         mfa_configuration: "ON"
         user_attributes:
           - "email"
-        auto_verified_attributes:
+        read_attributes:  
           - "email"
+          - "name"
+        email_verification_message: null  
+        email_verification_subject: null  
+        sms_verification_message: null
+        email_configuration:
+          email_sending_account: "COGNITO_DEFAULT"
+        allow_admin_create_user_only: true
         schemas:
           - name: "email"
             attribute_data_type: "String"
