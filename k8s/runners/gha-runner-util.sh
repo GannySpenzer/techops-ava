@@ -20,10 +20,11 @@ export RUNNERS_SYSTEM_NAMESPACE="github-arc-runners-system"
 
 usage() {
     echo ""
-    echo "Usage: $0 <install|install-nodegroup|upgrade-scaleset|upgrade-controller|uninstall|uninstall-nodegroup> <dev|stage|prod>"
+    echo "Usage: $0 <install|install-nodegroup|upgrade-scaleset|upgrade-controller|uninstall|uninstall-nodegroup|troubleshoot> <dev|stage|prod>"
     echo ""
     echo "Examples:"
     echo "  $0 install dev"
+    echo "  $0 troubleshoot prod"
     echo "  $0 uninstall prod"
     echo ""
     exit 1
@@ -121,6 +122,26 @@ upgrade_controller() {
         -f "$CONTROLLER_VALUES"
 }
 
+troubleshoot_networking() {
+            echo "Troubleshooting networking issues..."
+            
+            echo "Checking AWS CNI pods status..."
+            kubectl get pods -n kube-system | grep aws-node
+            
+            echo "Restarting AWS CNI DaemonSet..."
+            kubectl rollout restart daemonset/aws-node -n kube-system
+            kubectl rollout status daemonset/aws-node -n kube-system
+        
+            echo "Checking node readiness..."
+            kubectl get nodes -o wide
+            
+            echo "Checking for failed pods..."
+            kubectl get pods --all-namespaces --field-selector=status.phase=Failed
+
+            echo "Checking CoreDNS status..."
+            kubectl get pods -n kube-system -l k8s-app=kube-dns
+}
+
 upgrade_scaleset() {
     echo "🔄 Upgrading runner scale set $INSTALLATION_NAME..."
     helm upgrade "$INSTALLATION_NAME" "$CHART_RUNNER" \
@@ -131,68 +152,42 @@ upgrade_scaleset() {
 uninstall_environment() {
     echo "🗑 Uninstalling runner scale set $INSTALLATION_NAME..."
     if helm status "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
-        helm uninstall "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE"
+        helm uninstall "$INSTALLATION_NAME" -n "$RUNNERS_NAMESPACE" || true
     else
         echo "ℹ️ Runner Helm release $INSTALLATION_NAME not found. Skipping."
     fi
 
     echo "🗑 Uninstalling ARC controller $RELEASE_CONTROLLER..."
     if helm status "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE" >/dev/null 2>&1; then
-        helm uninstall "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE"
+        helm uninstall "$RELEASE_CONTROLLER" -n "$RUNNERS_SYSTEM_NAMESPACE" || true
     else
         echo "ℹ️ Controller Helm release $RELEASE_CONTROLLER not found. Skipping."
     fi
 
-    echo "🗑 Deleting GitHub token secret: $GITHUB_SECRET_NAME"
-    if kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
-        kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE"
-    else
-        echo "ℹ️ GitHub secret $GITHUB_SECRET_NAME not found. Skipping."
-    fi
+    echo "Deleting all pods in namespaces..."
+    kubectl delete pods --all -n "$RUNNERS_NAMESPACE" --grace-period=0 --force 2>/dev/null || true
+    kubectl delete pods --all -n "$RUNNERS_SYSTEM_NAMESPACE" --grace-period=0 --force 2>/dev/null || true
 
-    echo "🧹 Deleting all pods in namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
-    kubectl delete pods --all -n "$RUNNERS_NAMESPACE" 2>/dev/null || true
-    kubectl delete pods --all -n "$RUNNERS_SYSTEM_NAMESPACE" 2>/dev/null || true
+    echo "Deleting GitHub token secret: $GITHUB_SECRET_NAME"
+    kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" --ignore-not-found=true || true
 
-    if [[ -f "$PVC_VALUES" ]]; then
-        PVC_NAME=$(grep -E '^  name:' "$PVC_VALUES" | awk '{print $2}' || echo "gha-runner-work")
-        if kubectl get pvc "$PVC_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
-            echo "🗑 Deleting PVC: $PVC_NAME"
-            kubectl delete pvc "$PVC_NAME" -n "$RUNNERS_NAMESPACE"
-        else
-            echo "ℹ️ PVC $PVC_NAME not found. Skipping."
-        fi
-
-        if kubectl get pv gha-runner-efs-pv >/dev/null 2>&1; then
-            echo "🗑 Deleting PersistentVolume gha-runner-efs-pv"
-            kubectl delete pv gha-runner-efs-pv || true
-            kubectl patch pv gha-runner-efs-pv -p '{"metadata":{"finalizers":null}}' --type=merge || true
-        else
-            echo "ℹ️ PV gha-runner-efs-pv not found. Skipping."
-        fi
-    fi
-
-    echo "💣 Forcing deletion of namespaces $RUNNERS_NAMESPACE and $RUNNERS_SYSTEM_NAMESPACE..."
+    # Delete all other resources in the namespaces
+    echo "🧹 Cleaning up all resources in namespaces..."
     for NS in "$RUNNERS_NAMESPACE" "$RUNNERS_SYSTEM_NAMESPACE"; do
         if kubectl get ns "$NS" >/dev/null 2>&1; then
-            kubectl delete ns "$NS" --grace-period=0 --force || true
-            kubectl get namespace "$NS" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$NS/finalize" -f - || true
-            kubectl get namespace  dev-arc-runners -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/ dev-arc-runners/finalize" -f - || true
-        else
-            echo "ℹ️ Namespace $NS not found. Skipping."
+            echo "Cleaning namespace $NS..."
+            kubectl delete all --all -n "$NS" --grace-period=0 --force 2>/dev/null || true
+            kubectl delete pvc --all -n "$NS" --grace-period=0 --force 2>/dev/null || true
+            kubectl delete configmap --all -n "$NS" --grace-period=0 --force 2>/dev/null || true
+            kubectl delete secret --all -n "$NS" --grace-period=0 --force 2>/dev/null || true
         fi
     done
-    # Delete any lingering CRs (check first!)
-    kubectl delete autoscalingrunnerset -n "$RUNNERS_NAMESPACE" --all
-    kubectl delete autoscalinglistener -n "$RUNNERS_SYSTEM_NAMESPACE" --all
 
-    # Double-check nothing old is still hanging around
-    kubectl get autoscalingrunnersets.actions.github.com --all-namespaces
-    kubectl get autoscalinglisteners.actions.github.com --all-namespaces
+    force_delete_crds
 
-    # Optionally, nuke Helm releases
-    helm list -A | grep k8s | awk '{print $1, $2}' | while read rel ns; do helm uninstall "$rel" -n "$ns"; done
+    force_delete_namespaces
 
+    echo "Uninstall completed"
 }
 
 uninstall_nodegroup() {
@@ -207,6 +202,94 @@ install_nodegroup() {
     else
         echo "❌ NodeGroup values file not found: $NODEGROUP_VALUES. Skipping"
     fi
+}
+
+force_delete_crds() {
+    echo "Force deleting GitHub Actions Runner CRDs..."
+    
+    CRDS=(
+        "ephemeralrunners.actions.github.com"
+        "autoscalingrunnersets.actions.github.com" 
+        "autoscalinglisteners.actions.github.com"
+    )
+    
+    for CRD in "${CRDS[@]}"; do
+        echo "Force deleting CRD: $CRD"
+        
+        if kubectl get crd "$CRD" >/dev/null 2>&1; then
+            echo "  Deleting all instances of $CRD..."
+            kubectl delete "${CRD%%.actions.github.com}" --all --all-namespaces --ignore-not-found=true --timeout=10s || true
+            
+            echo "Removing finalizers from all instances..."
+            kubectl get "${CRD%%.actions.github.com}" --all-namespaces -o json | \
+            jq '.items[] | select(.metadata.finalizers != null) | .metadata.name + " " + .metadata.namespace' -r | \
+            while read name namespace; do
+                kubectl patch "${CRD%%.actions.github.com}" "$name" -n "$namespace" --type merge -p '{"metadata":{"finalizers":[]}}' 2>/dev/null || true
+            done
+            
+            echo "Removing finalizers from CRD $CRD..."
+            kubectl patch crd "$CRD" --type merge -p '{"metadata":{"finalizers":[]}}' 2>/dev/null || true
+            
+            echo "Force deleting CRD $CRD..."
+            kubectl delete crd "$CRD" --ignore-not-found=true --timeout=10s || true
+            
+            if kubectl get crd "$CRD" >/dev/null 2>&1; then
+                echo "Using replace method for $CRD..."
+                kubectl get crd "$CRD" -o json | jq '.metadata.finalizers=[]' | kubectl replace -f - || true
+            fi
+        else
+            echo "CRD $CRD already deleted or doesn't exist"
+        fi
+    done
+    
+    echo "CRD force deletion completed"
+}
+
+force_delete_namespaces() {
+    echo "Force deleting stuck namespaces..."
+    
+    NAMESPACES=("$RUNNERS_NAMESPACE" "$RUNNERS_SYSTEM_NAMESPACE")
+    
+    for NS in "${NAMESPACES[@]}"; do
+        echo "Processing namespace: $NS"
+        
+        if kubectl get ns "$NS" >/dev/null 2>&1; then
+            NS_STATUS=$(kubectl get ns "$NS" -o jsonpath='{.status.phase}')
+            echo "Namespace $NS status: $NS_STATUS"
+            
+            if [ "$NS_STATUS" = "Terminating" ]; then
+                echo "Namespace $NS is stuck in Terminating state"
+                
+                echo "Removing finalizers from all resources..."
+                for resource in $(kubectl api-resources --namespaced=true --verbs=list -o name); do
+                    kubectl get "$resource" -n "$NS" -o json 2>/dev/null | \
+                    jq '.items[] | select(.metadata.finalizers != null) | .metadata.name' -r 2>/dev/null | \
+                    while read name; do
+                        kubectl patch "$resource" "$name" -n "$NS" --type merge -p '{"metadata":{"finalizers":[]}}' 2>/dev/null || true
+                    done
+                done
+        
+                echo "Removing finalizers from namespace $NS..."
+                kubectl patch ns "$NS" --type merge -p '{"metadata":{"finalizers":[]}}' 2>/dev/null || true
+                
+                echo "Force deleting namespace $NS..."
+                kubectl get namespace "$NS" -o json | jq '.spec.finalizers=[]' | kubectl replace --raw "/api/v1/namespaces/$NS/finalize" -f - || true
+                
+                sleep 5
+                if kubectl get ns "$NS" >/dev/null 2>&1; then
+                    echo " Namespace still exists, using alternative method..."
+                    kubectl delete ns "$NS" --grace-period=0 --force --timeout=10s || true
+                fi
+            else
+                echo "Deleting namespace $NS normally..."
+                kubectl delete ns "$NS" --grace-period=0 --force --timeout=30s || true
+            fi
+        else
+            echo "Namespace $NS already deleted or doesn't exist"
+        fi
+    done
+    
+    echo "Namespace force deletion completed"
 }
 
 # Validate Arguments
@@ -251,6 +334,12 @@ case "$COMMAND" in
         ;;
     uninstall-nodegroup)
         uninstall_nodegroup
+        ;;
+    troubleshoot)
+        troubleshoot_networking
+        ;;
+    force-delete-crds)
+        force_delete_crds
         ;;
     *)
         echo "❌ Unknown command: $COMMAND"
