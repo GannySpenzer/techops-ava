@@ -132,7 +132,7 @@ troubleshoot_networking() {
             kubectl rollout restart daemonset/aws-node -n kube-system
             kubectl rollout status daemonset/aws-node -n kube-system
         
-            echo "hecking node readiness..."
+            echo "Checking node readiness..."
             kubectl get nodes -o wide
             
             echo "Checking for failed pods..."
