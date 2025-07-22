@@ -82,6 +82,15 @@ resource "aws_cognito_user_pool" "this" {
     }
   }
 
+  password_policy {
+    minimum_length = var.password_policy.minimum_length
+    require_uppercase = var.password_policy.require_uppercase
+    require_lowercase = var.password_policy.require_lowercase
+    require_numbers = var.password_policy.require_numbers
+    require_symbols = var.password_policy.require_symbols
+    temporary_password_validity_days = var.password_policy.temporary_password_validity_days
+  }
+
   lambda_config {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
@@ -147,7 +156,7 @@ resource "null_resource" "secret_cleanup" {
 
   triggers = {
     secret_id = aws_secretsmanager_secret.cognito_credentials.id
-    region    = data.aws_region.current.name
+    region    = data.aws_region.current.id  
   }
 
   provisioner "local-exec" {

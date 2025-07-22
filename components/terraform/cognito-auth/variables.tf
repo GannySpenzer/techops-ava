@@ -131,6 +131,22 @@ variable "mfa_configuration" {
   default     = "OPTIONAL"
 }
 
+variable "password_policy" {
+  description = "Password policy for the Cognito User Pool"
+  type = object({
+    minimum_length = number
+    require_uppercase = optional(bool, false)
+    require_lowercase = optional(bool, false)
+    require_numbers = optional(bool, false)
+    require_symbols = optional(bool, false)
+    temporary_password_validity_days = optional(number, 7)
+  })
+  default = {
+    minimum_length = 8
+  }
+  
+}
+
 variable "pool_name" {
   description = "name of the cognito user pool"
   type        = string
