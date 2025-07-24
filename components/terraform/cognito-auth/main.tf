@@ -31,6 +31,37 @@ resource "aws_cognito_user_pool" "this" {
   auto_verified_attributes = var.auto_verified_attributes
   mfa_configuration        = var.mfa_configuration
 
+  admin_create_user_config {
+    allow_admin_create_user_only = var.allow_admin_create_user_only
+  }
+
+  verification_message_template {
+    default_email_option = "CONFIRM_WITH_CODE"
+    email_message        = var.email_verification_message
+    email_subject        = var.email_verification_subject
+    sms_message          = var.sms_verification_message
+  }
+
+  email_configuration {
+    email_sending_account  = var.email_configuration.email_sending_account
+    from_email_address     = var.email_configuration.from_email_address
+    reply_to_email_address = var.email_configuration.reply_to_email_address
+    source_arn             = var.email_configuration.source_arn
+  }
+
+  dynamic "account_recovery_setting" {
+    for_each = var.account_recovery_setting != null ? [var.account_recovery_setting] : []
+    content {
+      dynamic "recovery_mechanism" {
+        for_each = account_recovery_setting.value.recovery_mechanisms
+        content {
+          name     = recovery_mechanism.value.name
+          priority = recovery_mechanism.value.priority
+        }
+      }
+    }
+  }
+
   software_token_mfa_configuration {
     enabled = true
   }
@@ -51,6 +82,15 @@ resource "aws_cognito_user_pool" "this" {
     }
   }
 
+  password_policy {
+    minimum_length = var.password_policy.minimum_length
+    require_uppercase = var.password_policy.require_uppercase
+    require_lowercase = var.password_policy.require_lowercase
+    require_numbers = var.password_policy.require_numbers
+    require_symbols = var.password_policy.require_symbols
+    temporary_password_validity_days = var.password_policy.temporary_password_validity_days
+  }
+
   lambda_config {
     create_auth_challenge          = module.cognito_lambdas.lambda_arns["create-auth-challenge"]
     define_auth_challenge          = module.cognito_lambdas.lambda_arns["define-auth-challenge"]
@@ -61,6 +101,8 @@ resource "aws_cognito_user_pool" "this" {
       lambda_arn     = module.cognito_lambdas.lambda_arns["pre-token-generation"]
     }
   }
+
+  tags = module.cognito_label.tags
 }
 
 resource "aws_cognito_resource_server" "this" {
@@ -92,6 +134,9 @@ resource "aws_cognito_user_pool_client" "this" {
   logout_urls                          = var.cognito_user_pool_client.logout_urls
   prevent_user_existence_errors        = try(var.cognito_user_pool_client.prevent_user_existence_errors, "ENABLED")
 
+  read_attributes = var.read_attributes
+  write_attributes = var.write_attributes
+
   access_token_validity  = try(var.cognito_user_pool_client.access_token_validity, 1)
   id_token_validity      = try(var.cognito_user_pool_client.id_token_validity, 1)
   refresh_token_validity = try(var.cognito_user_pool_client.refresh_token_validity, 30)
@@ -111,7 +156,7 @@ resource "null_resource" "secret_cleanup" {
 
   triggers = {
     secret_id = aws_secretsmanager_secret.cognito_credentials.id
-    region    = data.aws_region.current.name
+    region    = data.aws_region.current.id  
   }
 
   provisioner "local-exec" {

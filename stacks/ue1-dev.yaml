@@ -68,10 +68,15 @@ components:
         cognito_secret_name: "dev"
         pool_name: operix-core-pool-dev
         mfa_configuration: "ON"
+        write_attributes:
+          - "email"
+          - "name"
+        read_attributes:  
+          - "email"
+          - "name"
         user_attributes:
-          - "email"
-        auto_verified_attributes:
-          - "email"
+          - "email" 
+        allow_admin_create_user_only: true
         schemas:
           - name: "email"
             attribute_data_type: "String"
@@ -80,7 +85,7 @@ components:
             required: true
             string_attribute_constraints:
               min_length: 5
-              max_length: 50
+              max_length: 254
           - name: "name"
             attribute_data_type: "String"
             developer_only_attribute: false
@@ -105,6 +110,13 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 2048
+        password_policy:
+          minimum_length: 10
+          require_uppercase: true
+          require_lowercase: true
+          require_numbers: true
+          require_symbols: true
+          temporary_password_validity_days: 7
         cognito_user_pool_client:
           name: "operix-core-client-dev"
           generate_secret: true

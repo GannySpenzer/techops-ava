@@ -1,3 +1,20 @@
+variable "account_recovery_setting" {
+  description = "Account recovery setting configuration"
+  type = object({
+    recovery_mechanisms = list(object({
+      name     = string
+      priority = number
+    }))
+  })
+  default = null
+}
+
+variable "allow_admin_create_user_only" {
+  description = "Admin create user configuration"
+  type        = bool
+  default     = false
+}
+
 variable "api_gateway" {
   description = "API Gateway configuration"
   type = object({
@@ -28,6 +45,12 @@ variable "cognito_enabled" {
   default     = true
 }
 
+variable "cognito_secret_name" {
+  description = "Name of the Cognito secret in AWS Secrets Manager"
+  type        = string
+  default     = ""
+}
+
 variable "cognito_user_pool_client" {
   type = object({
     name                                 = string
@@ -51,10 +74,29 @@ variable "cognito_user_pool_client" {
   description = "Configuration for the Cognito User Pool Client"
 }
 
-variable "cognito_secret_name" {
-  description = "Name of the Cognito secret in AWS Secrets Manager"
+variable "email_configuration" {
+  description = "Email configuration for the user pool"
+  type = object({
+    email_sending_account = optional(string, "COGNITO_DEFAULT")
+    from_email_address    = optional(string)
+    reply_to_email_address = optional(string)
+    source_arn            = optional(string)
+  })
+  default = {
+    email_sending_account = "COGNITO_DEFAULT"
+  }
+}
+
+variable "email_verification_message" {
+  description = "Email verification message template"
   type        = string
-  default     = ""
+  default     = null
+}
+
+variable "email_verification_subject" {
+  description = "Email verification subject template"
+  type        = string
+  default     = null
 }
 
 variable "iam_roles" {
@@ -85,14 +127,36 @@ variable "lambdas" {
 
 variable "mfa_configuration" {
   description = "Sets mfa to optional or required"
-  type = string
-  default = "OPTIONAL"
+  type        = string
+  default     = "OPTIONAL"
+}
+
+variable "password_policy" {
+  description = "Password policy for the Cognito User Pool"
+  type = object({
+    minimum_length = number
+    require_uppercase = optional(bool, false)
+    require_lowercase = optional(bool, false)
+    require_numbers = optional(bool, false)
+    require_symbols = optional(bool, false)
+    temporary_password_validity_days = optional(number, 7)
+  })
+  default = {
+    minimum_length = 8
+  }
+  
 }
 
 variable "pool_name" {
   description = "name of the cognito user pool"
   type        = string
   default     = ""
+}
+
+variable "read_attributes" {
+  description = "read only attributes for cognito user pool"
+  type        = list(string)
+  default     = []
 }
 
 variable "region" {
@@ -127,8 +191,20 @@ variable "schemas" {
   }))
 }
 
+variable "sms_verification_message" {
+  description = "SMS verification message template"
+  type        = string
+  default     = null
+}
+
 variable "user_attributes" {
   description = "user attributes for cognito user pool"
+  type        = list(string)
+  default     = []
+}
+
+variable "write_attributes" {
+  description = "write only attributes for cognito user pool"
   type        = list(string)
   default     = []
 }
