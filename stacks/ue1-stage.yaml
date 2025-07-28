@@ -5,7 +5,7 @@ vars:
   stage: stage
 components:
   terraform:
-     operix-core-auth-stage:
+    operix-core-auth-stage:
       metadata:
         component: cognito-auth
       vars:
