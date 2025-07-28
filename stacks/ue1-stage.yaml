@@ -5,17 +5,23 @@ vars:
   stage: stage
 components:
   terraform:
-    operix-core-auth-stage:
+     operix-core-auth-stage:
       metadata:
         component: cognito-auth
       vars:
         enabled: true
         cognito_secret_name: "stage"
         pool_name: operix-core-pool-stage
+        mfa_configuration: "ON"
+        write_attributes:
+          - "email"
+          - "name"
+        read_attributes:  
+          - "email"
+          - "name"
         user_attributes:
-          - "email"
-        auto_verified_attributes:
-          - "email"
+          - "email" 
+        allow_admin_create_user_only: true
         schemas:
           - name: "email"
             attribute_data_type: "String"
@@ -24,7 +30,7 @@ components:
             required: true
             string_attribute_constraints:
               min_length: 5
-              max_length: 50
+              max_length: 254
           - name: "name"
             attribute_data_type: "String"
             developer_only_attribute: false
@@ -49,6 +55,13 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 2048
+        password_policy:
+          minimum_length: 10
+          require_uppercase: true
+          require_lowercase: true
+          require_numbers: true
+          require_symbols: true
+          temporary_password_validity_days: 7
         cognito_user_pool_client:
           name: "operix-core-client-stage"
           generate_secret: true
@@ -56,8 +69,9 @@ components:
           explicit_auth_flows:
             - "ALLOW_REFRESH_TOKEN_AUTH"
             - "ALLOW_CUSTOM_AUTH"
+            - "ALLOW_USER_PASSWORD_AUTH"
           allowed_oauth_flows:
-            - "implicit" 
+            - "implicit"  
           allowed_oauth_scopes:
             - "operix/env"
             - "operix/app"
@@ -103,6 +117,9 @@ components:
           verify-auth-challenge:
             path: authentication/cognito-verify-auth-challenge
             role_name: lambda-cognito-auth-stage
+          pre-authentication:
+            path: authentication/cognito-pre-authentication
+            role_name: lambda-cognito-auth-stage
           pre-token-generation:
             path: authentication/cognito-pre-token-generation
             role_name: lambda-cognito-auth-stage
@@ -114,5 +131,5 @@ components:
               cognito-auth-lambda-policy:
                 name: cognito-user-access-stage
                 description: "Basic cognito access and cloudwatch logs"
-                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json # path is relative to the component root
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
             max_session_duration: 3600
