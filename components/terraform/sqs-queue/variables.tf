@@ -1,9 +1,3 @@
-# variable "enabled" {
-#   description = "Enable or disable the module"
-#   type        = bool
-#   default     = true
-# }
-
 variable "queues" {
   description = "Configuration for SQS queues"
   type = map(object({
