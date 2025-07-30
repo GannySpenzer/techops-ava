@@ -160,5 +160,3 @@ resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
 
   depends_on = [aws_sqs_queue.dlq, aws_sqs_queue.this]
 }
-
-
