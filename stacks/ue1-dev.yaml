@@ -189,13 +189,13 @@ components:
                 policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
             max_session_duration: 3600
 
-    operix-core-queue:
+    operix-core-queues:
       metadata:
         component: sqs-queue
       vars:
         queues: 
-          colby-test:
-            name: colby-test.fifo
+          core-development-fifo:
+            name: operix-core-development.fifo
             enabled: true
             fifo_queue: true
             fifo_throughput_limit: perMessageGroupId
@@ -229,16 +229,51 @@ components:
                   }
                 ]
               }
+          core-dev2-fifo:
+            name: operix-core-dev2.fifo
+            enabled: true
+            fifo_queue: true
+            fifo_throughput_limit: perMessageGroupId
+            deduplication_scope: messageGroup
+            policy: |
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Sid": "AllowAccountOwnerFullAccess",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "AWS": "arn:aws:iam::630232151802:root"
+                    },
+                    "Action": "SQS:*",
+                    "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo"
+                  },
+                  {
+                    "Sid": "AllowEventBridgeToSendMessages",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": "events.amazonaws.com"
+                    },
+                    "Action": "sqs:SendMessage",
+                    "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo",
+                    "Condition": {
+                      "ArnEquals": {
+                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-development/operix-core-match-event"
+                      }
+                    }
+                  }
+                ]
+              }
 
-    operix-core-bus:
+    operix-core-bus-development:
       metadata:
         component: eventbridge-sqs
       vars:
         enabled: true
-        bus_name: "colby-test"
+        bus_name: operix-core-development
         attach_sqs_policy: true
         sqs_target_arns:
-          - "arn:aws:sqs:us-east-1:630232151802:colby-test.fifo"
+          - "arn:aws:sqs:us-east-1:630232151802:operix-core-development.fifo"
         rules:
           operix-events:
             description: "Capture events with operix prefix"
@@ -249,41 +284,39 @@ components:
                 }]
               }
         targets:
-          operix-events:
-            - name: "send-to-operix-queue"
-              arn: "arn:aws:sqs:us-east-1:630232151802:colby-test.fifo"
+          operix-core-match-event-target:
+            - name: "operix-core-match-event"
+              arn: "arn:aws:sqs:us-east-1:630232151802:operix-core-development.fifo"
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
-              message_group_id: "operix-events"
-              # input: "{Match event}"1
-              # input_transformer:
-              #   input_paths:
-              #     source: "$.source"
-              #     detail: "$.detail"
-              #     detail_type: "$.detail-type"
-              #     event_id: "$.id"
-              #     user_id: "$.detail.userId"
-              #   input_template: |
-              #     {
-              #       "eventMetadata": {
-              #         "source": "<source>",
-              #         "detailType": "<detail_type>",
-              #         "eventId": "<event_id>",
-              #         "timestamp": "<aws.events.event.ingestion-time>"
-              #       },
-              #       "detail": <detail>,
-              #       "sqsAttributes": {
-              #         "messageGroupId": "operix-events"
-              #       },
-              #       "payload": {
-              #         "message": "Event processed from EventBridge",
-              #         "source": "<source>",
-              #         "type": "<detail_type>",
-              #         "data": <detail>
-              #       }
-              #     }
-              retry_policy:
-                maximum_retry_attempts: 3
-                maximum_event_age_in_seconds: 3600
+              message_group_id: "Matched event"
+              # retry_policy:
+              #   maximum_retry_attempts: 3
+              #   maximum_event_age_in_seconds: 3600
+
+    operix-core-bus-dev2:
+      metadata:
+        component: eventbridge-sqs
+      vars:
+        enabled: true
+        bus_name: operix-core-dev2
+        attach_sqs_policy: true
+        sqs_target_arns:
+          - "arn:aws:events:us-east-1:630232151802:rule/operix-core-dev2/operix-core-match-event"
+        rules:
+          operix-events:
+            description: "Capture events with operix prefix"
+            event_pattern: |
+              {
+                "source": [{
+                  "prefix": "urn:operix"
+                }]
+              }
+        targets:
+          operix-core-match-event-target:
+            - name: operix-core-match-event
+              arn: arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo
+              role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
+              message_group_id: "Matched event"
 
 
 
