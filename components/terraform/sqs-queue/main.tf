@@ -1,7 +1,8 @@
 module "sqs_queue" {
   source = "./modules/sqs-queue"
 
-  count   = var.enabled ? 1 : 0
   enabled = var.enabled
   queues  = var.queues
+
+  context = module.this.context
 }

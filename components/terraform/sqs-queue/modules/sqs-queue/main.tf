@@ -1,5 +1,9 @@
+locals {
+  enabled   = coalesce(var.enabled, module.this.enabled, true)
+}
+
 resource "aws_sqs_queue" "this" {
-  for_each = var.enabled ? var.queues : {}
+  for_each = local.enabled ? var.queues : {}
 
   name                              = each.value.name
   name_prefix                       = each.value.name_prefix
@@ -30,7 +34,7 @@ resource "aws_sqs_queue" "this" {
 }
 
 resource "aws_sqs_queue" "dlq" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_dlq == true
   } : {}
@@ -59,7 +63,7 @@ resource "aws_sqs_queue" "dlq" {
 }
 
 resource "aws_sqs_queue_policy" "this" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.queue_policy != null
   } : {}
@@ -69,7 +73,7 @@ resource "aws_sqs_queue_policy" "this" {
 }
 
 resource "aws_sqs_queue_policy" "dlq" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_dlq == true && try(v.dlq_config.queue_policy, null) != null
   } : {}
@@ -79,7 +83,7 @@ resource "aws_sqs_queue_policy" "dlq" {
 }
 
 resource "aws_sqs_queue_redrive_policy" "this" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_dlq == true
   } : {}
@@ -94,7 +98,7 @@ resource "aws_sqs_queue_redrive_policy" "this" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "queue_depth" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_alarms == true
   } : {}
@@ -119,7 +123,7 @@ resource "aws_cloudwatch_metric_alarm" "queue_depth" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "dlq_depth" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_dlq == true && v.create_alarms == true
   } : {}
@@ -143,7 +147,7 @@ resource "aws_cloudwatch_metric_alarm" "dlq_depth" {
 }
 
 resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
-  for_each = var.enabled ? {
+  for_each = local.enabled? {
     for k, v in var.queues : k => v
     if v.create_dlq == true
   } : {}
