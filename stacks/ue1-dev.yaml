@@ -317,16 +317,3 @@ components:
               arn: arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
               message_group_id: "Matched event"
-
-
-
-
-
-
-
-
-
-
-
-
-
