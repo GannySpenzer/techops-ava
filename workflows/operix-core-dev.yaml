@@ -1,0 +1,68 @@
+workflows:
+  deploy-operix-core:
+    description: "Deploy Operix Core infrastructure (environment agnostic)"
+    parameters:
+      stack:
+        description: "Target stack (e.g., ue1-dev, ue1-prod)"
+        required: true
+        default: "ue1-dev"
+    steps:
+      - name: "Deploy SQS Queues"
+        command: "terraform apply operix-core-queues -s {{ .stack }}"
+        type: atmos
+        on_failure: stop
+        
+      - name: "Deploy EventBridge Development Bus"
+        command: "terraform apply operix-core-bus-development -s {{ .stack }}"
+        type: atmos
+        depends_on: 
+          - "Deploy SQS Queues"
+        on_failure: stop
+        
+      - name: "Deploy EventBridge Dev2 Bus"
+        command: "terraform apply operix-core-bus-dev2 -s {{ .stack }}"
+        type: atmos
+        depends_on: 
+          - "Deploy SQS Queues"
+        on_failure: stop
+
+  deploy-operix-core-with-approval:
+    description: "Deploy Operix Core with manual approval steps"
+    steps:
+      - name: "Plan SQS Queues"
+        command: terraform plan operix-core-queues -s ue1-dev
+        type: atmos
+        
+      - name: "Approve SQS Deployment"
+        command: "echo 'Review the plan above. Press Enter to continue or Ctrl+C to abort' && read"
+        type: shell
+        depends_on:
+          - "Plan SQS Queues"
+        
+      - name: "Deploy SQS Queues"
+        command: terraform apply operix-core-queues -s ue1-dev --auto-approve
+        type: atmos
+        depends_on:
+          - "Approve SQS Deployment"
+        
+      - name: "Plan EventBridge Buses"
+        command: |
+          terraform plan operix-core-bus-development -s ue1-dev
+          terraform plan operix-core-bus-dev2 -s ue1-dev
+        type: shell
+        depends_on:
+          - "Deploy SQS Queues"
+        
+      - name: "Approve EventBridge Deployment"
+        command: "echo 'Review the EventBridge plans above. Press Enter to continue or Ctrl+C to abort' && read"
+        type: shell
+        depends_on:
+          - "Plan EventBridge Buses"
+        
+      - name: "Deploy EventBridge Buses"
+        command: |
+          terraform apply operix-core-bus-development -s ue1-dev --auto-approve
+          terraform apply operix-core-bus-dev2 -s ue1-dev --auto-approve
+        type: shell
+        depends_on:
+          - "Approve EventBridge Deployment"
