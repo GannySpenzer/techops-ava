@@ -41,3 +41,72 @@ components:
         vpc_id: vpc-e1775384
         vpc_subnet_ids: 
           - subnet-0140d843a57208d74
+
+    operix-core-queues:
+      metadata:
+        component: sqs-queue
+      vars:
+        queues: 
+          core-production-fifo:
+            name: operix-core-production.fifo
+            enabled: true
+            fifo_queue: true
+            fifo_throughput_limit: perMessageGroupId
+            deduplication_scope: messageGroup
+            policy: |
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Sid": "AllowAccountOwnerFullAccess",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "AWS": "arn:aws:iam::503706709474:root"
+                    },
+                    "Action": "SQS:*",
+                    "Resource": "arn:aws:sqs:us-east-1:503706709474:operix-core-production.fifo"
+                  },
+                  {
+                    "Sid": "AllowEventBridgeToSendMessages",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": "events.amazonaws.com"
+                    },
+                    "Action": "sqs:SendMessage",
+                    "Resource": "arn:aws:sqs:us-east-1:503706709474:operix-core-production.fifo",
+                    "Condition": {
+                      "ArnEquals": {
+                        "aws:SourceArn": "arn:aws:events:us-east-1:503706709474:rule/operix-core-production/operix-core-match-event"
+                      }
+                    }
+                  }
+                ]
+              }
+
+    operix-core-bus-production:
+      metadata:
+        component: eventbridge-sqs
+      vars:
+        enabled: true
+        bus_name: operix-core-production
+        attach_sqs_policy: true
+        sqs_target_arns:
+          - "arn:aws:sqs:us-east-1:503706709474:operix-core-production.fifo"
+        rules:
+          operix-events:
+            description: "Capture events with operix prefix"
+            event_pattern: |
+              {
+                "source": [{
+                  "prefix": "urn:operix"
+                }]
+              }
+        targets:
+          operix-events:
+            - name: "operix-core-match-event"
+              arn: "arn:aws:sqs:us-east-1:503706709474:operix-core-production.fifo"
+              role_arn: "arn:aws:iam::503706709474:role/service-role/Amazon_EventBridge_Invoke_Sqs_1078414163"
+              message_group_id: "Matched event"
+              # retry_policy:
+              #   maximum_retry_attempts: 3
+              #   maximum_event_age_in_seconds: 3600
