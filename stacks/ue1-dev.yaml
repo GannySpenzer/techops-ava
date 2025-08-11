@@ -200,6 +200,7 @@ components:
             fifo_queue: true
             fifo_throughput_limit: perMessageGroupId
             deduplication_scope: messageGroup
+            content_based_deduplication: true
             policy: |
               {
                 "Version": "2012-10-17",
@@ -235,6 +236,7 @@ components:
             fifo_queue: true
             fifo_throughput_limit: perMessageGroupId
             deduplication_scope: messageGroup
+            content_based_deduplication: true
             policy: |
               {
                 "Version": "2012-10-17",
