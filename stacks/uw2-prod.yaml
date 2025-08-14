@@ -1,0 +1,79 @@
+import:
+  - catalog/globals
+  - catalog/uw2-globals
+vars:
+  stage: prod
+components:
+  terraform:
+    operix-core-queues:
+      metadata:
+        component: sqs-queue
+      vars:
+        queues: 
+          core-production-fifo:
+            name: operix-core-production.fifo
+            enabled: true
+            fifo_queue: true
+            fifo_throughput_limit: perMessageGroupId
+            deduplication_scope: messageGroup
+            content_based_deduplication: true
+            policy: |
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Sid": "AllowAccountOwnerFullAccess",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "AWS": "arn:aws:iam::503706709474:root"
+                    },
+                    "Action": "SQS:*",
+                    "Resource": "arn:aws:sqs:us-west-2:503706709474:operix-core-production.fifo"
+                  },
+                  {
+                    "Sid": "AllowEventBridgeToSendMessages",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": "events.amazonaws.com"
+                    },
+                    "Action": "sqs:SendMessage",
+                    "Resource": "arn:aws:sqs:us-west-2:503706709474:operix-core-production.fifo",
+                    "Condition": {
+                      "ArnEquals": {
+                        "aws:SourceArn": "arn:aws:events:us-west-2:503706709474:rule/operix-core-production/operix-core-match-event"
+                      }
+                    }
+                  }
+                ]
+              }
+
+    operix-core-bus-production:
+      metadata:
+        component: eventbridge-sqs
+      vars:
+        enabled: true
+        bus_name: operix-core-production
+        attach_sqs_policy: true
+        sqs_target_arns:
+          - "arn:aws:sqs:us-west-2:503706709474:operix-core-production.fifo"
+        iam_role_name: "operix-core-production-uw2"         
+        iam_policy_name: "operix-core-production-sqs-uw2"    
+        
+        rules:
+          operix-events:
+            description: "Capture events with operix prefix"
+            event_pattern: |
+              {
+                "source": [{
+                  "prefix": "urn:operix"
+                }]
+              }
+        targets:
+          operix-events:
+            - name: "operix-core-match-event"
+              arn: "arn:aws:sqs:us-west-2:503706709474:operix-core-production.fifo"
+              role_arn: "arn:aws:iam::503706709474:role/operix-core-production-uw2"
+              message_group_id: "matched-event"
+              retry_policy:
+                maximum_retry_attempts: 3
+                maximum_event_age_in_seconds: 3600
