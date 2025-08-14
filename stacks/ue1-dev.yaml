@@ -224,7 +224,7 @@ components:
                     "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-development.fifo",
                     "Condition": {
                       "ArnEquals": {
-                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-development/operix-core-match-event"
+                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-development/operix-events-rule"
                       }
                     }
                   }
@@ -260,7 +260,7 @@ components:
                     "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo",
                     "Condition": {
                       "ArnEquals": {
-                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-development/operix-core-match-event"
+                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-dev2/operix-events-rule"
                       }
                     }
                   }
@@ -290,10 +290,7 @@ components:
             - name: "operix-core-match-event"
               arn: "arn:aws:sqs:us-east-1:630232151802:operix-core-development.fifo"
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
-              message_group_id: "Matched event"
-              # retry_policy:
-              #   maximum_retry_attempts: 3
-              #   maximum_event_age_in_seconds: 3600
+              message_group_id: "matched-event"
 
     operix-core-bus-dev2:
       metadata:
@@ -318,4 +315,4 @@ components:
             - name: operix-core-match-event
               arn: arn:aws:sqs:us-east-1:630232151802:operix-core-dev2.fifo
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
-              message_group_id: "Matched event"
+              message_group_id: "matched-event"
