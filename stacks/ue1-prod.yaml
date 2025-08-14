@@ -42,6 +42,135 @@ components:
         vpc_subnet_ids: 
           - subnet-0140d843a57208d74
 
+    operix-core-auth-prod:
+      metadata:
+        component: cognito-auth
+      vars:
+        enabled: true
+        cognito_secret_name: "prod"
+        pool_name: operix-core-pool-prod
+        mfa_configuration: "ON"
+        write_attributes:
+          - "email"
+          - "name"
+        read_attributes:  
+          - "email"
+          - "name"
+        user_attributes:
+          - "email" 
+        allow_admin_create_user_only: true
+        schemas:
+          - name: "email"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: true
+            string_attribute_constraints:
+              min_length: 5
+              max_length: 254
+          - name: "name"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: true
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 100
+          - name: "applications"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: false  
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 2048
+          - name: "instances"
+            attribute_data_type: "String"
+            developer_only_attribute: false
+            mutable: true
+            required: false  
+            string_attribute_constraints:
+              min_length: 1
+              max_length: 2048
+        password_policy:
+          minimum_length: 10
+          require_uppercase: true
+          require_lowercase: true
+          require_numbers: true
+          require_symbols: true
+          temporary_password_validity_days: 7
+        cognito_user_pool_client:
+          name: "operix-core-client-prod"
+          generate_secret: true
+          prevent_user_existence_errors: "ENABLED"
+          explicit_auth_flows:
+            - "ALLOW_REFRESH_TOKEN_AUTH"
+            - "ALLOW_CUSTOM_AUTH"
+            - "ALLOW_USER_PASSWORD_AUTH"
+          allowed_oauth_flows:
+            - "implicit"  
+          allowed_oauth_scopes:
+            - "operix/env"
+            - "operix/app"
+            - "operix/entity"
+          allowed_oauth_flows_user_pool_client: true
+          callback_urls:
+            - "https://example.com/callback"
+          logout_urls:
+            - "https://example.com/logout"
+          access_token_validity: 12
+          id_token_validity: 1
+          refresh_token_validity: 30
+          token_validity_units:
+            access_token: "hours"
+            id_token: "hours"
+            refresh_token: "days"
+        resource_servers:
+          - identifier: "operix"
+            name: "Operix API"
+            scopes:
+              - scope_name: "env"  
+                scope_description: "Access to environment context"
+              - scope_name: "app"  
+                scope_description: "Access to application context"
+              - scope_name: "entity"  
+                scope_description: "Access to entity resources"
+        api_gateway:
+          name: "operix-core-api-prod"
+          protocol_type: "HTTP"
+          description: "Core API Gateway"
+        api_gateway_authorizer:
+          name: "cognito-authorizer-prod"
+          type: "JWT"
+          identity_sources: 
+            - "$request.header.Authorization"
+        lambdas:
+          define-auth-challenge:
+            path: authentication/cognito-define-auth-challenge
+            role_name: lambda-cognito-auth-prod
+          create-auth-challenge:
+            path: authentication/cognito-create-auth-challenge
+            role_name: lambda-cognito-auth-prod
+          verify-auth-challenge:
+            path: authentication/cognito-verify-auth-challenge
+            role_name: lambda-cognito-auth-prod
+          pre-authentication:
+            path: authentication/cognito-pre-authentication
+            role_name: lambda-cognito-auth-prod
+          pre-token-generation:
+            path: authentication/cognito-pre-token-generation
+            role_name: lambda-cognito-auth-prod
+        iam_roles:
+          lambda-cognito-auth:
+            role_name: lambda-cognito-auth-prod
+            description: "Allows lambda to interact with cognito"
+            customer_managed_policies:
+              cognito-auth-lambda-policy:
+                name: cognito-user-access-prod
+                description: "Lambda permissions for cognito"
+                policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
+            max_session_duration: 3600
+
     operix-core-queues:
       metadata:
         component: sqs-queue
@@ -108,6 +237,3 @@ components:
               arn: "arn:aws:sqs:us-east-1:503706709474:operix-core-production.fifo"
               role_arn: "arn:aws:iam::503706709474:role/service-role/Amazon_EventBridge_Invoke_Sqs_1078414163"
               message_group_id: "Matched event"
-              # retry_policy:
-              #   maximum_retry_attempts: 3
-              #   maximum_event_age_in_seconds: 3600
