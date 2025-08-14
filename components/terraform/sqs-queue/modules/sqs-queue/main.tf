@@ -2,6 +2,8 @@ locals {
   enabled   = coalesce(var.enabled, module.this.enabled, true)
 }
 
+data aws_region current {}
+
 resource "aws_sqs_queue" "this" {
   for_each = local.enabled ? var.queues : {}
 

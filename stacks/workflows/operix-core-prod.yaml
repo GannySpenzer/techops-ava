@@ -1,10 +1,12 @@
+# atmos workflow plan-operix-core -f operix-core-prod --stack ue1-prod
+# atmos workflow deploy-operix-core -f operix-core-prod -s uw2-prod
 workflows:
   deploy-operix-core:
     description: "Deploy Operix Core infrastructure (environment agnostic)"
     parameters:
       stack:
-        description: "Target stack (e.g., ue1-dev, ue1-prod)"
-        required: true
+        description: "Target stack (e.g., ue1-prod, uw2-prod)"
+        required: false
         default: "ue1-prod"
     steps:
       - name: "Deploy SQS Queues"
@@ -13,56 +15,17 @@ workflows:
         on_failure: stop
         
       - name: "Deploy EventBridge Production Bus"
-        command: "terraform apply operix-core-bus-production "
+        command: "terraform apply operix-core-bus-production"
         type: atmos
         depends_on: 
           - "Deploy SQS Queues"
         on_failure: stop
 
-  deploy-operix-core-with-approval:
-    description: "Deploy Operix Core with manual approval steps"
-    steps:
-      - name: "Plan SQS Queues"
-        command: terraform plan operix-core-queues
-        type: atmos
-        
-      - name: "Approve SQS Deployment"
-        command: "echo 'Review the plan above. Press Enter to continue or Ctrl+C to abort' && read"
-        type: shell
-        depends_on:
-          - "Plan SQS Queues"
-        
-      - name: "Deploy SQS Queues"
-        command: terraform apply operix-core-queues --auto-approve
-        type: atmos
-        depends_on:
-          - "Approve SQS Deployment"
-        
-      - name: "Plan EventBridge Buses"
-        command: |
-          terraform plan operix-core-bus-production
-        type: shell
-        depends_on:
-          - "Deploy SQS Queues"
-        
-      - name: "Approve EventBridge Deployment"
-        command: "echo 'Review the EventBridge plans above. Press Enter to continue or Ctrl+C to abort' && read"
-        type: shell
-        depends_on:
-          - "Plan EventBridge Buses"
-        
-      - name: "Deploy EventBridge Buses"
-        command: |
-          terraform apply operix-core-bus-production --auto-approve
-        type: shell
-        depends_on:
-          - "Approve EventBridge Deployment"
-
   plan-operix-core:
     description: "Plan Operix Core infrastructure"
     parameters:
       stack:
-        description: "Target stack (e.g., ue1-dev, ue1-prod)"
+        description: "Target stack (e.g., ue1-prod, uw2-prod)"
         required: true
         default: "ue1-prod"
     steps:
@@ -78,7 +41,7 @@ workflows:
     description: "Destroy Operix Core infrastructure (reverse order)"
     parameters:
       stack:
-        description: "Target stack (e.g., ue1-dev, ue1-prod)"
+        description: "Target stack (e.g., ue1-prod, uw2-prod)"
         required: true
         default: "ue1-prod"
     steps:
@@ -96,7 +59,7 @@ workflows:
     description: "Validate Operix Core infrastructure"
     parameters:
       stack:
-        description: "Target stack (e.g., ue1-dev, ue1-prod)"
+        description: "Target stack (e.g., ue1-prod, uw2-prod)"
         required: true
         default: "ue1-prod"
     steps:

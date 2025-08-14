@@ -46,3 +46,8 @@ variable "queues" {
   }))
   default = {}
 }
+
+variable "region" {
+  description = "AWS region"
+  type        = string
+}

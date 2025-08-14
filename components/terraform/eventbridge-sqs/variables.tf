@@ -16,6 +16,18 @@ variable "sqs_target_arns" {
   default     = []
 }
 
+variable "iam_role_name" {
+  description = "Name of the IAM role for EventBridge (must be unique across regions)"
+  type        = string
+  default     = null
+}
+
+variable "iam_policy_name" {
+  description = "Name of the IAM policy for EventBridge SQS access (must be unique across regions)"
+  type        = string
+  default     = null
+}
+
 variable "rules" {
   description = "Map of EventBridge rules"
   type = map(object({
@@ -36,7 +48,7 @@ variable "targets" {
     input_path                   = optional(string)
     role_arn                     = optional(string)
     dead_letter_arn              = optional(string)
-    message_group_id             = optional(string)  # For SQS FIFO
+    message_group_id             = optional(string)
     input_transformer            = optional(object({
       input_paths    = optional(map(string), {})
       input_template = string
@@ -47,4 +59,9 @@ variable "targets" {
     }))
   })))
   default = {}
+}
+
+variable "region" {
+  description = "AWS region"
+  type        = string
 }

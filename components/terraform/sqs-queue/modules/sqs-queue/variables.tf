@@ -46,3 +46,7 @@ variable "queues" {
   }))
   default = {}
 }
+
+variable "region" {
+  type = string
+}
