@@ -122,6 +122,51 @@ upgrade_controller() {
         -f "$CONTROLLER_VALUES"
 }
 
+troubleshoot_arc() {
+    echo "🔍 Troubleshooting GitHub Actions Runner Controller..."
+    
+    echo "📋 Controller pods status:"
+    kubectl get pods -n "$RUNNERS_SYSTEM_NAMESPACE" -o wide
+    
+    echo "📋 Runner pods status:"
+    kubectl get pods -n "$RUNNERS_NAMESPACE" -o wide
+    
+    echo "📋 EphemeralRunnerSet status:"
+    kubectl get ephemeralrunnersets -n "$RUNNERS_NAMESPACE" -o wide 2>/dev/null || echo "No EphemeralRunnerSets found"
+    
+    echo "📋 AutoScalingRunnerSet status:"
+    kubectl get autoscalingrunnersets -n "$RUNNERS_NAMESPACE" -o wide 2>/dev/null || echo "No AutoScalingRunnerSets found"
+    
+    echo "📋 AutoScalingListener status:"
+    kubectl get autoscalinglisteners -n "$RUNNERS_NAMESPACE" -o wide 2>/dev/null || echo "No AutoScalingListeners found"
+    
+    echo "📋 Recent Controller logs:"
+    kubectl logs -n "$RUNNERS_SYSTEM_NAMESPACE" -l app.kubernetes.io/name=gha-runner-scale-set-controller --tail=30 --since=5m || echo "No controller logs available"
+    
+    echo "📋 Recent Listener logs:"
+    kubectl logs -n "$RUNNERS_NAMESPACE" -l app.kubernetes.io/part-of=gha-runner-scale-set --tail=30 --since=5m || echo "No listener logs available"
+    
+    echo "📋 Recent Runner pod logs:"
+    RUNNER_PODS=$(kubectl get pods -n "$RUNNERS_NAMESPACE" -l app.kubernetes.io/name=gha-runner-scale-set-runner --no-headers -o custom-columns=":metadata.name" | head -3)
+    for pod in $RUNNER_PODS; do
+        echo "--- Logs for $pod ---"
+        kubectl logs -n "$RUNNERS_NAMESPACE" "$pod" --tail=20 --since=5m || echo "No logs for $pod"
+    done
+    
+    echo "📋 RBAC check for controller:"
+    kubectl auth can-i create ephemeralrunnersets --as=system:serviceaccount:$RUNNERS_SYSTEM_NAMESPACE:$RELEASE_CONTROLLER-gha-runner-scale-set-controller -n "$RUNNERS_NAMESPACE"
+    kubectl auth can-i patch ephemeralrunnersets --as=system:serviceaccount:$RUNNERS_SYSTEM_NAMESPACE:$RELEASE_CONTROLLER-gha-runner-scale-set-controller -n "$RUNNERS_NAMESPACE"
+    
+    echo "📋 Secret status:"
+    kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" -o yaml | grep -E "(name:|namespace:|data:|github_token:)" || echo "Secret not found"
+    
+    echo "📋 Node resources:"
+    kubectl describe nodes | grep -E "(Name:|Allocatable:|Allocated resources:)" -A 10
+    
+    echo "📋 Events in runner namespace:"
+    kubectl get events -n "$RUNNERS_NAMESPACE" --sort-by='.lastTimestamp' --field-selector type=Warning | tail -10
+}
+
 troubleshoot_networking() {
             echo "Troubleshooting networking issues..."
             
@@ -335,8 +380,11 @@ case "$COMMAND" in
     uninstall-nodegroup)
         uninstall_nodegroup
         ;;
-    troubleshoot)
+    troubleshoot-networking)
         troubleshoot_networking
+        ;;
+    troubleshoot-arc)
+        troubleshoot_arc
         ;;
     force-delete-crds)
         force_delete_crds
