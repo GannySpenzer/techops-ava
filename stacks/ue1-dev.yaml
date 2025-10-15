@@ -60,6 +60,17 @@ components:
         vpc_subnet_ids:
           - subnet-084b35e7b6d0f5578
 
+    github-runner-efs-dev2:
+      metadata:
+        component: efs
+      vars:
+        enabled: true
+        name: github-runner-dev2-efs
+        encrypted: true
+        vpc_id: vpc-09282777707751d2f
+        vpc_subnet_ids:
+          - subnet-084b35e7b6d0f5578
+
     operix-core-auth-dev:
       metadata:
         component: cognito-auth

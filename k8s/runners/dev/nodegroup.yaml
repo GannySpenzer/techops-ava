@@ -2,7 +2,7 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
-  name: dev1-k8s
+  name: dev2-k8s
   region: us-east-1
   version: "1.31"
 
@@ -13,7 +13,7 @@ managedNodeGroups:
     minSize: 1
     maxSize: 5
     volumeSize: 50
-    volumeType: gp2
+    volumeType: gp3
     amiFamily: AmazonLinux2
     disableIMDSv1: false
     labels:
@@ -23,7 +23,7 @@ managedNodeGroups:
         value: gha-runner
         effect: NoSchedule
     iam:
-      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev1-k8s-nodegroup-nodegro-NodeInstanceRole-5KK4RTV50LOH
+      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev2-k8s-nodegroup-nodegrou-NodeInstanceRole-Hef2OiFPxnQE
       # withAddonPolicies:
       #   autoScaler: true
     privateNetworking: true

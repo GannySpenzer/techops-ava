@@ -52,3 +52,9 @@ variable "vpc_subnet_ids" {
   description = "List of subnet IDs for the EFS mount targets"
   type        = list(string)
 }
+
+variable "region" {
+  description = "region"
+  type = string
+  default = "us-east-1"
+}
