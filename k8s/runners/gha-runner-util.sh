@@ -347,6 +347,10 @@ case "$ENV" in
         CLUSTER_NAME="dev1-k8s"
         ENV="dev"
         ;;
+    dev2)
+        CLUSTER_NAME="dev2-k8s"
+        ENV="dev2"
+        ;;
     stage)
         CLUSTER_NAME="stage1-k8s"
         ENV="stage"
