@@ -302,6 +302,42 @@ components:
                   }
                 ]
               }
+          core-perf1-fifo:
+            name: operix-core-perf1.fifo
+            enabled: true
+            fifo_queue: true
+            fifo_throughput_limit: perMessageGroupId
+            deduplication_scope: messageGroup
+            content_based_deduplication: true
+            policy: |
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Sid": "AllowAccountOwnerFullAccess",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "AWS": "arn:aws:iam::630232151802:root"
+                    },
+                    "Action": "SQS:*",
+                    "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-perf1.fifo"
+                  },
+                  {
+                    "Sid": "AllowEventBridgeToSendMessages",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": "events.amazonaws.com"
+                    },
+                    "Action": "sqs:SendMessage",
+                    "Resource": "arn:aws:sqs:us-east-1:630232151802:operix-core-perf1.fifo",
+                    "Condition": {
+                      "ArnEquals": {
+                        "aws:SourceArn": "arn:aws:events:us-east-1:630232151802:rule/operix-core-perf1/operix-events-rule"
+                      }
+                    }
+                  }
+                ]
+              }
 
     operix-core-bus-development:
       metadata:
@@ -375,6 +411,31 @@ components:
           operix-events:
             - name: operix-core-match-event
               arn: arn:aws:sqs:us-east-1:630232151802:operix-core-test1.fifo
+              role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
+              message_group_id: "matched-event"
+
+    operix-core-bus-perf1:
+      metadata:
+        component: eventbridge-sqs
+      vars:
+        enabled: true
+        bus_name: operix-core-perf1
+        attach_sqs_policy: true
+        sqs_target_arns:
+          - "arn:aws:events:us-east-1:630232151802:rule/operix-core-perf1/operix-core-match-event"
+        rules:
+          operix-events:
+            description: "Capture events with operix prefix"
+            event_pattern: |
+              {
+                "source": [{
+                  "prefix": "urn:operix"
+                }]
+              }
+        targets:
+          operix-events:
+            - name: operix-core-match-event
+              arn: arn:aws:sqs:us-east-1:630232151802:operix-core-perf1.fifo
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
               message_group_id: "matched-event"
 
