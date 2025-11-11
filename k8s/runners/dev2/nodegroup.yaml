@@ -4,17 +4,17 @@ kind: ClusterConfig
 metadata:
   name: dev2-k8s
   region: us-east-1
-  version: "1.31"
+  version: "1.33"
 
 managedNodeGroups:
-  - name: github-runners-nodegroup
+  - name: github-runners-nodegroup-dev2
     instanceType: m6a.xlarge
     desiredCapacity: 1
     minSize: 1
     maxSize: 5
     volumeSize: 50
     volumeType: gp3
-    amiFamily: AmazonLinux2
+    amiFamily: AmazonLinux2023
     disableIMDSv1: false
     labels:
       nodegroup-type: github-runner
@@ -31,3 +31,11 @@ managedNodeGroups:
       - subnet-029d2d2578982ddff 
       - subnet-02435fc4bf72a3b81 
       - subnet-084b35e7b6d0f5578 
+
+eksctl utils update-coredns --cluster dev2-k8s --approve
+eksctl utils update-kube-proxy --cluster dev2-k8s --approve
+eksctl utils update-aws-node --cluster dev2-k8s --approve
+
+eksctl update addon --cluster dev2-k8s --name coredns --force
+eksctl update addon --cluster dev2-k8s --name kube-proxy --force
+eksctl update addon --cluster dev2-k8s --name vpc-cni --force

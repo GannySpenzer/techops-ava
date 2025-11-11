@@ -1,5 +1,6 @@
 githubConfigUrl: "https://github.com/ifscore"
 githubConfigSecret: arc-runners-token
+githubConfigSecretKey: github_token
 
 maxRunners: 20
 minRunners: 0
@@ -36,6 +37,22 @@ template:
       #   limits:
       #     cpu: "200m"
       #     memory: "256Mi"
+    - name: init-efs-permissions
+      image: busybox:1.35
+      command: ["sh", "-c"]
+      args:
+        - |
+          echo "Setting up EFS permissions..."
+          mkdir -p /mnt/efs/.react-cache
+          chown -R 1001:1001 /mnt/efs
+          chmod -R 755 /mnt/efs
+          echo "EFS permissions set successfully"
+      volumeMounts:
+      - name: cache
+        mountPath: /mnt/efs
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
     
     containers:
     - name: runner
@@ -44,6 +61,12 @@ template:
       env:
       - name: DOCKER_HOST
         value: "unix:///var/run/docker.sock"
+      - name: AWS_DEFAULT_REGION
+        value: "us-east-1"
+      - name: AWS_REGION
+        value: "us-east-1"
+      - name: EKS_CLUSTER_NAME
+        value: "dev2-k8s"
       volumeMounts:
       - name: work
         mountPath: /home/runner/_work
@@ -51,6 +74,8 @@ template:
         mountPath: /mnt/efs
       - name: dind-sock
         mountPath: /var/run
+      - name: kubeconfig
+        mountPath: /home/runner/.kube
       # resources:
       #   requests:
       #     cpu: "500m"
@@ -96,6 +121,9 @@ template:
       - name: cache
         persistentVolumeClaim:
           claimName: gha-runner-cache
+      - name: kubeconfig
+        configMap:
+          name: dev2-k8s-kubeconfig
     
     tolerations:
     - key: "dedicated"

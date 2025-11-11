@@ -10,7 +10,7 @@ export CLUSTER_NAME=""
 export CONTROLLER_VALUES="$ENV/scaleset-controller-values.yaml"
 export GITHUB_SECRET_NAME="arc-runners-token"
 export INSTALLATION_NAME="$ENV-k8s"
-export NODEGROUP_NAME="github-runners-nodegroup"
+export NODEGROUP_NAME="github-runners-nodegroup-$ENV"
 export NODEGROUP_VALUES="$ENV/nodegroup.yaml"
 export PVC_VALUES="$ENV/gh-runner-work-pvc.yaml"
 export RELEASE_CONTROLLER="github-arc-system"
@@ -57,26 +57,99 @@ install_environment() {
         echo "✅ Namespace $RUNNERS_NAMESPACE already exists."
     fi
 
-    # Check if GitHub token secret exists
-    if ! kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
-            echo "🔐 Retrieving GitHub PAT from AWS Secrets Manager..."
+    # Check if GitHub token secret exists and is valid
+    SECRET_EXISTS=false
+    SECRET_VALID=false
+    
+    if kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" >/dev/null 2>&1; then
+        SECRET_EXISTS=true
+        # Check if the secret has a valid token (not empty)
+        TOKEN_VALUE=$(kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" -o jsonpath='{.data.github_token}' 2>/dev/null | base64 -d 2>/dev/null)
+        if [[ -n "$TOKEN_VALUE" && "$TOKEN_VALUE" != "" ]]; then
+            SECRET_VALID=true
+            echo "✅ GitHub PAT secret $GITHUB_SECRET_NAME exists and has content."
+        else
+            echo "⚠️  GitHub PAT secret $GITHUB_SECRET_NAME exists but is empty. Will recreate."
+            kubectl delete secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" --ignore-not-found=true
+            SECRET_EXISTS=false
+        fi
+    fi
+    
+    if [[ "$SECRET_EXISTS" == false ]]; then
+        echo "🔐 GitHub PAT secret not found in Kubernetes. Checking AWS Secrets Manager..."
+        
+        # Check if secret exists in AWS Secrets Manager
+        SECRET_ARN=$(aws secretsmanager describe-secret --secret-id "$ENV/github-bot-pat" --query 'ARN' --output text 2>/dev/null)
+        
+        if [[ -z "$SECRET_ARN" ]]; then
+            echo "🔐 GitHub PAT secret not found in AWS Secrets Manager. Creating..."
             
-            GITHUB_PAT=$(aws secretsmanager get-secret-value \
+            # Check if PAT is provided via environment variable
+            if [[ -z "$GITHUB_PAT" ]]; then
+                echo "❌ GITHUB_PAT environment variable is required. Set it with: export GITHUB_PAT='your_token_here'"
+                echo "   Or create the secret manually in AWS Secrets Manager with name: $ENV/github-bot-pat"
+                exit 1
+            fi
+            
+            # Validate PAT format (should start with 'ghp_' for classic tokens or 'github_pat_' for fine-grained tokens)
+            if [[ ! "$GITHUB_PAT" =~ ^(ghp_|github_pat_) ]]; then
+                echo "⚠️  Warning: GitHub PAT doesn't match expected format. Please verify it's correct."
+            fi
+            
+            # Create the secret in AWS Secrets Manager
+            aws secretsmanager create-secret \
+                --name "$ENV/github-bot-pat" \
+                --description "GitHub PAT for $ENV environment runners" \
+                --secret-string "$GITHUB_PAT" \
+                --tags Key=Environment,Value="$ENV" Key=Purpose,Value="github-runners"
+            
+            if [[ $? -eq 0 ]]; then
+                echo "✅ GitHub PAT secret created in AWS Secrets Manager."
+            else
+                echo "❌ Failed to create GitHub PAT secret in AWS Secrets Manager."
+                exit 1
+            fi
+        else
+            echo "✅ GitHub PAT secret already exists in AWS Secrets Manager."
+        fi
+        
+        # Retrieve the PAT from AWS Secrets Manager
+        echo "🔐 Retrieving GitHub PAT from AWS Secrets Manager..."
+        GITHUB_PAT=$(aws secretsmanager get-secret-value \
             --secret-id "$ENV/github-bot-pat" \
             --query SecretString \
-            --output text)
-
-            if [[ -z "$GITHUB_PAT" ]]; then
+            --output text 2>/dev/null)
+        
+        if [[ -z "$GITHUB_PAT" || "$GITHUB_PAT" == "null" ]]; then
             echo "❌ Failed to retrieve GitHub PAT from AWS Secrets Manager."
+            echo "   Please check that the secret exists and you have proper AWS permissions."
             exit 1
-            fi
-
-            echo "🔐 Creating Kubernetes secret $GITHUB_SECRET_NAME..."
-            kubectl create secret generic "$GITHUB_SECRET_NAME" \
+        fi
+        
+        # Validate the retrieved PAT
+        if [[ ! "$GITHUB_PAT" =~ ^(ghp_|github_pat_) ]]; then
+            echo "⚠️  Warning: Retrieved GitHub PAT doesn't match expected format. Please verify it's correct."
+        fi
+        
+        # Create Kubernetes secret
+        echo "🔐 Creating Kubernetes secret $GITHUB_SECRET_NAME..."
+        kubectl create secret generic "$GITHUB_SECRET_NAME" \
             --from-literal=github_token="$GITHUB_PAT" \
             -n "$RUNNERS_NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
-    else
-            echo "✅ GitHub PAT secret $GITHUB_SECRET_NAME already exists in namespace $RUNNERS_NAMESPACE. Skipping."
+            
+        if [[ $? -eq 0 ]]; then
+            # Verify the secret was created correctly
+            VERIFY_TOKEN=$(kubectl get secret "$GITHUB_SECRET_NAME" -n "$RUNNERS_NAMESPACE" -o jsonpath='{.data.github_token}' 2>/dev/null | base64 -d 2>/dev/null)
+            if [[ -n "$VERIFY_TOKEN" && "$VERIFY_TOKEN" != "" ]]; then
+                echo "✅ Kubernetes secret $GITHUB_SECRET_NAME created and verified successfully."
+            else
+                echo "❌ Kubernetes secret was created but verification failed."
+                exit 1
+            fi
+        else
+            echo "❌ Failed to create Kubernetes secret."
+            exit 1
+        fi
     fi
 
     # Install runner scale set only if not installed
@@ -89,6 +162,9 @@ install_environment() {
     else
         echo "✅ Runner scale set $INSTALLATION_NAME already installed. Skipping."
     fi
+
+    # Install EFS CSI Driver if needed (required for EFS PVCs)
+    install_efs_csi_driver
 
     # Apply PVC only if it doesn't exist
     PVC_NAME=$(grep -E '^  name:' "$PVC_VALUES" | awk '{print $2}' || echo "gha-runner-work")
@@ -167,6 +243,55 @@ troubleshoot_arc() {
     kubectl get events -n "$RUNNERS_NAMESPACE" --sort-by='.lastTimestamp' --field-selector type=Warning | tail -10
 }
 
+install_efs_csi_driver() {
+    echo "🔌 Installing AWS EFS CSI Driver..."
+    
+    # Check if EFS CSI driver is already installed
+    if kubectl get pods -n kube-system -l app=efs-csi-controller >/dev/null 2>&1; then
+        echo "✅ EFS CSI Driver already installed. Checking status..."
+        kubectl get pods -n kube-system -l app=efs-csi-controller
+        return 0
+    fi
+    
+    # Add EFS CSI driver Helm repository
+    echo "📦 Adding EFS CSI Driver Helm repository..."
+    helm repo add aws-efs-csi-driver https://kubernetes-sigs.github.io/aws-efs-csi-driver/ 2>/dev/null || true
+    helm repo update aws-efs-csi-driver
+    
+    # Install EFS CSI driver
+    echo "🚀 Installing EFS CSI Driver..."
+    helm upgrade --install aws-efs-csi-driver aws-efs-csi-driver/aws-efs-csi-driver \
+        --namespace kube-system \
+        --set controller.serviceAccount.create=false \
+        --set controller.serviceAccount.name=efs-csi-controller-sa \
+        --set node.serviceAccount.create=false \
+        --set node.serviceAccount.name=efs-csi-node-sa \
+        --set controller.replicaCount=2 \
+        --set node.tolerations[0].key=node-role.kubernetes.io/control-plane \
+        --set node.tolerations[0].operator=Exists \
+        --set node.tolerations[0].effect=NoSchedule \
+        --set node.tolerations[1].key=node-role.kubernetes.io/master \
+        --set node.tolerations[1].operator=Exists \
+        --set node.tolerations[1].effect=NoSchedule \
+        --wait --timeout=300s
+    
+    if [[ $? -eq 0 ]]; then
+        echo "✅ EFS CSI Driver installed successfully."
+        
+        # Wait for pods to be ready
+        echo "⏳ Waiting for EFS CSI Driver pods to be ready..."
+        kubectl wait --for=condition=ready pod -l app=efs-csi-controller -n kube-system --timeout=300s
+        kubectl wait --for=condition=ready pod -l app=efs-csi-node -n kube-system --timeout=300s
+        
+        echo "📋 EFS CSI Driver pods status:"
+        kubectl get pods -n kube-system -l app=efs-csi-controller
+        kubectl get pods -n kube-system -l app=efs-csi-node
+    else
+        echo "❌ Failed to install EFS CSI Driver."
+        exit 1
+    fi
+}
+
 troubleshoot_networking() {
             echo "Troubleshooting networking issues..."
             
@@ -243,7 +368,7 @@ uninstall_nodegroup() {
 install_nodegroup() {
     if [[ -f "$NODEGROUP_VALUES" ]]; then
         echo "📦 Installing NodeGroup for $ENV..."
-        echo eksctl create nodegroup -f "$NODEGROUP_VALUES"
+        eksctl create nodegroup -f "$NODEGROUP_VALUES"  # Remove 'echo'
     else
         echo "❌ NodeGroup values file not found: $NODEGROUP_VALUES. Skipping"
     fi
