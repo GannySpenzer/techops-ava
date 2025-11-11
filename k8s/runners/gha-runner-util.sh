@@ -368,7 +368,7 @@ uninstall_nodegroup() {
 install_nodegroup() {
     if [[ -f "$NODEGROUP_VALUES" ]]; then
         echo "📦 Installing NodeGroup for $ENV..."
-        eksctl create nodegroup -f "$NODEGROUP_VALUES"  # Remove 'echo'
+        eksctl create nodegroup -f "$NODEGROUP_VALUES" 
     else
         echo "❌ NodeGroup values file not found: $NODEGROUP_VALUES. Skipping"
     fi

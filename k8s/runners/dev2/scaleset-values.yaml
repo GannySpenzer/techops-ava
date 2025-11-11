@@ -13,13 +13,6 @@ listenerTemplate:
   spec:
     containers:
     - name: listener
-      # resources:
-      #   requests:
-      #     cpu: "100m"
-      #     memory: "128Mi"
-      #   limits:
-      #     cpu: "200m"
-      #     memory: "256Mi"
 
 template:
   spec:
@@ -30,13 +23,7 @@ template:
       volumeMounts:
       - name: dind-externals
         mountPath: /home/runner/tmpDir
-      # resources:
-      #   requests:
-      #     cpu: "100m"
-      #     memory: "128Mi"
-      #   limits:
-      #     cpu: "200m"
-      #     memory: "256Mi"
+
     - name: init-efs-permissions
       image: busybox:1.35
       command: ["sh", "-c"]
@@ -76,13 +63,6 @@ template:
         mountPath: /var/run
       - name: kubeconfig
         mountPath: /home/runner/.kube
-      # resources:
-      #   requests:
-      #     cpu: "500m"
-      #     memory: "1Gi"
-      #   limits:
-      #     cpu: "2"
-      #     memory: "4Gi"
     
     - name: dind
       image: docker:dind
@@ -102,13 +82,6 @@ template:
           mountPath: /var/run
         - name: dind-externals
           mountPath: /home/runner/externals
-      # resources:
-      #   requests:
-      #     cpu: "300m"
-      #     memory: "512Mi"
-      #   limits:
-      #     cpu: "1.5"
-      #     memory: "3Gi"
         
     volumes:
       - name: work
