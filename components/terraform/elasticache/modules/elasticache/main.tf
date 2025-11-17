@@ -1,7 +1,8 @@
 locals {
   enabled                = coalesce(module.this.enabled, true)
-  replication_group_name = coalesce(module.this.name, "elasticache-${random_string.elasticache_random_suffix[0].result}")
-  sg_description         = coalesce(var.sg_description, "ElastiCache security group for component: ${local.replication_group_name}")
+  replication_group_name = coalesce("elasticache-${random_string.elasticache_random_suffix[0].result}")
+
+  sg_description = coalesce(var.sg_description, "ElastiCache security group for component: ${local.replication_group_name}")
 
   multi_az  = var.automatic_failover_enabled ? true : var.multi_az_enabled
   num_nodes = var.automatic_failover_enabled || var.multi_az_enabled ? max(var.num_cache_clusters, 2) : var.num_cache_clusters
