@@ -4,17 +4,19 @@ kind: ClusterConfig
 metadata:
   name: prod1-east1-k8s
   region: us-east-1
-  version: "1.31"
+  version: "1.33"
 
 managedNodeGroups:
-  - name: github-runners-nodegroup
+  - name: github-runners-nodegroup2
     instanceType: m6a.xlarge
     desiredCapacity: 1
     minSize: 1
     maxSize: 2
     volumeSize: 50
-    volumeType: gp2
-    amiFamily: AmazonLinux2
+    volumeType: gp3
+    volumeIOPS: 3000
+    volumeThroughput: 256
+    amiFamily: AmazonLinux2023
     disableIMDSv1: false
     labels:
       nodegroup-type: github-runner
