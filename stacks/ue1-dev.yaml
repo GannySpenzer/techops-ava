@@ -438,16 +438,16 @@ components:
               arn: arn:aws:sqs:us-east-1:630232151802:operix-core-perf1.fifo
               role_arn: "arn:aws:iam::630232151802:role/service-role/Amazon_EventBridge_Invoke_Sqs_30638838"
               message_group_id: "matched-event"
-
-    dev1-elasticache:
+    
+    dev1-east1:
       metadata:
         component: elasticache
       vars:
         enabled: true
-        name: deveast1
+        name: dev1-east1
         engine: valkey
         engine_version: "8.0"
-        node_type: cache.t4g.medium
+        node_type: cache.t4g.small
         num_cache_clusters: 1
         automatic_failover_enabled: false
         multi_az_enabled: false
@@ -466,4 +466,3 @@ components:
         auto_minor_version_upgrade: true
         log_delivery_configuration: []
         description: "Cache server for development - Migrated to Valkey 8"
-
