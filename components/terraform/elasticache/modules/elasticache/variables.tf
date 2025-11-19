@@ -1,4 +1,3 @@
-
 variable "engine" {
   description = "The name of the cache engine to be used. Use 'valkey' for Valkey 8 or 'redis' for Redis 6+"
   type        = string

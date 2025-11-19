@@ -1,6 +1,6 @@
 locals {
   enabled                = coalesce(module.this.enabled, true)
-  replication_group_name = coalesce("elasticache-${random_string.elasticache_random_suffix[0].result}")
+  replication_group_name = coalesce(var.name, "elasticache-${random_string.elasticache_random_suffix[0].result}")
 
   sg_description = coalesce(var.sg_description, "ElastiCache security group for component: ${local.replication_group_name}")
 
@@ -56,7 +56,7 @@ resource "aws_elasticache_replication_group" "this" {
 
   tags = merge(
     module.elasticache_label.tags,
-    module.this.tags
+    var.tags
   )
 
   dynamic "log_delivery_configuration" {
