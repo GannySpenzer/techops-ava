@@ -77,3 +77,33 @@ components:
               retry_policy:
                 maximum_retry_attempts: 3
                 maximum_event_age_in_seconds: 3600
+
+    prod-west1-customer1:
+      metadata:
+        component: elasticache
+      vars:
+        enabled: true
+        name: prod1-west1-customer1
+        engine: valkey
+        engine_version: "8.0"
+        node_type: cache.r6g.medium
+        num_cache_clusters: 2
+        automatic_failover_enabled: true
+        multi_az_enabled: true
+        port: 6379
+        parameter_group_name: null
+        subnet_group_name: ifswest1
+        security_group_ids:
+          - sg-876831e2
+        at_rest_encryption_enabled: true
+        transit_encryption_enabled: false
+        kms_key_id: arn:aws:kms:us-west-2:503706709474:key/0eb42b52-0ae1-4198-b5f4-070a4ccfbeed
+        snapshot_retention_limit: 1
+        snapshot_window: "05:00-07:00"
+        maintenance_window: sun:08:00-sun:09:30
+        notification_topic_arn: null
+        auto_minor_version_upgrade: true
+        log_delivery_configuration: []
+        description: "Cache server for prod - Migrated to Valkey 8"
+        tags:
+          ifsenvironment: "production"
