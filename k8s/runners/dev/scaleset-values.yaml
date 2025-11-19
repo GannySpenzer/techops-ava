@@ -12,13 +12,13 @@ listenerTemplate:
   spec:
     containers:
     - name: listener
-      resources:
-        requests:
-          cpu: "100m"
-          memory: "128Mi"
-        limits:
-          cpu: "200m"
-          memory: "256Mi"
+      # resources:
+      #   requests:
+      #     cpu: "100m"
+      #     memory: "128Mi"
+      #   limits:
+      #     cpu: "200m"
+      #     memory: "256Mi"
 
 template:
   spec:
@@ -60,7 +60,7 @@ template:
       #     memory: "4Gi"
     
     - name: dind
-      image: docker:dind
+      image: docker:20.10-dind
       args: 
         - dockerd
         - --host=unix:///var/run/docker.sock

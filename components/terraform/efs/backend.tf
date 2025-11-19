@@ -7,7 +7,7 @@ terraform {
     key     = "terraform.tfstate"
     profile = ""
     encrypt = true
-    use_lockfile = true
+    #use_lockfile = true
 
     assume_role = {
       role_arn = "arn:aws:iam::503706709474:role/CICD"

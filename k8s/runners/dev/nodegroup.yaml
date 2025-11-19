@@ -4,7 +4,7 @@ kind: ClusterConfig
 metadata:
   name: dev1-k8s
   region: us-east-1
-  version: "1.31"
+  version: "1.33"
 
 managedNodeGroups:
   - name: github-runners-nodegroup
@@ -13,8 +13,8 @@ managedNodeGroups:
     minSize: 1
     maxSize: 5
     volumeSize: 50
-    volumeType: gp2
-    amiFamily: AmazonLinux2
+    volumeType: gp3
+    amiFamily: AmazonLinux2023
     disableIMDSv1: false
     labels:
       nodegroup-type: github-runner
@@ -23,7 +23,7 @@ managedNodeGroups:
         value: gha-runner
         effect: NoSchedule
     iam:
-      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev1-k8s-nodegroup-nodegro-NodeInstanceRole-5KK4RTV50LOH
+      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev2-k8s-nodegroup-nodegrou-NodeInstanceRole-Hef2OiFPxnQE
       # withAddonPolicies:
       #   autoScaler: true
     privateNetworking: true
