@@ -134,7 +134,7 @@ components:
                 policy: modules/cognito_lambdas/lambdas/iam/cognito-auth-lambda-policy.json
             max_session_duration: 3600
 
-    stage-east1-customer1:
+    stage-elasticache:
       metadata:
         component: elasticache
       vars:

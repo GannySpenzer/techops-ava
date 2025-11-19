@@ -238,7 +238,7 @@ components:
               role_arn: "arn:aws:iam::503706709474:role/service-role/Amazon_EventBridge_Invoke_Sqs_1078414163"
               message_group_id: "Matched event"
 
-    prod-east1-customer1:
+    prod-east1-elasticache:
       metadata:
         component: elasticache
       vars:
