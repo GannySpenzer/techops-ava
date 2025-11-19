@@ -2,9 +2,9 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
-  name: dev2-k8s
+  name: dev1-k8s
   region: us-east-1
-  version: "1.31"
+  version: "1.33"
 
 managedNodeGroups:
   - name: github-runners-nodegroup
@@ -14,7 +14,7 @@ managedNodeGroups:
     maxSize: 5
     volumeSize: 50
     volumeType: gp3
-    amiFamily: AmazonLinux2
+    amiFamily: AmazonLinux2023
     disableIMDSv1: false
     labels:
       nodegroup-type: github-runner
