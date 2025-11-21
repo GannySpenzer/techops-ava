@@ -64,7 +64,7 @@ template:
           - name: dind-sock
             mountPath: /var/run
       - name: dind
-        image: docker:20.10-dind
+        image: docker:dind
         args:
           - dockerd
           - --host=unix:///var/run/docker.sock

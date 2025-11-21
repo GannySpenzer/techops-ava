@@ -60,7 +60,7 @@ template:
       #     memory: "4Gi"
     
     - name: dind
-      image: docker:20.10-dind
+      image: docker:dind
       args: 
         - dockerd
         - --host=unix:///var/run/docker.sock
