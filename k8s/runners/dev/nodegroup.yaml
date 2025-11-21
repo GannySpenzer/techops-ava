@@ -7,9 +7,9 @@ metadata:
   version: "1.33"
 
 managedNodeGroups:
-  - name: github-runners-nodegroup
-    instanceType: m6a.xlarge
-    desiredCapacity: 1
+  - name: github-runners-al2023-ssd
+    instanceType: m6id.xlarge
+    desiredCapacity: 2
     minSize: 1
     maxSize: 5
     volumeSize: 50
@@ -23,11 +23,18 @@ managedNodeGroups:
         value: gha-runner
         effect: NoSchedule
     iam:
-      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev2-k8s-nodegroup-nodegrou-NodeInstanceRole-Hef2OiFPxnQE
+      instanceRoleARN: arn:aws:iam::630232151802:role/eksctl-dev1-k8s-nodegroup-nodegro-NodeInstanceRole-5KK4RTV50LOH
       # withAddonPolicies:
       #   autoScaler: true
+    ssh:
+      allow: true
+      publicKeyName: devk8s-ssh
     privateNetworking: true
     subnets:
-      - subnet-029d2d2578982ddff 
-      - subnet-02435fc4bf72a3b81 
-      - subnet-084b35e7b6d0f5578 
+      - subnet-029d2d2578982ddff
+      - subnet-02435fc4bf72a3b81
+      - subnet-084b35e7b6d0f5578
+    securityGroups:
+      attachIDs:
+        - sg-0e0d2aef8183b7a77
+        - sg-0c7bd8c9fea67b4bd
