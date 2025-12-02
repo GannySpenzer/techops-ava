@@ -1,8 +1,3 @@
-variable "name" {
-  description = "Name of the WAF v2 web ACL"
-  type        = string
-  default     = ""
-}
 
 variable "region" {
   description = "AWS region"
@@ -121,10 +116,3 @@ variable "association_resource_arns" {
   type        = list(string)
   default     = []
 }
-
-variable "tags" {
-  description = "A map of tags to assign to the resource"
-  type        = map(string)
-  default     = {}
-}
-

@@ -1,8 +1,3 @@
-variable "name" {
-  description = "Name of the WAF v2 web ACL"
-  type        = string
-  default     = ""
-}
 
 variable "scope" {
   description = "Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are CLOUDFRONT or REGIONAL"
@@ -122,8 +117,3 @@ variable "association_resource_arns" {
   default     = []
 }
 
-variable "tags" {
-  description = "A map of tags to assign to the resource"
-  type        = map(string)
-  default     = {}
-}

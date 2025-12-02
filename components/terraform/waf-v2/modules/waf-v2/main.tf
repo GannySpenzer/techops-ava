@@ -68,28 +68,13 @@ resource "aws_wafv2_web_acl" "main" {
           content {
             name        = managed_rule_group_statement.value.name
             vendor_name = managed_rule_group_statement.value.vendor_name
-
-            dynamic "excluded_rule" {
-              for_each = try(managed_rule_group_statement.value.excluded_rule, [])
-              content {
-                name = excluded_rule.value.name
-              }
-            }
           }
         }
 
-        # Rule group reference statement
         dynamic "rule_group_reference_statement" {
           for_each = rule.value.statement.rule_group_reference_statement != null ? [rule.value.statement.rule_group_reference_statement] : []
           content {
             arn = rule_group_reference_statement.value.arn
-
-            dynamic "excluded_rule" {
-              for_each = try(rule_group_reference_statement.value.excluded_rule, [])
-              content {
-                name = excluded_rule.value.name
-              }
-            }
           }
         }
 
