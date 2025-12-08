@@ -495,7 +495,7 @@ components:
           - name: AWSManagedRulesCommonRuleSet
             priority: 1
             override_action:
-              none: {}
+              count: {}
             statement:
               managed_rule_group_statement:
                 name: AWSManagedRulesCommonRuleSet
@@ -507,7 +507,7 @@ components:
           - name: AWSManagedRulesKnownBadInputsRuleSet
             priority: 2
             override_action:
-              none: {}
+              count: {}
             statement:
               managed_rule_group_statement:
                 name: AWSManagedRulesKnownBadInputsRuleSet
@@ -519,7 +519,7 @@ components:
           - name: AWSManagedRulesLinuxRuleSet
             priority: 3
             override_action:
-              none: {}
+              count: {}
             statement:
               managed_rule_group_statement:
                 name: AWSManagedRulesLinuxRuleSet
@@ -531,7 +531,7 @@ components:
           - name: AWSManagedRulesUnixRuleSet
             priority: 4
             override_action:
-              none: {}
+              count: {}
             statement:
               managed_rule_group_statement:
                 name: AWSManagedRulesUnixRuleSet
