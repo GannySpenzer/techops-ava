@@ -10,6 +10,7 @@ module "waf_v2" {
   rules                     = var.rules
   visibility_config         = var.visibility_config
   association_resource_arns = var.association_resource_arns
+  logging_configuration     = var.logging_configuration
   tags                      = var.tags
 }
 

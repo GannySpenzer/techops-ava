@@ -116,3 +116,27 @@ variable "association_resource_arns" {
   type        = list(string)
   default     = []
 }
+
+variable "logging_configuration" {
+  description = "Configuration for WAF logging to CloudWatch Logs"
+  type = object({
+    enabled                 = optional(bool, false)
+    log_destination_configs = optional(list(string), [])
+    retention_in_days       = optional(number, 30)
+    redacted_fields = optional(list(object({
+      single_header = optional(object({
+        name = string
+      }))
+      single_query_argument = optional(object({
+        name = string
+      }))
+      all_query_arguments = optional(object({}))
+      uri_path            = optional(object({}))
+      query_string        = optional(object({}))
+      method              = optional(object({}))
+    })), [])
+  })
+  default = {
+    enabled = false
+  }
+}
