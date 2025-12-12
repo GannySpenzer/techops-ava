@@ -43,32 +43,32 @@ resource "aws_wafv2_web_acl" "main" {
       priority = rule.value.priority
 
       dynamic "action" {
-        for_each = rule.value.action != null ? [rule.value.action] : []
+        for_each = try(rule.value.action != null ? [rule.value.action] : [], [])
         content {
           dynamic "allow" {
-            for_each = action.value.allow != null ? [action.value.allow] : []
+            for_each = try(action.value.allow != null ? [action.value.allow] : [], [])
             content {}
           }
           dynamic "block" {
-            for_each = action.value.block != null ? [action.value.block] : []
+            for_each = try(action.value.block != null ? [action.value.block] : [], [])
             content {}
           }
           dynamic "count" {
-            for_each = action.value.count != null ? [action.value.count] : []
+            for_each = try(action.value.count != null ? [action.value.count] : [], [])
             content {}
           }
         }
       }
 
       dynamic "override_action" {
-        for_each = rule.value.override_action != null ? [rule.value.override_action] : []
+        for_each = try(rule.value.override_action != null ? [rule.value.override_action] : [], [])
         content {
           dynamic "none" {
-            for_each = override_action.value.none != null ? [override_action.value.none] : []
+            for_each = try(override_action.value.none != null ? [override_action.value.none] : [], [])
             content {}
           }
           dynamic "count" {
-            for_each = override_action.value.count != null ? [override_action.value.count] : []
+            for_each = try(override_action.value.count != null ? [override_action.value.count] : [], [])
             content {}
           }
         }
@@ -76,22 +76,118 @@ resource "aws_wafv2_web_acl" "main" {
 
       statement {
         dynamic "managed_rule_group_statement" {
-          for_each = rule.value.statement.managed_rule_group_statement != null ? [rule.value.statement.managed_rule_group_statement] : []
+          for_each = try(rule.value.statement.managed_rule_group_statement != null ? [rule.value.statement.managed_rule_group_statement] : [], [])
           content {
             name        = managed_rule_group_statement.value.name
             vendor_name = managed_rule_group_statement.value.vendor_name
+
+            dynamic "scope_down_statement" {
+              for_each = try(managed_rule_group_statement.value.scope_down_statement != null ? [managed_rule_group_statement.value.scope_down_statement] : [], [])
+              content {
+                dynamic "byte_match_statement" {
+                  for_each = try(scope_down_statement.value.byte_match_statement != null ? [scope_down_statement.value.byte_match_statement] : [], [])
+                  content {
+                    positional_constraint = byte_match_statement.value.positional_constraint
+                    search_string         = byte_match_statement.value.search_string
+                    dynamic "text_transformation" {
+                      for_each = try(byte_match_statement.value.text_transformation != null ? byte_match_statement.value.text_transformation : [], [])
+                      content {
+                        priority = text_transformation.value.priority
+                        type     = text_transformation.value.type
+                      }
+                    }
+                    field_to_match {
+                      dynamic "uri_path" {
+                        for_each = try(byte_match_statement.value.field_to_match.uri_path != null ? [byte_match_statement.value.field_to_match.uri_path] : [], [])
+                        content {}
+                      }
+                    }
+                  }
+                }
+                dynamic "or_statement" {
+                  for_each = try(scope_down_statement.value.or_statement != null ? [scope_down_statement.value.or_statement] : [], [])
+                  content {
+                    dynamic "statement" {
+                      for_each = or_statement.value.statements
+                      content {
+                        dynamic "byte_match_statement" {
+                          for_each = try(statement.value.byte_match_statement != null ? [statement.value.byte_match_statement] : [], [])
+                          content {
+                            positional_constraint = byte_match_statement.value.positional_constraint
+                            search_string         = byte_match_statement.value.search_string
+                            dynamic "text_transformation" {
+                              for_each = try(byte_match_statement.value.text_transformation != null ? byte_match_statement.value.text_transformation : [], [])
+                              content {
+                                priority = text_transformation.value.priority
+                                type     = text_transformation.value.type
+                              }
+                            }
+                            field_to_match {
+                              dynamic "uri_path" {
+                                for_each = try(byte_match_statement.value.field_to_match.uri_path != null ? [byte_match_statement.value.field_to_match.uri_path] : [], [])
+                                content {}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                dynamic "not_statement" {
+                  for_each = try(scope_down_statement.value.not_statement != null ? [scope_down_statement.value.not_statement] : [], [])
+                  content {
+                    dynamic "statement" {
+                      for_each = [not_statement.value.statement]
+                      content {
+                        dynamic "or_statement" {
+                          for_each = try(statement.value.or_statement != null ? [statement.value.or_statement] : [], [])
+                          content {
+                            dynamic "statement" {
+                              for_each = or_statement.value.statements
+                              content {
+                                dynamic "byte_match_statement" {
+                                  for_each = try(statement.value.byte_match_statement != null ? [statement.value.byte_match_statement] : [], [])
+                                  content {
+                                    positional_constraint = byte_match_statement.value.positional_constraint
+                                    search_string         = byte_match_statement.value.search_string
+                                    dynamic "text_transformation" {
+                                      for_each = try(byte_match_statement.value.text_transformation != null ? byte_match_statement.value.text_transformation : [], [])
+                                      content {
+                                        priority = text_transformation.value.priority
+                                        type     = text_transformation.value.type
+                                      }
+                                    }
+                                    field_to_match {
+                                      dynamic "uri_path" {
+                                        for_each = try(byte_match_statement.value.field_to_match.uri_path != null ? [byte_match_statement.value.field_to_match.uri_path] : [], [])
+                                        content {}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
 
         dynamic "rule_group_reference_statement" {
-          for_each = rule.value.statement.rule_group_reference_statement != null ? [rule.value.statement.rule_group_reference_statement] : []
+          for_each = try(rule.value.statement.rule_group_reference_statement != null ? [rule.value.statement.rule_group_reference_statement] : [], [])
           content {
             arn = rule_group_reference_statement.value.arn
           }
         }
 
         dynamic "rate_based_statement" {
-          for_each = rule.value.statement.rate_based_statement != null ? [rule.value.statement.rate_based_statement] : []
+          for_each = try(rule.value.statement.rate_based_statement != null ? [rule.value.statement.rate_based_statement] : [], [])
           content {
             limit              = rate_based_statement.value.limit
             aggregate_key_type = try(rate_based_statement.value.aggregate_key_type, "IP")
@@ -107,7 +203,7 @@ resource "aws_wafv2_web_acl" "main" {
         }
 
         dynamic "geo_match_statement" {
-          for_each = rule.value.statement.geo_match_statement != null ? [rule.value.statement.geo_match_statement] : []
+          for_each = try(rule.value.statement.geo_match_statement != null ? [rule.value.statement.geo_match_statement] : [], [])
           content {
             country_codes = geo_match_statement.value.country_codes
 
@@ -122,7 +218,7 @@ resource "aws_wafv2_web_acl" "main" {
         }
 
         dynamic "ip_set_reference_statement" {
-          for_each = rule.value.statement.ip_set_reference_statement != null ? [rule.value.statement.ip_set_reference_statement] : []
+          for_each = try(rule.value.statement.ip_set_reference_statement != null ? [rule.value.statement.ip_set_reference_statement] : [], [])
           content {
             arn = ip_set_reference_statement.value.arn
 
@@ -132,6 +228,64 @@ resource "aws_wafv2_web_acl" "main" {
                 header_name       = ip_set_forwarded_ip_config.value.header_name
                 fallback_behavior = ip_set_forwarded_ip_config.value.fallback_behavior
                 position          = ip_set_forwarded_ip_config.value.position
+              }
+            }
+          }
+        }
+
+        dynamic "byte_match_statement" {
+          for_each = try(rule.value.statement.byte_match_statement != null ? [rule.value.statement.byte_match_statement] : [], [])
+          content {
+            positional_constraint = byte_match_statement.value.positional_constraint
+            search_string         = byte_match_statement.value.search_string
+            dynamic "text_transformation" {
+              for_each = byte_match_statement.value.text_transformation
+              content {
+                priority = text_transformation.value.priority
+                type     = text_transformation.value.type
+              }
+            }
+            dynamic "field_to_match" {
+              for_each = [byte_match_statement.value.field_to_match]
+              content {
+                dynamic "uri_path" {
+                  for_each = try(field_to_match.value.uri_path != null ? [field_to_match.value.uri_path] : [], [])
+                  content {}
+                }
+              }
+            }
+          }
+        }
+
+        dynamic "or_statement" {
+          for_each = try(rule.value.statement.or_statement != null ? [rule.value.statement.or_statement] : [], [])
+          content {
+            dynamic "statement" {
+              for_each = or_statement.value.statements
+              content {
+                dynamic "byte_match_statement" {
+                  for_each = try(statement.value.byte_match_statement != null ? [statement.value.byte_match_statement] : [], [])
+                  content {
+                    positional_constraint = byte_match_statement.value.positional_constraint
+                    search_string         = byte_match_statement.value.search_string
+                    dynamic "text_transformation" {
+                      for_each = byte_match_statement.value.text_transformation
+                      content {
+                        priority = text_transformation.value.priority
+                        type     = text_transformation.value.type
+                      }
+                    }
+                    dynamic "field_to_match" {
+                      for_each = [byte_match_statement.value.field_to_match]
+                      content {
+                        dynamic "uri_path" {
+                          for_each = try(field_to_match.value.uri_path != null ? [field_to_match.value.uri_path] : [], [])
+                          content {}
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }

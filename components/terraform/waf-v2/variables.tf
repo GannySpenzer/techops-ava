@@ -29,72 +29,8 @@ variable "default_action" {
 
 variable "rules" {
   description = "List of WAF rules to apply to the web ACL"
-  type = list(object({
-    name     = string
-    priority = number
-    action = optional(object({
-      allow = optional(object({}))
-      block = optional(object({}))
-      count = optional(object({}))
-    }))
-    override_action = optional(object({
-      none  = optional(object({}))
-      count = optional(object({}))
-    }))
-    statement = object({
-      managed_rule_group_statement = optional(object({
-        name        = string
-        vendor_name = string
-        excluded_rule = optional(list(object({
-          name = string
-        })))
-        scope_down_statement = optional(any)
-      }))
-      rule_group_reference_statement = optional(object({
-        arn = string
-        excluded_rule = optional(list(object({
-          name = string
-        })))
-        scope_down_statement = optional(any)
-      }))
-      rate_based_statement = optional(object({
-        limit                = number
-        aggregate_key_type   = optional(string)
-        scope_down_statement = optional(any)
-        forwarded_ip_config = optional(object({
-          header_name       = string
-          fallback_behavior = string
-        }))
-      }))
-      geo_match_statement = optional(object({
-        country_codes = list(string)
-        forwarded_ip_config = optional(object({
-          header_name       = string
-          fallback_behavior = string
-        }))
-      }))
-      ip_set_reference_statement = optional(object({
-        arn = string
-        ip_set_forwarded_ip_config = optional(object({
-          header_name       = string
-          fallback_behavior = string
-          position          = string
-        }))
-      }))
-      byte_match_statement                  = optional(any)
-      sqli_match_statement                  = optional(any)
-      xss_match_statement                   = optional(any)
-      size_constraint_statement             = optional(any)
-      regex_pattern_set_reference_statement = optional(any)
-      label_match_statement                 = optional(any)
-    })
-    visibility_config = object({
-      cloudwatch_metrics_enabled = bool
-      metric_name                = string
-      sampled_requests_enabled   = bool
-    })
-  }))
-  default = []
+  type        = any
+  default     = []
 }
 
 variable "visibility_config" {
