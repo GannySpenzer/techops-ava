@@ -500,6 +500,51 @@ components:
               managed_rule_group_statement:
                 name: AWSManagedRulesCommonRuleSet
                 vendor_name: AWS
+                scope_down_statement:
+                  not_statement:
+                    statement:
+                      or_statement:
+                        statements:
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /api/tt100/beacon/to_cache
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /api/tt300/beacon/to_cache
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /callback_async.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /job_auto_async.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /v1/datasync/intacctentity/callback
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
             visibility_config:
               cloudwatch_metrics_enabled: true
               metric_name: AWSManagedRulesCommonRuleSet
@@ -524,6 +569,27 @@ components:
               managed_rule_group_statement:
                 name: AWSManagedRulesLinuxRuleSet
                 vendor_name: AWS
+                scope_down_statement:
+                  not_statement:
+                    statement:
+                      or_statement:
+                        statements:
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /admin/config.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /internal/database.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
             visibility_config:
               cloudwatch_metrics_enabled: true
               metric_name: AWSManagedRulesLinuxRuleSet
