@@ -632,3 +632,6 @@ components:
               sampled_requests_enabled: true
         association_resource_arns:
           - "arn:aws:elasticloadbalancing:us-east-1:630232151802:loadbalancer/app/dev1-k8s/13d180a2dd224bd6"
+        logging_configuration:
+          enabled: true
+          retention_in_days: 30
