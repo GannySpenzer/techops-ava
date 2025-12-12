@@ -7,7 +7,6 @@ locals {
     var.tags
   )
 
-  # Process redacted_fields to ensure only one field type per entry
   processed_redacted_fields = [
     for field in try(var.logging_configuration.redacted_fields, []) : {
       single_header         = field.single_header
@@ -315,32 +314,30 @@ resource "aws_wafv2_web_acl_association" "main" {
   web_acl_arn  = aws_wafv2_web_acl.main[0].arn
 }
 
-# CloudWatch Log Group for WAF logging
 resource "aws_cloudwatch_log_group" "waf" {
   count             = local.enabled && var.logging_configuration.enabled && length(var.logging_configuration.log_destination_configs) == 0 ? 1 : 0
-  name              = "/aws/wafv2/${var.scope == "CLOUDFRONT" ? "global" : var.region}/${local.waf_name}"
+  name              = "aws-waf-logs-${local.waf_name}"
   retention_in_days = try(var.logging_configuration.retention_in_days, 30)
 
   tags = local.merged_tags
 }
 
-# WAF Logging Configuration
-resource "aws_wafv2_web_acl_logging_configuration" "main" {
-  count                   = local.enabled && var.logging_configuration.enabled ? 1 : 0
-  resource_arn            = aws_wafv2_web_acl.main[0].arn
-  log_destination_configs = length(var.logging_configuration.log_destination_configs) > 0 ? var.logging_configuration.log_destination_configs : [aws_cloudwatch_log_group.waf[0].arn]
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
 
-  # Only include redacted_fields if explicitly provided and not empty
-  # Note: Each redacted_fields entry must have exactly one field type
-  # For now, we only support single_header to avoid Terraform validation issues
-  # Other field types can be added later if needed
+resource "aws_wafv2_web_acl_logging_configuration" "main" {
+  count        = local.enabled && var.logging_configuration.enabled ? 1 : 0
+  resource_arn = aws_wafv2_web_acl.main[0].arn
+  log_destination_configs = length(var.logging_configuration.log_destination_configs) > 0 ? var.logging_configuration.log_destination_configs : [
+    aws_cloudwatch_log_group.waf[0].arn
+  ]
+
   dynamic "redacted_fields" {
     for_each = try(
       length(var.logging_configuration.redacted_fields) > 0 ? var.logging_configuration.redacted_fields : [],
       []
     )
     content {
-      # Only include single_header for now - other types can be added if needed
       dynamic "single_header" {
         for_each = try(redacted_fields.value.single_header != null ? [redacted_fields.value.single_header] : [], [])
         content {
