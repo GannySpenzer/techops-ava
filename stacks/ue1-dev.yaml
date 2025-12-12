@@ -525,6 +525,14 @@ components:
                               field_to_match:
                                 uri_path: {}
                               positional_constraint: EXACTLY
+                              search_string: /api/tt300/beacon/get_code
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
                               search_string: /callback_async.php
                               text_transformation:
                                 - priority: 0
@@ -542,6 +550,22 @@ components:
                                 uri_path: {}
                               positional_constraint: EXACTLY
                               search_string: /v1/datasync/intacctentity/callback
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /swat/temp-api/user.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /auth/exchange_session.php
                               text_transformation:
                                 - priority: 0
                                   type: NONE
