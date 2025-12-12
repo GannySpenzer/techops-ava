@@ -265,3 +265,161 @@ components:
         auto_minor_version_upgrade: true
         log_delivery_configuration: []
         description: "Cache server for prod - Migrated to Valkey 8"
+
+    waf-prod-loadbalancer:
+      metadata:
+        component: waf-v2
+      vars:
+        enabled: true
+        name: waf-prod-loadbalancer
+        scope: REGIONAL
+        region: us-east-1
+        default_action: ALLOW
+        visibility_config:
+          cloudwatch_metrics_enabled: true
+          metric_name: waf-prod-loadbalancer
+          sampled_requests_enabled: true
+        rules:
+          - name: AWSManagedRulesCommonRuleSet
+            priority: 1
+            override_action:
+              count: {}
+            statement:
+              managed_rule_group_statement:
+                name: AWSManagedRulesCommonRuleSet
+                vendor_name: AWS
+                scope_down_statement:
+                  not_statement:
+                    statement:
+                      or_statement:
+                        statements:
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /api/tt100/beacon/to_cache
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /api/tt300/beacon/to_cache
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /api/tt300/beacon/get_code
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /callback_async.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /job_auto_async.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /v1/datasync/intacctentity/callback
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /swat/temp-api/user.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /auth/exchange_session.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+            visibility_config:
+              cloudwatch_metrics_enabled: true
+              metric_name: AWSManagedRulesCommonRuleSet
+              sampled_requests_enabled: true
+          - name: AWSManagedRulesKnownBadInputsRuleSet
+            priority: 2
+            override_action:
+              count: {}
+            statement:
+              managed_rule_group_statement:
+                name: AWSManagedRulesKnownBadInputsRuleSet
+                vendor_name: AWS
+            visibility_config:
+              cloudwatch_metrics_enabled: true
+              metric_name: AWSManagedRulesKnownBadInputsRuleSet
+              sampled_requests_enabled: true
+          - name: AWSManagedRulesLinuxRuleSet
+            priority: 3
+            override_action:
+              count: {}
+            statement:
+              managed_rule_group_statement:
+                name: AWSManagedRulesLinuxRuleSet
+                vendor_name: AWS
+                scope_down_statement:
+                  not_statement:
+                    statement:
+                      or_statement:
+                        statements:
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /admin/config.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+                          - byte_match_statement:
+                              field_to_match:
+                                uri_path: {}
+                              positional_constraint: EXACTLY
+                              search_string: /internal/database.php
+                              text_transformation:
+                                - priority: 0
+                                  type: NONE
+            visibility_config:
+              cloudwatch_metrics_enabled: true
+              metric_name: AWSManagedRulesLinuxRuleSet
+              sampled_requests_enabled: true
+          - name: AWSManagedRulesUnixRuleSet
+            priority: 4
+            override_action:
+              count: {}
+            statement:
+              managed_rule_group_statement:
+                name: AWSManagedRulesUnixRuleSet
+                vendor_name: AWS
+            visibility_config:
+              cloudwatch_metrics_enabled: true
+              metric_name: AWSManagedRulesUnixRuleSet
+              sampled_requests_enabled: true
+        association_resource_arns:
+          - "arn:aws:elasticloadbalancing:us-east-1:503706709474:loadbalancer/app/prod1-east1-k8s/bd7d5901b7842d4f"
+        logging_configuration:
+          enabled: true
+          retention_in_days: 30
