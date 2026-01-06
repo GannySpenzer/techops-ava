@@ -1,0 +1,50 @@
+
+workflows:
+  deploy-elasticache-prod:
+    description: "Deploy ElastiCache for production (both east and west)"
+    steps:
+      - name: "Deploy ElastiCache East"
+        command: "atmos terraform apply prod-east1-elasticache -s ue1-prod"
+        type: shell
+        on_failure: stop
+        
+      - name: "Deploy ElastiCache West"
+        command: "atmos terraform apply prod-west1-elasticache -s uw2-prod"
+        type: shell
+        on_failure: stop
+
+  plan-elasticache-prod:
+    description: "Plan ElastiCache for production (both east and west)"
+    steps:
+      - name: "Plan ElastiCache East"
+        command: "atmos terraform plan prod-east1-elasticache -s ue1-prod"
+        type: shell
+        
+      - name: "Plan ElastiCache West"
+        command: "atmos terraform plan prod-west1-elasticache -s uw2-prod"
+        type: shell
+
+  destroy-elasticache-prod:
+    description: "Destroy ElastiCache for production (reverse order)"
+    steps:
+      - name: "Destroy ElastiCache West"
+        command: "atmos terraform destroy prod-west1-elasticache -s uw2-prod --auto-approve"
+        type: shell
+        
+      - name: "Destroy ElastiCache East"
+        command: "atmos terraform destroy prod-east1-elasticache -s ue1-prod --auto-approve"
+        type: shell
+        depends_on:
+          - "Destroy ElastiCache West"
+
+  validate-elasticache-prod:
+    description: "Validate ElastiCache for production (both east and west)"
+    steps:
+      - name: "Validate ElastiCache East"
+        command: "atmos terraform validate prod-east1-elasticache -s ue1-prod"
+        type: shell
+        
+      - name: "Validate ElastiCache West"
+        command: "atmos terraform validate prod-west1-elasticache -s uw2-prod"
+        type: shell
+
