@@ -19,6 +19,7 @@ module "cognito_lambdas" {
   source        = "./modules/cognito_lambdas"
   lambdas       = var.lambdas
   iam_roles     = var.iam_roles
+  region        = data.aws_region.current.region
   user_pool_arn = aws_cognito_user_pool.this.arn
 
   label = module.cognito_label

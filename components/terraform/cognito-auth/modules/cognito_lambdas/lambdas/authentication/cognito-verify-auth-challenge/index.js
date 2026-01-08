@@ -1,3 +1,19 @@
+import { CognitoIdentityProviderClient, AdminListGroupsForUserCommand } from '@aws-sdk/client-cognito-identity-provider';
+
+const cognito = new CognitoIdentityProviderClient();
+
+const getUserGroups = async (event) => {
+  const input = {
+    Username: event.userName,
+    UserPoolId: event.userPoolId,
+  };
+
+  const command = new AdminListGroupsForUserCommand(input);
+  const response = await cognito.send(command);
+
+  return (response.Groups || []).map(group => group.GroupName)
+};
+
 /**
  * Validates the requested scope against user attributes
  * @param {Object} event - The Lambda event object
@@ -6,7 +22,7 @@
 const isValidRequestedScope = (event) => {
 
   const prefix = 'urn:operix:';
-  const {application, instance, context} = event.request.clientMetadata;
+  const {application, context} = event.request.clientMetadata;
 
   if (!application || !application.startsWith(prefix)) {
     throw new Error('The requested application is invalid');
@@ -20,30 +36,23 @@ const isValidRequestedScope = (event) => {
     }
   }
 
-  const {
-    'custom:applications': userApplications,
-    'custom:instances': userInstances
-  } = event.request.userAttributes;
+  const userApplications = event.request.userAttributes?.['custom:applications'] || '';
+  const userGroups = getUserGroups(event);
   
-  if (!userApplications) {
-    throw new Error('User does not have any applications assigned');
-  }
+  const applicationsFromGroups = userGroups.length
+    ? userGroups
+    : [];
 
-  const hasApplicationAccess = userApplications.split(' ').includes(application);
-  if (!hasApplicationAccess) {
-    throw new Error(`User does not have access to application: ${application}`);
-  }
+  const applicationsFromAttributes = userApplications?.length
+    ? userApplications.split(' ')
+    : [];
 
-  if (instance) { // if request has instance in parameters
+  const availableApplications = applicationsFromGroups.length
+    ? applicationsFromGroups
+    : applicationsFromAttributes;
 
-    if (!userInstances) {
-      throw new Error('User does not have any instances assigned');
-    }
-
-    const hasInstanceAccess = userInstances.split(' ').includes(instance);
-    if (!hasInstanceAccess) {
-      throw new Error(`User does not have access to instance: ${instance}`);
-    }
+  if (!availableApplications.includes(application)) {
+    throw new Error(`User does not have access to application: ${application}, available applications: ${availableApplications.join(', ')}`);
   }
 
   return true;

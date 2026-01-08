@@ -33,3 +33,8 @@ variable "label" {
   description = "Label for the Cognito Lambda module"
   type        = any
 }
+
+variable "region" {
+  description = "AWS region"
+  type        = any
+}

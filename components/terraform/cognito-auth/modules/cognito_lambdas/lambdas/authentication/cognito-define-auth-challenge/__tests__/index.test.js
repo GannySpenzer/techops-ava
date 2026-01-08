@@ -27,8 +27,7 @@ describe('DefineAuthChallenge Lambda', () => {
                 account: 'test-account'
             },
             userAttributes: {
-                'dev:custom:applications': 'test-app some-other-app',
-                'dev:custom:instances': 'test-instance'
+                'dev:custom:applications': 'test-app some-other-app'
             }
         },
         response: {}

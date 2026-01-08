@@ -1,4 +1,27 @@
-import { handler } from '../index.js';
+import {jest, expect, test, describe} from '@jest/globals';
+
+// Mock the AWS SDK
+const mockSend = jest.fn(() => ({
+  Groups: [
+    {
+      GroupName: 'test-app'
+    }
+  ]
+}));
+const mockCognitoClient = jest.fn(() => ({
+  send: mockSend
+}));
+
+jest.unstable_mockModule('@aws-sdk/client-cognito-identity-provider', () => ({
+  CognitoIdentityProviderClient: mockCognitoClient,
+  AdminListGroupsForUserCommand: jest.fn()
+}));
+
+const {
+  CognitoIdentityProviderClient,
+  AdminListGroupsForUserCommand
+} = await import('@aws-sdk/client-cognito-identity-provider');
+const {handler} = await import('../index.js');
 
 describe('VerifyAuthChallengeResponse Lambda', () => {
     const mockEvent = {
@@ -10,8 +33,7 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
     };
 
     const userAttributes = {
-        'custom:applications': 'urn:operix:app:custom_portal',
-        'custom:instances': 'test'
+        'custom:applications': 'urn:operix:app:custom_portal'
     };
 
     test('should verify successful AUTHENTICATE response', async () => {

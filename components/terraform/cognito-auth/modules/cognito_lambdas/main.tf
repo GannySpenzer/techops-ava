@@ -56,6 +56,10 @@ module "artifact_packager" {
   name                 = each.key
   docker_build_target  = "package"
   artifact_src_path    = "/tmp/package.zip"
+  docker_build_args = {
+    force_remove = true
+    no_cache     = true
+  }
 }
 
 # IAM roles with simple random string suffix

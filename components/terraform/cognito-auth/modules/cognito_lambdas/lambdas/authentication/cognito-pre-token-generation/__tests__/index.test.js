@@ -4,14 +4,12 @@ import { handler } from '../index.js';
 describe('Pre-token Lambda Handler', () => {
   const mockEvent = {
     request: {
-      userAttributes: {
-        'custom:applications': 'urn:operix:app:test-app',
-        'custom:instances': 'test-instance'
-      },
       clientMetadata: {
-        application: 'urn:operix:app:test-app',
-        instance: 'test-instance'
-      }
+        'instance': 'test-instance',
+      },
+      userAttributes: {
+        'custom:applications': 'urn:operix:app:test-app'
+      },
     },
     response: {}
   };
@@ -33,7 +31,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should add correct context when provided provided', async () => {
@@ -43,7 +41,6 @@ describe('Pre-token Lambda Handler', () => {
         ...mockEvent.request,
         clientMetadata: {
           ...mockEvent.request.clientMetadata,
-          instance: undefined,
           context: 'urn:operix:context:test-context'
         }
       }
@@ -56,7 +53,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:env:test:test-instance',
       'urn:operix:context:test-context'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should have the "manage" scope', async () => {
@@ -77,7 +74,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should have correct scope for refresh token', async () => {
@@ -94,6 +91,27 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual([]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
   });
-}); 
+
+  test('should have correct application and instance', async () => {
+    const emptyMetadataEvent = {
+      ...mockEvent,
+      request: {
+        ...mockEvent.request,
+        clientMetadata: {
+          application: 'urn:operix:app:test-app-metadata',
+          instance: 'test-instance-metadata',
+        }
+      }
+    };
+
+    const result = await handler(emptyMetadataEvent);
+
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToAdd).toEqual([
+      'urn:operix:app:test-app-metadata',
+      'urn:operix:env:test:test-instance-metadata',
+    ]);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+  });
+});
