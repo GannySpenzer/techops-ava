@@ -33,11 +33,12 @@ describe('DefineAuthChallenge Lambda', () => {
         response: {}
     };
 
-    test('should AUTHENTICATE for first request', async () => {
+    test('should trigger CUSTOM_CHALLENGE for first CUSTOM_AUTH request', async () => {
 
         const result = await handler(mockEvent);
-        expect(result.response.failAuthentication).toBe(false);
-        expect(result.response.issueTokens).toBe(true);
+
+        expect(result.response.issueTokens).toBe(false);
+        expect(result.response.challengeName).toBe('CUSTOM_CHALLENGE');
     });
 
     test('should set PASSWORD_VERIFIER for SRP request', async () => {
