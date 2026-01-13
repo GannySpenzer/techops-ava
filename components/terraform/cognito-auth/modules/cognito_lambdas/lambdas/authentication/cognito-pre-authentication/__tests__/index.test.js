@@ -26,9 +26,6 @@ const {handler} = await import('../index.js');
 describe('CreateAuthChallenge Lambda', () => {
   const mockEvent = {
     request: {
-      userAttributes: {
-        'custom:applications': 'test-app some-other-app',
-      },
       validationData: {}
     },
     response: {}

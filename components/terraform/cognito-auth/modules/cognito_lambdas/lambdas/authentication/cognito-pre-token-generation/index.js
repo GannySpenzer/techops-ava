@@ -7,21 +7,24 @@ export const handler = async (event) => {
 
   console.log('Pre-token generation trigger:', JSON.stringify(event, null, 2));
 
-  const instance = event.request.clientMetadata?.instance || event.request.userAttributes['custom:instances'];
+  const instance = event.request.clientMetadata?.instance;
   const context = event.request.clientMetadata?.context;
+  const application = event.request.clientMetadata?.application;
 
   let scopesToAdd = [
-    event.request.clientMetadata?.application || event.request.userAttributes['custom:applications'],
+    application,
     instance ? `urn:operix:env:${process.env.ENVIRONMENT}:${instance}` : `urn:operix:env:${process.env.ENVIRONMENT}`,
     ...(typeof context === 'string' ? context.split(' ').filter(Boolean) : [])
   ];
+
+  console.log('Scopes to add:', scopesToAdd);
 
   event.response = {
     ...event.response,
     claimsAndScopeOverrideDetails: {
       accessTokenGeneration: {
         scopesToAdd,
-        scopesToSuppress: [
+        claimsToSuppress: [
           'cognito:groups'
         ]
       }

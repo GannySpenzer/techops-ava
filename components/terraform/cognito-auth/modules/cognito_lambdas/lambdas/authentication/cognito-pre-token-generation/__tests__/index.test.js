@@ -6,10 +6,8 @@ describe('Pre-token Lambda Handler', () => {
     request: {
       clientMetadata: {
         'instance': 'test-instance',
-      },
-      userAttributes: {
-        'custom:applications': 'urn:operix:app:test-app'
-      },
+        'application': 'urn:operix:app:test-app'
+      }
     },
     response: {}
   };
@@ -31,7 +29,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.claimsToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should add correct context when provided provided', async () => {
@@ -53,7 +51,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:env:test:test-instance',
       'urn:operix:context:test-context'
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.claimsToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should have the "manage" scope', async () => {
@@ -74,7 +72,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.claimsToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should have correct scope for refresh token', async () => {
@@ -91,7 +89,7 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app',
       'urn:operix:env:test:test-instance',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.claimsToSuppress).toEqual(['cognito:groups']);
   });
 
   test('should have correct application and instance', async () => {
@@ -112,6 +110,6 @@ describe('Pre-token Lambda Handler', () => {
       'urn:operix:app:test-app-metadata',
       'urn:operix:env:test:test-instance-metadata',
     ]);
-    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.scopesToSuppress).toEqual(['cognito:groups']);
+    expect(result.response.claimsAndScopeOverrideDetails.accessTokenGeneration.claimsToSuppress).toEqual(['cognito:groups']);
   });
 });

@@ -26,23 +26,14 @@ export const handler = async (event) => {
   if (event.request.validationData) {
 
     const {application} = event.request.validationData;
-    const userApplications = event.request.userAttributes?.['custom:applications'] || '';
     const userGroups = await getUserGroups(event);
 
-    const applicationsFromGroups = userGroups.length
+    const applications = userGroups.length
       ? userGroups
       : [];
 
-    const applicationsFromAttributes = userApplications?.length
-      ? userApplications.split(' ')
-      : [];
-
-    const availableApplications = applicationsFromGroups.length
-      ? applicationsFromGroups
-      : applicationsFromAttributes;
-
-    if (! availableApplications.includes(application)) {
-      throw new Error(`User does not have access to application: ${application}, available applications: ${availableApplications.join(', ')}`);
+    if (! applications.includes(application)) {
+      throw new Error(`User does not have access to application: ${application}, available applications: ${applications.join(', ')}`);
     }
   }
 
