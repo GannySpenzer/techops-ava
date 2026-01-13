@@ -19,7 +19,7 @@ const getUserGroups = async (event) => {
  * @param {Object} event - The Lambda event object
  * @throws {Error} If the scope is invalid or user doesn't have required attributes
  */
-const isValidRequestedScope = (event) => {
+const isValidRequestedScope = async (event) => {
 
   const prefix = 'urn:operix:';
   const {application, context} = event.request.clientMetadata;
@@ -36,23 +36,10 @@ const isValidRequestedScope = (event) => {
     }
   }
 
-  const userApplications = event.request.userAttributes?.['custom:applications'] || '';
-  const userGroups = getUserGroups(event);
-  
-  const applicationsFromGroups = userGroups.length
-    ? userGroups
-    : [];
+  const applications = await getUserGroups(event);
 
-  const applicationsFromAttributes = userApplications?.length
-    ? userApplications.split(' ')
-    : [];
-
-  const availableApplications = applicationsFromGroups.length
-    ? applicationsFromGroups
-    : applicationsFromAttributes;
-
-  if (!availableApplications.includes(application)) {
-    throw new Error(`User does not have access to application: ${application}, available applications: ${availableApplications.join(', ')}`);
+  if (!applications.includes(application)) {
+    throw new Error(`User does not have access to application: ${application}, available applications: ${applications.join(', ')}`);
   }
 
   return true;
@@ -73,7 +60,7 @@ export const handler = async (event) => {
 
     if (challengeAnswer === 'AUTHENTICATE' || challengeAnswer === 'IMPERSONATE') {
 
-      event.response.answerCorrect = isValidRequestedScope(event);
+      event.response.answerCorrect = await isValidRequestedScope(event);
 
     } else if (challengeAnswer === 'MANAGE') {
 

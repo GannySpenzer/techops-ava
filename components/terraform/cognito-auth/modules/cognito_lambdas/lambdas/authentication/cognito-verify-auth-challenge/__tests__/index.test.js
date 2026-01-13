@@ -4,7 +4,7 @@ import {jest, expect, test, describe} from '@jest/globals';
 const mockSend = jest.fn(() => ({
   Groups: [
     {
-      GroupName: 'test-app'
+      GroupName: 'urn:operix:app:custom_portal'
     }
   ]
 }));
@@ -32,10 +32,6 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
         response: {}
     };
 
-    const userAttributes = {
-        'custom:applications': 'urn:operix:app:custom_portal'
-    };
-
     test('should verify successful AUTHENTICATE response', async () => {
         const event = {
             ...mockEvent,
@@ -46,7 +42,6 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
                     context: 'urn:operix:account:123 urn:operix:company:4563'
                  },
                 challengeAnswer: 'AUTHENTICATE',
-                userAttributes,
             }
         };
 
@@ -64,7 +59,6 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
                     instance: 'test',
                  },
                 challengeAnswer: 'AUTHENTICATE',
-                userAttributes,
             }
         };
 
@@ -82,7 +76,6 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
                     instance: 'test',
                  },
                 challengeAnswer: 'AUTHENTICATE',
-                userAttributes
             }
         };
 
@@ -112,7 +105,6 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
                     instance: 'test',
                 },
                 challengeAnswer: 'IMPERSONATE',
-                userAttributes
             }
         };
 
@@ -129,8 +121,7 @@ describe('VerifyAuthChallengeResponse Lambda', () => {
                     context: 'urn:operix:account:123 urn:operix:company:4563',
                     instance: 'test',
                 },
-                challengeAnswer: 'IMPERSONATE',
-                userAttributes
+                challengeAnswer: 'IMPERSONATE'
             }
         };
 
