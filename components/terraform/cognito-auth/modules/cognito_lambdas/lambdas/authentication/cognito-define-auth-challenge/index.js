@@ -42,10 +42,9 @@ export const handler = async (event) => {
   const {session} = event.request;
   event.response.issueTokens = false;
 
-  // Immediately issue tokens
+  // CUSTOM_CHALLENGE (for CUSTOM_AUTH flow) is initiated accept the `ClientMetadata`
   if (isFirstRequest(session)) {
-    event.response.issueTokens = true;
-    event.response.failAuthentication = false;
+    event.response.challengeName = "CUSTOM_CHALLENGE";
   }
   // regular flow, SRP_A was successful, move to PASSWORD_VERIFIER
   else if (isSrpRequest(session)) {

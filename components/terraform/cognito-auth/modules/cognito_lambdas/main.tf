@@ -49,7 +49,7 @@ resource "random_string" "iam" {
 
 module "artifact_packager" {
   source   = "cruxstack/artifact-packager/docker"
-  version  = "1.3.7"
+  version  = "1.4.0"
   for_each = local.enabled ? var.lambdas : {}
 
   docker_build_context = "${path.module}/lambdas/${each.value.path}"

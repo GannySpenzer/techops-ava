@@ -84,11 +84,11 @@ resource "aws_cognito_user_pool" "this" {
   }
 
   password_policy {
-    minimum_length = var.password_policy.minimum_length
-    require_uppercase = var.password_policy.require_uppercase
-    require_lowercase = var.password_policy.require_lowercase
-    require_numbers = var.password_policy.require_numbers
-    require_symbols = var.password_policy.require_symbols
+    minimum_length                   = var.password_policy.minimum_length
+    require_uppercase                = var.password_policy.require_uppercase
+    require_lowercase                = var.password_policy.require_lowercase
+    require_numbers                  = var.password_policy.require_numbers
+    require_symbols                  = var.password_policy.require_symbols
     temporary_password_validity_days = var.password_policy.temporary_password_validity_days
   }
 
@@ -122,50 +122,147 @@ resource "aws_cognito_resource_server" "this" {
   }
 }
 
-resource "aws_cognito_user_pool_client" "this" {
-  name         = var.cognito_user_pool_client.name
+resource "aws_cognito_user_pool_client" "application_clients" {
+  for_each = var.cognito_user_pool_clients
+
+  name         = each.value.name
   user_pool_id = aws_cognito_user_pool.this.id
 
-  generate_secret                      = var.cognito_user_pool_client.generate_secret
-  explicit_auth_flows                  = var.cognito_user_pool_client.explicit_auth_flows
-  allowed_oauth_flows                  = var.cognito_user_pool_client.allowed_oauth_flows
-  allowed_oauth_scopes                 = var.cognito_user_pool_client.allowed_oauth_scopes
-  allowed_oauth_flows_user_pool_client = var.cognito_user_pool_client.allowed_oauth_flows_user_pool_client
-  callback_urls                        = var.cognito_user_pool_client.callback_urls
-  logout_urls                          = var.cognito_user_pool_client.logout_urls
-  prevent_user_existence_errors        = try(var.cognito_user_pool_client.prevent_user_existence_errors, "ENABLED")
+  generate_secret                      = each.value.generate_secret
+  explicit_auth_flows                  = each.value.explicit_auth_flows
+  allowed_oauth_flows                  = each.value.allowed_oauth_flows
+  allowed_oauth_scopes                 = each.value.allowed_oauth_scopes
+  allowed_oauth_flows_user_pool_client = each.value.allowed_oauth_flows_user_pool_client
+  callback_urls                        = each.value.callback_urls
+  logout_urls                          = each.value.logout_urls
+  prevent_user_existence_errors        = try(each.value.prevent_user_existence_errors, "ENABLED")
 
-  read_attributes = var.read_attributes
+  read_attributes  = var.read_attributes
   write_attributes = var.write_attributes
 
-  access_token_validity  = try(var.cognito_user_pool_client.access_token_validity, 1)
-  id_token_validity      = try(var.cognito_user_pool_client.id_token_validity, 1)
-  refresh_token_validity = try(var.cognito_user_pool_client.refresh_token_validity, 30)
+  access_token_validity  = try(each.value.access_token_validity, 1)
+  id_token_validity      = try(each.value.id_token_validity, 1)
+  refresh_token_validity = try(each.value.refresh_token_validity, 30)
 
   token_validity_units {
-    access_token  = try(var.cognito_user_pool_client.token_validity_units.access_token, "hours")
-    id_token      = try(var.cognito_user_pool_client.token_validity_units.id_token, "hours")
-    refresh_token = try(var.cognito_user_pool_client.token_validity_units.refresh_token, "days")
+    access_token  = try(each.value.token_validity_units.access_token, "hours")
+    id_token      = try(each.value.token_validity_units.id_token, "hours")
+    refresh_token = try(each.value.token_validity_units.refresh_token, "days")
   }
 
   depends_on = [aws_cognito_resource_server.this]
 }
 
+resource "aws_cognito_user_group" "application_groups" {
+  for_each = {
+    for group in var.default_application_groups : group.name => group
+  }
+
+  name         = each.value.name
+  user_pool_id = aws_cognito_user_pool.this.id
+  description  = each.value.description
+  precedence   = each.value.precedence
+
+  depends_on = [aws_cognito_user_pool.this]
+}
+
+resource "aws_cognito_user_pool_domain" "this" {
+  count = local.enabled && var.user_pool_domain != null && var.user_pool_domain.domain != null ? 1 : 0
+
+  domain          = var.user_pool_domain.domain
+  user_pool_id    = aws_cognito_user_pool.this.id
+  certificate_arn = try(var.user_pool_domain.certificate_arn, null)
+}
+
+resource "null_resource" "delete_user_pool_domain" {
+  count = local.enabled ? 1 : 0
+
+  triggers = {
+    user_pool_id = aws_cognito_user_pool.this.id
+    pool_name    = local.pool_name
+  }
+
+  provisioner "local-exec" {
+    when        = destroy
+    command     = <<-EOT
+      POOL_ID="${self.triggers.user_pool_id}"
+      if [ -z "$POOL_ID" ] || [ "$POOL_ID" == "" ]; then
+        echo "No user pool ID found, skipping domain deletion"
+        exit 0
+      fi
+      DOMAIN=$(aws cognito-idp describe-user-pool --user-pool-id "$POOL_ID" --query 'UserPool.Domain' --output text 2>/dev/null || echo "")
+      if [ -n "$DOMAIN" ] && [ "$DOMAIN" != "None" ] && [ "$DOMAIN" != "" ]; then
+        echo "Deleting user pool domain: $DOMAIN for pool: $POOL_ID"
+        aws cognito-idp delete-user-pool-domain --user-pool-id "$POOL_ID" --domain "$DOMAIN" || true
+        # Wait a moment for the deletion to complete
+        sleep 2
+      else
+        echo "No domain found for user pool: $POOL_ID"
+      fi
+    EOT
+    interpreter = ["bash", "-c"]
+  }
+}
 
 resource "null_resource" "secret_cleanup" {
   count = local.enabled ? 1 : 0
 
   triggers = {
     secret_id = aws_secretsmanager_secret.cognito_credentials.id
-    region    = data.aws_region.current.id  
+    region    = data.aws_region.current.id
   }
 
   provisioner "local-exec" {
-    when    = destroy
-    command = "${path.module}/scripts/delete_secret.sh ${self.triggers.secret_id} ${self.triggers.region} true"
+    when        = destroy
+    command     = <<-EOT
+      SECRET_ID="${self.triggers.secret_id}"
+      REGION="${self.triggers.region}"
+      echo "Deleting secret $SECRET_ID immediately (recovery_window=0)..."
+      aws secretsmanager delete-secret --secret-id "$SECRET_ID" --region "$REGION" --force-delete-without-recovery || true
+      echo "Secret deleted immediately"
+    EOT
     interpreter = ["bash", "-c"]
   }
   depends_on = [aws_secretsmanager_secret.cognito_credentials]
+}
+
+data "external" "secret_status" {
+  count = local.enabled ? 1 : 0
+  program = ["bash", "-c", <<-EOT
+    SECRET_NAME="${module.this.stage}/cognito"
+    
+    # Check if secret exists
+    if OUTPUT=$(aws secretsmanager describe-secret --secret-id "$SECRET_NAME" 2>&1); then
+      DELETION_DATE=$(echo "$OUTPUT" | jq -r '.DeletedDate // empty' 2>/dev/null || echo "")
+      SECRET_ARN=$(echo "$OUTPUT" | jq -r '.ARN // empty' 2>/dev/null || echo "")
+      
+      if [ -n "$DELETION_DATE" ] && [ "$DELETION_DATE" != "null" ] && [ "$DELETION_DATE" != "" ]; then
+        echo "{\"exists\": \"true\", \"scheduled_for_deletion\": \"true\", \"arn\": \"$SECRET_ARN\"}"
+      elif [ -n "$SECRET_ARN" ] && [ "$SECRET_ARN" != "null" ]; then
+        echo "{\"exists\": \"true\", \"scheduled_for_deletion\": \"false\", \"arn\": \"$SECRET_ARN\"}"
+      else
+        echo "{\"exists\": \"false\", \"scheduled_for_deletion\": \"false\", \"arn\": \"\"}"
+      fi
+    else
+      echo "{\"exists\": \"false\", \"scheduled_for_deletion\": \"false\", \"arn\": \"\"}"
+    fi
+  EOT
+  ]
+}
+
+resource "null_resource" "restore_secret" {
+  count = local.enabled && try(data.external.secret_status[0].result.scheduled_for_deletion, "false") == "true" ? 1 : 0
+
+  triggers = {
+    secret_name = "${module.this.stage}/cognito"
+    secret_arn  = try(data.external.secret_status[0].result.arn, "")
+  }
+
+  provisioner "local-exec" {
+    command     = "aws secretsmanager restore-secret --secret-id \"${self.triggers.secret_name}\" || true"
+    interpreter = ["bash", "-c"]
+    on_failure  = continue
+  }
 }
 
 resource "aws_secretsmanager_secret" "cognito_credentials" {
@@ -173,20 +270,36 @@ resource "aws_secretsmanager_secret" "cognito_credentials" {
   description = "Cognito credentials for ${module.this.stage} environment"
 
   tags = module.cognito_label.tags
+
+  depends_on = [null_resource.restore_secret]
+
+  lifecycle {
+    create_before_destroy = false
+  }
 }
 
 resource "aws_secretsmanager_secret_version" "cognito_credentials" {
   secret_id = aws_secretsmanager_secret.cognito_credentials.id
 
-  secret_string = jsonencode({
-    AWS_COGNITO_APP_CLIENT_ID     = aws_cognito_user_pool_client.this.id
-    AWS_COGNITO_APP_CLIENT_SECRET = aws_cognito_user_pool_client.this.client_secret
-    AWS_COGNITO_USER_POOL_ID      = aws_cognito_user_pool.this.id
-  })
+  secret_string = jsonencode(merge(
+    {
+      AWS_COGNITO_USER_POOL_ID = aws_cognito_user_pool.this.id
+      AWS_COGNITO_ISSUER       = "https://cognito-idp.${data.aws_region.current.region}.amazonaws.com/${aws_cognito_user_pool.this.id}"
+    },
+    merge([
+      for key, client in aws_cognito_user_pool_client.application_clients : {
+        (try(var.cognito_user_pool_clients[key].secret_key_id, null) != null ? var.cognito_user_pool_clients[key].secret_key_id : "${var.cognito_user_pool_clients[key].secret_key_prefix}_APP_CLIENT_ID")             = client.id
+        (try(var.cognito_user_pool_clients[key].secret_key_secret, null) != null ? var.cognito_user_pool_clients[key].secret_key_secret : "${var.cognito_user_pool_clients[key].secret_key_prefix}_APP_CLIENT_SECRET") = client.client_secret
+      }
+    ]...)
+  ))
   lifecycle {
     prevent_destroy = false
   }
-  depends_on = [aws_cognito_user_pool.this, aws_cognito_user_pool_client.this]
+  depends_on = [
+    aws_cognito_user_pool.this,
+    aws_cognito_user_pool_client.application_clients
+  ]
 }
 
 resource "aws_apigatewayv2_api" "api" {
@@ -203,7 +316,7 @@ resource "aws_apigatewayv2_authorizer" "jwt_auth" {
   authorizer_type  = var.api_gateway_authorizer.type
   identity_sources = var.api_gateway_authorizer.identity_sources
   jwt_configuration {
-    audience = [aws_cognito_user_pool_client.this.id]
+    audience = [for client in aws_cognito_user_pool_client.application_clients : client.id]
     issuer   = "https://${aws_cognito_user_pool.this.endpoint}"
   }
 }

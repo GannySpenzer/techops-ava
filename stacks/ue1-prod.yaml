@@ -76,22 +76,6 @@ components:
             string_attribute_constraints:
               min_length: 1
               max_length: 100
-          - name: "applications"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: false  
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 2048
-          - name: "instances"
-            attribute_data_type: "String"
-            developer_only_attribute: false
-            mutable: true
-            required: false  
-            string_attribute_constraints:
-              min_length: 1
-              max_length: 2048
         password_policy:
           minimum_length: 10
           require_uppercase: true
@@ -99,32 +83,92 @@ components:
           require_numbers: true
           require_symbols: true
           temporary_password_validity_days: 7
-        cognito_user_pool_client:
-          name: "operix-core-client-prod"
-          generate_secret: true
-          prevent_user_existence_errors: "ENABLED"
-          explicit_auth_flows:
-            - "ALLOW_REFRESH_TOKEN_AUTH"
-            - "ALLOW_CUSTOM_AUTH"
-            - "ALLOW_USER_PASSWORD_AUTH"
-          allowed_oauth_flows:
-            - "implicit"  
-          allowed_oauth_scopes:
-            - "operix/env"
-            - "operix/app"
-            - "operix/entity"
-          allowed_oauth_flows_user_pool_client: true
-          callback_urls:
-            - "https://example.com/callback"
-          logout_urls:
-            - "https://example.com/logout"
-          access_token_validity: 12
-          id_token_validity: 1
-          refresh_token_validity: 30
-          token_validity_units:
-            access_token: "hours"
-            id_token: "hours"
-            refresh_token: "days"
+        cognito_user_pool_clients:
+          portal:
+            name: "operix-core-client-portal-prod"
+            application_group: "urn:operix:app:portal"
+            secret_key_prefix: "AWS_COGNITO_PORTAL"
+            generate_secret: true
+            prevent_user_existence_errors: "ENABLED"
+            explicit_auth_flows:
+              - "ALLOW_REFRESH_TOKEN_AUTH"
+              - "ALLOW_CUSTOM_AUTH"
+              - "ALLOW_USER_PASSWORD_AUTH"
+            allowed_oauth_flows:
+              - "implicit"  
+            allowed_oauth_scopes:
+              - "operix/env"
+              - "operix/app"
+              - "operix/entity"
+            allowed_oauth_flows_user_pool_client: true
+            callback_urls:
+              - "https://example.com/callback"
+            logout_urls:
+              - "https://example.com/logout"
+            access_token_validity: 12
+            id_token_validity: 1
+            refresh_token_validity: 30
+            token_validity_units:
+              access_token: "hours"
+              id_token: "hours"
+              refresh_token: "days"
+          customer_portal:
+            name: "operix-core-client-customer-portal-prod"
+            application_group: "urn:operix:app:customer_portal"
+            secret_key_prefix: "AWS_COGNITO_CUSTOMER_PORTAL"
+            generate_secret: true
+            prevent_user_existence_errors: "ENABLED"
+            explicit_auth_flows:
+              - "ALLOW_REFRESH_TOKEN_AUTH"
+              - "ALLOW_CUSTOM_AUTH"
+              - "ALLOW_USER_PASSWORD_AUTH"
+            allowed_oauth_flows:
+              - "implicit"  
+            allowed_oauth_scopes:
+              - "operix/env"
+              - "operix/app"
+              - "operix/entity"
+            allowed_oauth_flows_user_pool_client: true
+            callback_urls:
+              - "https://example.com/callback"
+            logout_urls:
+              - "https://example.com/logout"
+            access_token_validity: 24
+            id_token_validity: 1
+            refresh_token_validity: 60
+            token_validity_units:
+              access_token: "hours"
+              id_token: "hours"
+              refresh_token: "days"
+          provider_portal:
+            name: "operix-core-client-provider-portal-prod"
+            application_group: "urn:operix:app:provider_portal"
+            secret_key_prefix: "AWS_COGNITO_PROVIDER_PORTAL"
+            secret_key_secret: "AWS_COGNITO_APP_CLIENT_SECRET_PROVIDER_PORTAL"
+            generate_secret: true
+            prevent_user_existence_errors: "ENABLED"
+            explicit_auth_flows:
+              - "ALLOW_REFRESH_TOKEN_AUTH"
+              - "ALLOW_CUSTOM_AUTH"
+              - "ALLOW_USER_PASSWORD_AUTH"
+            allowed_oauth_flows:
+              - "implicit"  
+            allowed_oauth_scopes:
+              - "operix/env"
+              - "operix/app"
+              - "operix/entity"
+            allowed_oauth_flows_user_pool_client: true
+            callback_urls:
+              - "https://example.com/callback"
+            logout_urls:
+              - "https://example.com/logout"
+            access_token_validity: 12
+            id_token_validity: 1
+            refresh_token_validity: 30
+            token_validity_units:
+              access_token: "hours"
+              id_token: "hours"
+              refresh_token: "days"
         resource_servers:
           - identifier: "operix"
             name: "Operix API"
