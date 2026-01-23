@@ -1,6 +1,0 @@
----
-# list devops users here
-# the <username>.pub file need to be in the "files" directory
-
-devops_users:
-  - username: "ryanbradley"

@@ -1,7 +1,0 @@
----
-  
-- include: create-devops-users.yml
-  when: devops |bool
-
-- include: create-dev-users.yml
-  when: dev |bool
