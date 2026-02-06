@@ -15,7 +15,7 @@ locals {
   })
   env_name_map = {
     "prod"  = "production"
-    "stage" = "staging"
+    "stage" = "stage"
     "dev"   = "development"
   }
 }
