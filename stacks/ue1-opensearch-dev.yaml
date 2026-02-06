@@ -1,0 +1,86 @@
+import:
+  - catalog/ue1-globals
+
+vars:
+  stage: dev
+  environment: ue1
+  account_id: "630232151802"
+
+components:
+  terraform:
+    opensearch-stack:
+      vars:
+        enabled: true
+        region: us-east-1
+        
+        name: opx-eus1-opensearch
+        
+        tags:
+          app: opensearch
+          ifsenvironment: "development"
+        
+        vpc_id: vpc-09282777707751d2f
+        nat_gateway_id: nat-054c491eda8ed654b7
+        availability_zones:
+          - us-east-1a
+          - us-east-1b
+        
+        private_subnet_cidrs:
+          - "11.0.10.0/23"
+          - "11.0.12.0/23"
+        public_subnet_cidrs:
+          - "11.0.20.0/23"
+          - "11.0.22.0/23"
+        
+        opensearch_version: "OpenSearch_2.11"
+        opensearch_instance_type: "t3.small.search"
+        opensearch_instance_count: 1
+        opensearch_ebs_volume_size: 20
+        
+        opensearch_dedicated_master_enabled: false
+        opensearch_dedicated_master_type: "t3.small.search"
+        opensearch_dedicated_master_count: 0
+        opensearch_zone_awareness_enabled: false
+        
+        dynamodb_table_name: "opensearch-staging"
+        dynamodb_billing_mode: "PAY_PER_REQUEST"
+        
+        kinesis_shard_count: 1
+        kinesis_retention_period: 24
+        
+        flink_runtime_environment: "FLINK-1_18"
+        flink_parallelism: 1
+        flink_parallelism_per_kpu: 1
+        
+        debezium_image: "630232151802.dkr.ecr.us-east-1.amazonaws.com/opx-eus1-opensearch-debezium:latest"
+        debezium_cpu: 256
+        debezium_memory: 1024
+        debezium_desired_count: 1
+        
+        search_api_image: "630232151802.dkr.ecr.us-east-1.amazonaws.com/opx-eus1-opensearch-search-api:latest"
+        search_api_cpu: 256
+        search_api_memory: 1024
+        search_api_desired_count: 2
+        
+        rds_endpoint: "dev-zeb1.cm3seudj1z.us-east-1.rds.amazonaws.com:3306"
+        rds_security_group_id: "sg-06145ed82429bd672"
+        rds_database_name: "dev-zeb1"
+        
+        alb_health_check_path: "/health"
+        allowed_cidr_blocks: ["0.0.0.0/0"]
+        enable_https: false
+        acm_certificate_arn: ""
+        
+        log_retention_days: 7
+        
+        flink_config_bucket_name: "flink-config"
+        rds_script_bucket_name: "rds-scripts"
+        
+        ecr_repository_names:
+          - "debezium"
+          - "search-api"
+        
+        rds_secret_name: "rds-credentials"
+        
+        enable_vpc_endpoints: true
+        enable_ecr_scanning: true
