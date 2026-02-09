@@ -1,4 +1,3 @@
-# CloudWatch Log Group for Debezium
 resource "aws_cloudwatch_log_group" "debezium" {
   name              = "/aws/ecs/opx-eus1-debezium-dev"
   retention_in_days = var.log_retention_days
@@ -11,7 +10,6 @@ resource "aws_cloudwatch_log_group" "debezium" {
   )
 }
 
-# CloudWatch Log Group for Search API
 resource "aws_cloudwatch_log_group" "search_api" {
   name              = "/aws/ecs/opx-eus1-searchapi-dev"
   retention_in_days = var.log_retention_days
@@ -24,7 +22,6 @@ resource "aws_cloudwatch_log_group" "search_api" {
   )
 }
 
-# CloudWatch Log Group for Flink
 resource "aws_cloudwatch_log_group" "flink" {
   name              = "/aws/kinesisanalytics/opx-eus1-flink-dev"
   retention_in_days = var.log_retention_days
@@ -37,13 +34,11 @@ resource "aws_cloudwatch_log_group" "flink" {
   )
 }
 
-# CloudWatch Log Stream for Flink
 resource "aws_cloudwatch_log_stream" "flink" {
   name           = "flink-application"
   log_group_name = aws_cloudwatch_log_group.flink.name
 }
 
-# CloudWatch Metric Alarm for OpenSearch CPU
 resource "aws_cloudwatch_metric_alarm" "opensearch_cpu" {
   alarm_name          = "opx-eus1-alarm-opensearch-cpu-dev"
   comparison_operator = "GreaterThanThreshold"
@@ -63,7 +58,6 @@ resource "aws_cloudwatch_metric_alarm" "opensearch_cpu" {
   tags = var.tags
 }
 
-# CloudWatch Metric Alarm for Kinesis Iterator Age
 resource "aws_cloudwatch_metric_alarm" "kinesis_iterator_age" {
   alarm_name          = "opx-eus1-alarm-kinesis-age-dev"
   comparison_operator = "GreaterThanThreshold"
@@ -82,7 +76,6 @@ resource "aws_cloudwatch_metric_alarm" "kinesis_iterator_age" {
   tags = var.tags
 }
 
-# CloudWatch Metric Alarm for ECS Service CPU
 resource "aws_cloudwatch_metric_alarm" "search_api_cpu" {
   alarm_name          = "opx-eus1-alarm-searchapi-cpu-dev"
   comparison_operator = "GreaterThanThreshold"
@@ -102,5 +95,17 @@ resource "aws_cloudwatch_metric_alarm" "search_api_cpu" {
   tags = var.tags
 }
 
-# Data source for current account
 data "aws_caller_identity" "current" {}
+
+
+resource "aws_cloudwatch_log_group" "background_job" {
+  name              = "/aws/ecs/opx-eus1-backgroundjob-${module.this.stage}"
+  retention_in_days = var.log_retention_days
+
+  tags = merge(
+    var.tags,
+    {
+      Name = "/aws/ecs/opx-eus1-backgroundjob-${module.this.stage}"
+    }
+  )
+}

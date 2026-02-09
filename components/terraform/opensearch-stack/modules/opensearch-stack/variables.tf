@@ -1,7 +1,4 @@
-# Module Variables
-# Note: name, tags, and context are provided by context.tf
 
-# VPC Variables
 variable "vpc_id" {
   description = "VPC ID"
   type        = string
@@ -27,7 +24,6 @@ variable "availability_zones" {
   type        = list(string)
 }
 
-# OpenSearch Variables
 variable "opensearch_version" {
   description = "OpenSearch version"
   type        = string
@@ -73,7 +69,6 @@ variable "opensearch_zone_awareness_enabled" {
 }
 
 
-# DynamoDB Variables
 variable "dynamodb_table_name" {
   description = "DynamoDB table name"
   type        = string
@@ -94,7 +89,6 @@ variable "dynamodb_write_capacity" {
   type        = number
 }
 
-# Kinesis Variables
 variable "kinesis_shard_count" {
   description = "Kinesis shard count"
   type        = number
@@ -105,7 +99,6 @@ variable "kinesis_retention_period" {
   type        = number
 }
 
-# Flink Variables
 variable "flink_runtime_environment" {
   description = "Flink runtime environment"
   type        = string
@@ -121,7 +114,12 @@ variable "flink_parallelism_per_kpu" {
   type        = number
 }
 
-# ECS Variables
+variable "enable_flink_application" {
+  description = "Enable Flink application (requires flink-app.jar in S3 bucket)"
+  type        = bool
+  default     = false
+}
+
 variable "debezium_image" {
   description = "Debezium Docker image"
   type        = string
@@ -162,7 +160,6 @@ variable "search_api_desired_count" {
   type        = number
 }
 
-# RDS Variables
 variable "rds_endpoint" {
   description = "RDS endpoint"
   type        = string
@@ -178,19 +175,16 @@ variable "rds_database_name" {
   type        = string
 }
 
-# ALB Variables
 variable "alb_health_check_path" {
   description = "ALB health check path"
   type        = string
 }
 
-# CloudWatch Variables
 variable "log_retention_days" {
   description = "Log retention days"
   type        = number
 }
 
-# S3 Variables
 variable "flink_config_bucket_name" {
   description = "Flink config bucket name"
   type        = string
@@ -201,26 +195,37 @@ variable "rds_script_bucket_name" {
   type        = string
 }
 
-# ECR Variables
 variable "ecr_repository_names" {
   description = "ECR repository names"
   type        = list(string)
 }
 
-# Secrets Manager Variables
 variable "rds_secret_name" {
   description = "RDS secret name"
   type        = string
 }
 
-# VPC Endpoints
 variable "enable_vpc_endpoints" {
   description = "Enable VPC endpoints"
   type        = bool
 }
 
-# Inspector
 variable "enable_ecr_scanning" {
   description = "Enable ECR scanning"
   type        = bool
+}
+
+variable "iam_roles" {
+  description = "IAM roles configuration"
+  type = map(object({
+    role_name   = string
+    description = string
+    customer_managed_policies = map(object({
+      name        = string
+      description = string
+      policy      = string
+    }))
+    max_session_duration = number
+  }))
+  default = {}
 }

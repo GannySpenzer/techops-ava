@@ -1,4 +1,3 @@
-# DynamoDB Table for staging data
 resource "aws_dynamodb_table" "staging" {
   name         = "ddb-${var.name}-staging-${module.this.stage}"
   billing_mode = var.dynamodb_billing_mode

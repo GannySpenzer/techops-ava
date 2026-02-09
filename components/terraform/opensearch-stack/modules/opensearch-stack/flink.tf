@@ -1,8 +1,27 @@
-# Flink Application (Kinesis Data Analytics)
+resource "null_resource" "upload_placeholder_jar" {
+  triggers = {
+    bucket_id = aws_s3_bucket.flink_config.id
+  }
+
+  provisioner "local-exec" {
+    command = <<-EOT
+      echo "PK" > flink-app-placeholder.jar
+      aws s3 cp flink-app-placeholder.jar s3://${aws_s3_bucket.flink_config.id}/flink-app.jar
+      rm flink-app-placeholder.jar
+    EOT
+  }
+
+  depends_on = [aws_s3_bucket.flink_config]
+}
+
 resource "aws_kinesisanalyticsv2_application" "flink" {
-  name                   = "flink-${var.name}-app-${module.this.stage}"
+  count = var.enable_flink_application ? 1 : 0
+  
+  name                   = "opx-eus1-flink-app-${module.this.stage}"
   runtime_environment    = var.flink_runtime_environment
-  service_execution_role = aws_iam_role.flink.arn
+  service_execution_role = module.iam_flink["flink"].role_arn
+
+  depends_on = [null_resource.upload_placeholder_jar]
 
   application_configuration {
     application_code_configuration {
@@ -53,7 +72,7 @@ resource "aws_kinesisanalyticsv2_application" "flink" {
   tags = merge(
     var.tags,
     {
-      Name = "${var.name}-flink"
+      Name = "opx-eus1-flink-app"
     }
   )
 }

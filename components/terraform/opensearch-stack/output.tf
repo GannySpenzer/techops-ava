@@ -48,7 +48,6 @@ output "vpc_link_id" {
   value       = try(module.opensearch_stack[0].vpc_link_id, null)
 }
 
-# Outputs for Application Repo CI/CD Integration
 
 output "ecs_service_names" {
   description = "ECS service names for application deployments"

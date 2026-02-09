@@ -1,6 +1,4 @@
-# Component-specific variables (context variables are in context.tf)
 
-# VPC Variables
 variable "vpc_id" {
   description = "Existing VPC ID"
   type        = string
@@ -29,7 +27,6 @@ variable "availability_zones" {
   default     = ["us-east-1a", "us-east-1b"]
 }
 
-# OpenSearch Variables
 variable "opensearch_version" {
   type    = string
   default = "OpenSearch_2.11"
@@ -70,7 +67,6 @@ variable "opensearch_zone_awareness_enabled" {
   default = false
 }
 
-# DynamoDB Variables
 variable "dynamodb_table_name" {
   type    = string
   default = "opensearch-staging"
@@ -91,7 +87,6 @@ variable "dynamodb_write_capacity" {
   default = 5
 }
 
-# Kinesis Variables
 variable "kinesis_shard_count" {
   type    = number
   default = 1
@@ -102,7 +97,6 @@ variable "kinesis_retention_period" {
   default = 24
 }
 
-# Flink Variables
 variable "flink_runtime_environment" {
   type    = string
   default = "FLINK-1_18"
@@ -118,7 +112,12 @@ variable "flink_parallelism_per_kpu" {
   default = 1
 }
 
-# ECS Variables
+variable "enable_flink_application" {
+  type        = bool
+  default     = false
+  description = "Enable Flink application (requires flink-app.jar in S3 bucket)"
+}
+
 variable "debezium_image" {
   type = string
 }
@@ -157,7 +156,25 @@ variable "search_api_desired_count" {
   default = 2
 }
 
-# RDS Variables
+variable "background_job_image" {
+  type = string
+}
+
+variable "background_job_cpu" {
+  type    = number
+  default = 256
+}
+
+variable "background_job_memory" {
+  type    = number
+  default = 1024
+}
+
+variable "background_job_desired_count" {
+  type    = number
+  default = 1
+}
+
 variable "rds_endpoint" {
   type = string
 }
@@ -170,19 +187,16 @@ variable "rds_database_name" {
   type = string
 }
 
-# ALB Variables
 variable "alb_health_check_path" {
   type    = string
   default = "/health"
 }
 
-# CloudWatch Variables
 variable "log_retention_days" {
   type    = number
   default = 7
 }
 
-# S3 Variables
 variable "flink_config_bucket_name" {
   type    = string
   default = "flink-config"
@@ -193,25 +207,21 @@ variable "rds_script_bucket_name" {
   default = "rds-scripts"
 }
 
-# ECR Variables
 variable "ecr_repository_names" {
   type    = list(string)
   default = ["debezium", "search-api"]
 }
 
-# Secrets Manager Variables
 variable "rds_secret_name" {
   type    = string
   default = "rds-credentials"
 }
 
-# VPC Endpoints
 variable "enable_vpc_endpoints" {
   type    = bool
   default = true
 }
 
-# Inspector
 variable "enable_ecr_scanning" {
   type    = bool
   default = true
@@ -220,4 +230,19 @@ variable "enable_ecr_scanning" {
 variable "region" {
   type    = string
   default = "us-east-1"
+}
+
+variable "iam_roles" {
+  description = "IAM roles configuration"
+  type = map(object({
+    role_name   = string
+    description = string
+    customer_managed_policies = map(object({
+      name        = string
+      description = string
+      policy      = string
+    }))
+    max_session_duration = number
+  }))
+  default = {}
 }

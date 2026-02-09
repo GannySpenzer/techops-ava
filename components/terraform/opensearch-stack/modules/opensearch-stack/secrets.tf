@@ -1,4 +1,3 @@
-# Secrets Manager for RDS Credentials
 resource "aws_secretsmanager_secret" "rds_credentials" {
   name        = "opx-eus1-secret-rdscreds-dev"
   description = "RDS credentials for Debezium"
@@ -11,8 +10,6 @@ resource "aws_secretsmanager_secret" "rds_credentials" {
   )
 }
 
-# Note: Secret value should be manually added or imported
-# This is a placeholder - actual credentials should be set separately
 resource "aws_secretsmanager_secret_version" "rds_credentials" {
   secret_id = aws_secretsmanager_secret.rds_credentials.id
   secret_string = jsonencode({

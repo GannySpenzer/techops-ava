@@ -1,4 +1,3 @@
-# Module Outputs
 
 output "opensearch_domain_endpoint" {
   description = "OpenSearch domain endpoint"
@@ -22,7 +21,7 @@ output "kinesis_stream_name" {
 
 output "flink_application_name" {
   description = "Flink application name"
-  value       = aws_kinesisanalyticsv2_application.flink.name
+  value       = var.enable_flink_application ? aws_kinesisanalyticsv2_application.flink[0].name : null
 }
 
 output "debezium_ecs_cluster_name" {

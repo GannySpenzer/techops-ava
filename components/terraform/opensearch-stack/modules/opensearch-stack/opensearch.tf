@@ -1,6 +1,8 @@
 resource "aws_opensearch_domain" "main" {
-  domain_name    = "os-${var.name}-domain-${module.this.stage}"
+  domain_name    = "opx-${module.this.stage}-opensearch"
   engine_version = var.opensearch_version
+
+  depends_on = [aws_iam_service_linked_role.opensearch]
 
   cluster_config {
     instance_type  = var.opensearch_instance_type
@@ -71,28 +73,5 @@ resource "aws_secretsmanager_secret_version" "opensearch_master" {
   secret_string = jsonencode({
     username = "admin"
     password = random_password.opensearch_master.result
-  })
-}
-
-resource "aws_opensearch_domain_policy" "main" {
-  domain_name = aws_opensearch_domain.main.domain_name
-
-  access_policies = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Principal = {
-          AWS = "*"
-        }
-        Action   = "es:*"
-        Resource = "${aws_opensearch_domain.main.arn}/*"
-        Condition = {
-          IpAddress = {
-            "aws:SourceIp" = [data.aws_vpc.main.cidr_block]
-          }
-        }
-      }
-    ]
   })
 }

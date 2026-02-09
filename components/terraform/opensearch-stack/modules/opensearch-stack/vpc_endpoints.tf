@@ -1,4 +1,3 @@
-# VPC Endpoint for ECR API
 resource "aws_vpc_endpoint" "ecr_api" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
@@ -17,7 +16,6 @@ resource "aws_vpc_endpoint" "ecr_api" {
   )
 }
 
-# VPC Endpoint for ECR DKR
 resource "aws_vpc_endpoint" "ecr_dkr" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
@@ -36,7 +34,6 @@ resource "aws_vpc_endpoint" "ecr_dkr" {
   )
 }
 
-# VPC Endpoint for S3
 resource "aws_vpc_endpoint" "s3" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
@@ -53,7 +50,6 @@ resource "aws_vpc_endpoint" "s3" {
   )
 }
 
-# VPC Endpoint for Kinesis Streams
 resource "aws_vpc_endpoint" "kinesis_streams" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
@@ -72,7 +68,6 @@ resource "aws_vpc_endpoint" "kinesis_streams" {
   )
 }
 
-# VPC Endpoint for Secrets Manager
 resource "aws_vpc_endpoint" "secretsmanager" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
@@ -91,7 +86,6 @@ resource "aws_vpc_endpoint" "secretsmanager" {
   )
 }
 
-# Security Group for VPC Endpoints
 resource "aws_security_group" "vpc_endpoints" {
   count = var.enable_vpc_endpoints ? 1 : 0
 

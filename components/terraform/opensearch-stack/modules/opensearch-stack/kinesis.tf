@@ -1,4 +1,3 @@
-# Kinesis Data Stream
 resource "aws_kinesis_stream" "main" {
   name             = "kinesis-${var.name}-stream-${module.this.stage}"
   shard_count      = var.kinesis_shard_count

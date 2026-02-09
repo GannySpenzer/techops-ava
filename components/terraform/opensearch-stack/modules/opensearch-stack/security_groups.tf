@@ -1,5 +1,5 @@
 resource "aws_security_group" "opensearch" {
-  name        = "sg-${var.name}-opensearch-${module.this.stage}"
+  name        = "opx-eus1-sg-opensearch-${module.this.stage}"
   description = "Security group for OpenSearch domain"
   vpc_id      = var.vpc_id
 
@@ -36,7 +36,7 @@ resource "aws_security_group" "opensearch" {
 }
 
 resource "aws_security_group" "debezium_ecs" {
-  name        = "sg-${var.name}-debezium-ecs-${module.this.stage}"
+  name        = "opx-eus1-sg-debezium-ecs-${module.this.stage}"
   description = "Security group for Debezium ECS tasks"
   vpc_id      = var.vpc_id
 
@@ -57,7 +57,7 @@ resource "aws_security_group" "debezium_ecs" {
 }
 
 resource "aws_security_group" "search_api_ecs" {
-  name        = "sg-${var.name}-search-api-ecs-${module.this.stage}"
+  name        = "opx-eus1-sg-searchapi-ecs-${module.this.stage}"
   description = "Security group for Search API ECS tasks"
   vpc_id      = var.vpc_id
 
@@ -86,7 +86,7 @@ resource "aws_security_group" "search_api_ecs" {
 }
 
 resource "aws_security_group" "alb_internal" {
-  name        = "sg-${var.name}-alb-internal-${module.this.stage}"
+  name        = "opx-eus1-sg-alb-internal-${module.this.stage}"
   description = "Security group for internal ALB"
   vpc_id      = var.vpc_id
 
@@ -115,7 +115,7 @@ resource "aws_security_group" "alb_internal" {
 }
 
 resource "aws_security_group" "flink" {
-  name        = "sg-${var.name}-flink-${module.this.stage}"
+  name        = "opx-eus1-sg-flink-${module.this.stage}"
   description = "Security group for Flink application"
   vpc_id      = var.vpc_id
 

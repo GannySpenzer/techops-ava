@@ -51,6 +51,7 @@ components:
         flink_runtime_environment: "FLINK-1_18"
         flink_parallelism: 1
         flink_parallelism_per_kpu: 1
+        enable_flink_application: true
         
         debezium_image: "630232151802.dkr.ecr.us-east-1.amazonaws.com/opx-eus1-opensearch-debezium:latest"
         debezium_cpu: 256
@@ -61,6 +62,11 @@ components:
         search_api_cpu: 256
         search_api_memory: 1024
         search_api_desired_count: 2
+        
+        background_job_image: "630232151802.dkr.ecr.us-east-1.amazonaws.com/opx-eus1-opensearch-background-job:latest"
+        background_job_cpu: 256
+        background_job_memory: 1024
+        background_job_desired_count: 1
         
         rds_endpoint: "dev-zeb1.cm3seudj1z.us-east-1.rds.amazonaws.com:3306"
         rds_security_group_id: "sg-06145ed82429bd672"
@@ -84,3 +90,41 @@ components:
         
         enable_vpc_endpoints: true
         enable_ecr_scanning: true
+        
+        iam_roles:
+          ecs-execution:
+            role_name: opx-eus1-iam-ecs-execution-dev
+            description: "ECS task execution role for pulling images and accessing secrets"
+            customer_managed_policies:
+              ecs-execution-policy:
+                name: opx-eus1-ecs-execution-policy-dev
+                description: "ECS execution permissions for secrets and ECR"
+                policy: modules/opensearch-stack/iam/ecs-execution-policy.json
+            max_session_duration: 3600
+          debezium-task:
+            role_name: opx-eus1-iam-debezium-task-dev
+            description: "Debezium task role for Kinesis and S3 access"
+            customer_managed_policies:
+              debezium-task-policy:
+                name: opx-eus1-debezium-task-policy-dev
+                description: "Debezium permissions for Kinesis and S3"
+                policy: modules/opensearch-stack/iam/debezium-task-policy.json
+            max_session_duration: 3600
+          search-api-task:
+            role_name: opx-eus1-iam-searchapi-task-dev
+            description: "Search API task role for OpenSearch, DynamoDB, SQS, and S3 access"
+            customer_managed_policies:
+              search-api-task-policy:
+                name: opx-eus1-searchapi-task-policy-dev
+                description: "Search API permissions for OpenSearch, DynamoDB, SQS, and S3"
+                policy: modules/opensearch-stack/iam/search-api-task-policy.json
+            max_session_duration: 3600
+          flink:
+            role_name: opx-eus1-iam-flink-dev
+            description: "Flink application role for Kinesis, DynamoDB, S3, and CloudWatch access"
+            customer_managed_policies:
+              flink-policy:
+                name: opx-eus1-flink-policy-dev
+                description: "Flink permissions for Kinesis, DynamoDB, S3, and CloudWatch"
+                policy: modules/opensearch-stack/iam/flink-policy.json
+            max_session_duration: 3600

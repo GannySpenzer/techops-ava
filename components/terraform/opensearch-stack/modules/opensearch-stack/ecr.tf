@@ -1,4 +1,3 @@
-# ECR Repositories
 resource "aws_ecr_repository" "main" {
   for_each = toset(var.ecr_repository_names)
 
@@ -21,7 +20,6 @@ resource "aws_ecr_repository" "main" {
   )
 }
 
-# ECR Lifecycle Policy
 resource "aws_ecr_lifecycle_policy" "main" {
   for_each = aws_ecr_repository.main
 
