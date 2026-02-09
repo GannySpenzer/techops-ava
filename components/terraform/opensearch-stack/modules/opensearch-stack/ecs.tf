@@ -1,31 +1,31 @@
 resource "aws_ecs_cluster" "debezium" {
-  name = "opx-eus1-ecs-debezium-${module.this.stage}"
+  name = var.ecs_cluster_debezium_name
 
   setting {
     name  = "containerInsights"
-    value = "enabled"
+    value = var.ecs_container_insights_enabled ? "enabled" : "disabled"
   }
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-debezium-${module.this.stage}"
+      Name = var.ecs_cluster_debezium_name
     }
   )
 }
 
 resource "aws_ecs_cluster" "search_api" {
-  name = "opx-eus1-ecs-searchapi-${module.this.stage}"
+  name = var.ecs_cluster_search_api_name
 
   setting {
     name  = "containerInsights"
-    value = "enabled"
+    value = var.ecs_container_insights_enabled ? "enabled" : "disabled"
   }
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-searchapi-${module.this.stage}"
+      Name = var.ecs_cluster_search_api_name
     }
   )
 }
@@ -33,7 +33,7 @@ resource "aws_ecs_cluster" "search_api" {
 data "aws_region" "current" {}
 
 resource "aws_ecs_task_definition" "debezium" {
-  family                   = "opx-eus1-ecs-debezium-${module.this.stage}"
+  family                   = var.ecs_task_definition_debezium_name
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.debezium_cpu
@@ -87,13 +87,13 @@ resource "aws_ecs_task_definition" "debezium" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-debezium-${module.this.stage}"
+      Name = var.ecs_task_definition_debezium_name
     }
   )
 }
 
 resource "aws_ecs_service" "debezium" {
-  name            = "opx-eus1-ecs-debezium-service-${module.this.stage}"
+  name            = var.ecs_service_debezium_name
   cluster         = aws_ecs_cluster.debezium.id
   task_definition = aws_ecs_task_definition.debezium.arn
   desired_count   = var.debezium_desired_count
@@ -112,19 +112,19 @@ resource "aws_ecs_service" "debezium" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-debezium-service-${module.this.stage}"
+      Name = var.ecs_service_debezium_name
     }
   )
 }
 
 resource "aws_ecs_task_definition" "search_api" {
-  family                   = "opx-eus1-ecs-searchapi-${module.this.stage}"
+  family                   = var.ecs_task_definition_search_api_name
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.search_api_cpu
   memory                   = var.search_api_memory
   execution_role_arn       = module.iam_ecs_execution["ecs-execution"].role_arn
-  task_role_arn            = module.iam_search_api_task["search-api-task"].role_arn
+  task_role_arn            = module.iam_ecs_api_task["ecs-api-task"].role_arn
 
   container_definitions = jsonencode([
     {
@@ -175,13 +175,13 @@ resource "aws_ecs_task_definition" "search_api" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-searchapi-${module.this.stage}"
+      Name = var.ecs_task_definition_search_api_name
     }
   )
 }
 
 resource "aws_ecs_service" "search_api" {
-  name            = "opx-eus1-ecs-searchapi-service-${module.this.stage}"
+  name            = var.ecs_service_search_api_name
   cluster         = aws_ecs_cluster.search_api.id
   task_definition = aws_ecs_task_definition.search_api.arn
   desired_count   = var.search_api_desired_count
@@ -206,19 +206,19 @@ resource "aws_ecs_service" "search_api" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-searchapi-service-${module.this.stage}"
+      Name = var.ecs_service_search_api_name
     }
   )
 }
 
 resource "aws_ecs_task_definition" "background_job" {
-  family                   = "opx-eus1-ecs-backgroundjob-${module.this.stage}"
+  family                   = var.ecs_task_definition_background_job_name
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.background_job_cpu
   memory                   = var.background_job_memory
   execution_role_arn       = module.iam_ecs_execution["ecs-execution"].role_arn
-  task_role_arn            = module.iam_search_api_task["search-api-task"].role_arn
+  task_role_arn            = module.iam_ecs_api_task["ecs-api-task"].role_arn
 
   container_definitions = jsonencode([
     {
@@ -277,13 +277,13 @@ resource "aws_ecs_task_definition" "background_job" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-backgroundjob-${module.this.stage}"
+      Name = var.ecs_task_definition_background_job_name
     }
   )
 }
 
 resource "aws_ecs_service" "background_job" {
-  name            = "opx-eus1-ecs-backgroundjob-service-${module.this.stage}"
+  name            = var.ecs_service_background_job_name
   cluster         = aws_ecs_cluster.search_api.id
   task_definition = aws_ecs_task_definition.background_job.arn
   desired_count   = var.background_job_desired_count
@@ -308,7 +308,7 @@ resource "aws_ecs_service" "background_job" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecs-backgroundjob-service-${module.this.stage}"
+      Name = var.ecs_service_background_job_name
     }
   )
 }

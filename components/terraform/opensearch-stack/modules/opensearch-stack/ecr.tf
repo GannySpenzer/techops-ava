@@ -1,7 +1,7 @@
 resource "aws_ecr_repository" "main" {
   for_each = toset(var.ecr_repository_names)
 
-  name                 = "opx-eus1-ecr-${each.value}-dev"
+  name                 = "${var.ecr_repository_name_prefix}-${each.value}"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
@@ -15,7 +15,7 @@ resource "aws_ecr_repository" "main" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-ecr-${each.value}-dev"
+      Name = "${var.ecr_repository_name_prefix}-${each.value}"
     }
   )
 }

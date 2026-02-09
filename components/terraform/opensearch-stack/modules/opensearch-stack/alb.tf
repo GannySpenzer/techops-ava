@@ -1,23 +1,23 @@
 resource "aws_lb" "internal" {
-  name               = "opx-eus1-alb-internal-dev"
+  name               = var.alb_name
   internal           = true
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_internal.id]
   subnets            = aws_subnet.private[*].id
 
-  enable_deletion_protection = false
-  enable_http2               = true
+  enable_deletion_protection = var.alb_enable_deletion_protection
+  enable_http2               = var.alb_enable_http2
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-alb-internal-dev"
+      Name = var.alb_name
     }
   )
 }
 
 resource "aws_lb_target_group" "search_api" {
-  name        = "opx-eus1-tg-searchapi-${module.this.stage}"
+  name        = var.alb_target_group_search_api_name
   port        = 8080
   protocol    = "HTTP"
   vpc_id      = var.vpc_id
@@ -25,34 +25,34 @@ resource "aws_lb_target_group" "search_api" {
   protocol_version = "HTTP1"
 
   health_check {
-    enabled             = true
-    healthy_threshold   = 2
-    unhealthy_threshold = 2
-    timeout             = 5
-    interval            = 30
+    enabled             = var.alb_health_check_enabled
+    healthy_threshold   = var.alb_health_check_healthy_threshold
+    unhealthy_threshold = var.alb_health_check_unhealthy_threshold
+    timeout             = var.alb_health_check_timeout
+    interval            = var.alb_health_check_interval
     path                = var.alb_health_check_path
     protocol            = "HTTP"
-    matcher             = "200"
+    matcher             = var.alb_health_check_matcher
   }
 
-  deregistration_delay = 30
+  deregistration_delay = var.alb_target_group_deregistration_delay
 
   stickiness {
-    enabled         = true
+    enabled         = var.alb_stickiness_enabled
     type            = "lb_cookie"
-    cookie_duration = 86400
+    cookie_duration = var.alb_stickiness_cookie_duration
   }
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-tg-searchapi-${module.this.stage}"
+      Name = var.alb_target_group_search_api_name
     }
   )
 }
 
 resource "aws_lb_target_group" "background_job" {
-  name        = "opx-eus1-tg-backgroundjob-${module.this.stage}"
+  name        = var.alb_target_group_background_job_name
   port        = 8080
   protocol    = "HTTP"
   vpc_id      = var.vpc_id
@@ -60,28 +60,28 @@ resource "aws_lb_target_group" "background_job" {
   protocol_version = "HTTP1"
 
   health_check {
-    enabled             = true
-    healthy_threshold   = 2
-    unhealthy_threshold = 2
-    timeout             = 5
-    interval            = 30
-    path                = "/health"
+    enabled             = var.alb_health_check_enabled
+    healthy_threshold   = var.alb_health_check_healthy_threshold
+    unhealthy_threshold = var.alb_health_check_unhealthy_threshold
+    timeout             = var.alb_health_check_timeout
+    interval            = var.alb_health_check_interval
+    path                = var.background_job_health_check_path
     protocol            = "HTTP"
-    matcher             = "200"
+    matcher             = var.alb_health_check_matcher
   }
 
-  deregistration_delay = 30
+  deregistration_delay = var.alb_target_group_deregistration_delay
 
   stickiness {
-    enabled         = true
+    enabled         = var.alb_stickiness_enabled
     type            = "lb_cookie"
-    cookie_duration = 86400
+    cookie_duration = var.alb_stickiness_cookie_duration
   }
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-tg-backgroundjob-${module.this.stage}"
+      Name = var.alb_target_group_background_job_name
     }
   )
 }

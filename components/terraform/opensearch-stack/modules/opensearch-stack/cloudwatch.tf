@@ -1,35 +1,35 @@
 resource "aws_cloudwatch_log_group" "debezium" {
-  name              = "/aws/ecs/opx-eus1-debezium-dev"
+  name              = var.cloudwatch_log_group_debezium_name
   retention_in_days = var.log_retention_days
 
   tags = merge(
     var.tags,
     {
-      Name = "/aws/ecs/opx-eus1-debezium-dev"
+      Name = var.cloudwatch_log_group_debezium_name
     }
   )
 }
 
 resource "aws_cloudwatch_log_group" "search_api" {
-  name              = "/aws/ecs/opx-eus1-searchapi-dev"
+  name              = var.cloudwatch_log_group_search_api_name
   retention_in_days = var.log_retention_days
 
   tags = merge(
     var.tags,
     {
-      Name = "/aws/ecs/opx-eus1-searchapi-dev"
+      Name = var.cloudwatch_log_group_search_api_name
     }
   )
 }
 
 resource "aws_cloudwatch_log_group" "flink" {
-  name              = "/aws/kinesisanalytics/opx-eus1-flink-dev"
+  name              = var.cloudwatch_log_group_flink_name
   retention_in_days = var.log_retention_days
 
   tags = merge(
     var.tags,
     {
-      Name = "/aws/kinesisanalytics/opx-eus1-flink-dev"
+      Name = var.cloudwatch_log_group_flink_name
     }
   )
 }
@@ -40,14 +40,14 @@ resource "aws_cloudwatch_log_stream" "flink" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "opensearch_cpu" {
-  alarm_name          = "opx-eus1-alarm-opensearch-cpu-dev"
+  alarm_name          = var.cloudwatch_alarm_opensearch_cpu_name
   comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "2"
+  evaluation_periods  = var.cloudwatch_alarm_opensearch_cpu_evaluation_periods
   metric_name         = "CPUUtilization"
   namespace           = "AWS/ES"
-  period              = "300"
+  period              = var.cloudwatch_alarm_opensearch_cpu_period
   statistic           = "Average"
-  threshold           = "80"
+  threshold           = var.cloudwatch_alarm_opensearch_cpu_threshold
   alarm_description   = "This metric monitors OpenSearch CPU utilization"
 
   dimensions = {
@@ -59,14 +59,14 @@ resource "aws_cloudwatch_metric_alarm" "opensearch_cpu" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "kinesis_iterator_age" {
-  alarm_name          = "opx-eus1-alarm-kinesis-age-dev"
+  alarm_name          = var.cloudwatch_alarm_kinesis_iterator_age_name
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
   metric_name         = "GetRecords.IteratorAgeMilliseconds"
   namespace           = "AWS/Kinesis"
-  period              = "300"
+  period              = var.cloudwatch_alarm_kinesis_iterator_age_period
   statistic           = "Maximum"
-  threshold           = "60000"
+  threshold           = var.cloudwatch_alarm_kinesis_iterator_age_threshold
   alarm_description   = "This metric monitors Kinesis iterator age"
 
   dimensions = {
@@ -77,14 +77,14 @@ resource "aws_cloudwatch_metric_alarm" "kinesis_iterator_age" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "search_api_cpu" {
-  alarm_name          = "opx-eus1-alarm-searchapi-cpu-dev"
+  alarm_name          = var.cloudwatch_alarm_search_api_cpu_name
   comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "2"
+  evaluation_periods  = var.cloudwatch_alarm_search_api_cpu_evaluation_periods
   metric_name         = "CPUUtilization"
   namespace           = "AWS/ECS"
-  period              = "300"
+  period              = var.cloudwatch_alarm_search_api_cpu_period
   statistic           = "Average"
-  threshold           = "80"
+  threshold           = var.cloudwatch_alarm_search_api_cpu_threshold
   alarm_description   = "This metric monitors Search API ECS CPU utilization"
 
   dimensions = {
@@ -99,13 +99,13 @@ data "aws_caller_identity" "current" {}
 
 
 resource "aws_cloudwatch_log_group" "background_job" {
-  name              = "/aws/ecs/opx-eus1-backgroundjob-${module.this.stage}"
+  name              = var.cloudwatch_log_group_background_job_name
   retention_in_days = var.log_retention_days
 
   tags = merge(
     var.tags,
     {
-      Name = "/aws/ecs/opx-eus1-backgroundjob-${module.this.stage}"
+      Name = var.cloudwatch_log_group_background_job_name
     }
   )
 }

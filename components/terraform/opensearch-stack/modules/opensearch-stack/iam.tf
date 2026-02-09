@@ -55,9 +55,9 @@ module "iam_debezium_task" {
   context = var.context
 }
 
-module "iam_search_api_task" {
+module "iam_ecs_api_task" {
   source   = "../../../iam/modules/iam"
-  for_each = lookup(var.iam_roles, "search-api-task", null) != null ? { "search-api-task" = var.iam_roles["search-api-task"] } : {}
+  for_each = lookup(var.iam_roles, "ecs-api-task", null) != null ? { "ecs-api-task" = var.iam_roles["ecs-api-task"] } : {}
 
   role_name                 = each.value.role_name
   description               = each.value.description
@@ -84,6 +84,8 @@ module "iam_flink" {
 }
 
 resource "aws_iam_service_linked_role" "opensearch" {
+  count = 0
+
   aws_service_name = "opensearchservice.amazonaws.com"
   description      = "Service-linked role for OpenSearch to access VPC resources"
 }

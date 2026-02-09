@@ -11,7 +11,7 @@ resource "aws_vpc_endpoint" "ecr_api" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-vpce-ecrapi-dev"
+      Name = var.vpc_endpoint_ecr_api_name
     }
   )
 }
@@ -29,7 +29,7 @@ resource "aws_vpc_endpoint" "ecr_dkr" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-vpce-ecrdkr-dev"
+      Name = var.vpc_endpoint_ecr_dkr_name
     }
   )
 }
@@ -45,7 +45,7 @@ resource "aws_vpc_endpoint" "s3" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-vpce-s3-dev"
+      Name = var.vpc_endpoint_s3_name
     }
   )
 }
@@ -63,7 +63,7 @@ resource "aws_vpc_endpoint" "kinesis_streams" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-vpce-kinesis-dev"
+      Name = var.vpc_endpoint_kinesis_name
     }
   )
 }
@@ -81,7 +81,7 @@ resource "aws_vpc_endpoint" "secretsmanager" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-vpce-secretsmgr-dev"
+      Name = var.vpc_endpoint_secretsmanager_name
     }
   )
 }
@@ -89,9 +89,8 @@ resource "aws_vpc_endpoint" "secretsmanager" {
 resource "aws_security_group" "vpc_endpoints" {
   count = var.enable_vpc_endpoints ? 1 : 0
 
-  name        = "${var.name}-vpc-endpoints-sg"
-  description = "Security group for VPC endpoints"
-  vpc_id      = var.vpc_id
+  name   = var.vpc_endpoint_security_group_name
+  vpc_id = var.vpc_id
 
   ingress {
     description = "HTTPS from VPC"
@@ -112,7 +111,7 @@ resource "aws_security_group" "vpc_endpoints" {
   tags = merge(
     var.tags,
     {
-      Name = "${var.name}-vpc-endpoints-sg"
+      Name = var.vpc_endpoint_security_group_name
     }
   )
 }

@@ -1,8 +1,6 @@
 resource "aws_opensearch_domain" "main" {
-  domain_name    = "opx-${module.this.stage}-opensearch"
+  domain_name    = var.opensearch_domain_name
   engine_version = var.opensearch_version
-
-  depends_on = [aws_iam_service_linked_role.opensearch]
 
   cluster_config {
     instance_type  = var.opensearch_instance_type
@@ -23,29 +21,29 @@ resource "aws_opensearch_domain" "main" {
   ebs_options {
     ebs_enabled = true
     volume_size = var.opensearch_ebs_volume_size
-    volume_type = "gp3"
-    iops        = 3000
-    throughput  = 125
+    volume_type = var.opensearch_ebs_volume_type
+    iops        = var.opensearch_ebs_iops
+    throughput  = var.opensearch_ebs_throughput
   }
 
   encrypt_at_rest {
-    enabled = true
+    enabled = var.opensearch_encrypt_at_rest
   }
 
   node_to_node_encryption {
-    enabled = true
+    enabled = var.opensearch_node_to_node_encryption
   }
 
   domain_endpoint_options {
-    enforce_https       = true
-    tls_security_policy = "Policy-Min-TLS-1-2-2019-07"
+    enforce_https       = var.opensearch_enforce_https
+    tls_security_policy = var.opensearch_tls_security_policy
   }
 
   advanced_security_options {
-    enabled                        = true
-    internal_user_database_enabled = true
+    enabled                        = var.opensearch_advanced_security_enabled
+    internal_user_database_enabled = var.opensearch_internal_user_database_enabled
     master_user_options {
-      master_user_name     = "admin"
+      master_user_name     = var.opensearch_master_user_name
       master_user_password = random_password.opensearch_master.result
     }
   }
@@ -64,7 +62,7 @@ resource "random_password" "opensearch_master" {
 }
 
 resource "aws_secretsmanager_secret" "opensearch_master" {
-  name = "secret-${var.name}-opensearch-master-${module.this.stage}"
+  name = var.opensearch_secret_name
   tags = var.tags
 }
 

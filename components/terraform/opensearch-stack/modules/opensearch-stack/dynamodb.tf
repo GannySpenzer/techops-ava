@@ -1,5 +1,5 @@
 resource "aws_dynamodb_table" "staging" {
-  name         = "ddb-${var.name}-staging-${module.this.stage}"
+  name         = var.dynamodb_table_name_full
   billing_mode = var.dynamodb_billing_mode
   hash_key     = "id"
   range_key    = "timestamp"
@@ -15,16 +15,16 @@ resource "aws_dynamodb_table" "staging" {
   }
 
   ttl {
-    attribute_name = "ttl"
-    enabled        = true
+    attribute_name = var.dynamodb_ttl_attribute
+    enabled        = var.dynamodb_ttl_enabled
   }
 
   point_in_time_recovery {
-    enabled = true
+    enabled = var.dynamodb_point_in_time_recovery
   }
 
   server_side_encryption {
-    enabled = true
+    enabled = var.dynamodb_server_side_encryption
   }
 
   tags = merge(

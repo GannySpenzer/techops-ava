@@ -1,11 +1,10 @@
 resource "aws_secretsmanager_secret" "rds_credentials" {
-  name        = "opx-eus1-secret-rdscreds-dev"
-  description = "RDS credentials for Debezium"
+  name = var.rds_secret_name_full
 
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-secret-rdscreds-dev"
+      Name = var.rds_secret_name_full
     }
   )
 }

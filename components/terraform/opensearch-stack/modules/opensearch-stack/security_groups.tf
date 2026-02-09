@@ -1,7 +1,6 @@
 resource "aws_security_group" "opensearch" {
-  name        = "opx-eus1-sg-opensearch-${module.this.stage}"
-  description = "Security group for OpenSearch domain"
-  vpc_id      = var.vpc_id
+  name   = var.security_group_opensearch_name
+  vpc_id = var.vpc_id
 
   ingress {
     description     = "HTTPS from Search API ECS"
@@ -36,9 +35,8 @@ resource "aws_security_group" "opensearch" {
 }
 
 resource "aws_security_group" "debezium_ecs" {
-  name        = "opx-eus1-sg-debezium-ecs-${module.this.stage}"
-  description = "Security group for Debezium ECS tasks"
-  vpc_id      = var.vpc_id
+  name   = var.security_group_debezium_ecs_name
+  vpc_id = var.vpc_id
 
   egress {
     description = "Allow all outbound"
@@ -57,9 +55,8 @@ resource "aws_security_group" "debezium_ecs" {
 }
 
 resource "aws_security_group" "search_api_ecs" {
-  name        = "opx-eus1-sg-searchapi-ecs-${module.this.stage}"
-  description = "Security group for Search API ECS tasks"
-  vpc_id      = var.vpc_id
+  name   = var.security_group_search_api_ecs_name
+  vpc_id = var.vpc_id
 
   ingress {
     description     = "HTTP from Internal ALB"
@@ -86,9 +83,8 @@ resource "aws_security_group" "search_api_ecs" {
 }
 
 resource "aws_security_group" "alb_internal" {
-  name        = "opx-eus1-sg-alb-internal-${module.this.stage}"
-  description = "Security group for internal ALB"
-  vpc_id      = var.vpc_id
+  name   = var.security_group_alb_internal_name
+  vpc_id = var.vpc_id
 
   ingress {
     description = "HTTP from VPC (Middleware API)"
@@ -115,9 +111,8 @@ resource "aws_security_group" "alb_internal" {
 }
 
 resource "aws_security_group" "flink" {
-  name        = "opx-eus1-sg-flink-${module.this.stage}"
-  description = "Security group for Flink application"
-  vpc_id      = var.vpc_id
+  name   = var.security_group_flink_name
+  vpc_id = var.vpc_id
 
   egress {
     description = "Allow all outbound"

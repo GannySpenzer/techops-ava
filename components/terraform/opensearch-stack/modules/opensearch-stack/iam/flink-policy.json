@@ -10,7 +10,7 @@
         "kinesis:GetRecords",
         "kinesis:ListShards"
       ],
-      "Resource": "${kinesis_stream_arn}"
+      "Resource": "*"
     },
     {
       "Sid": "DynamoDBAccess",
@@ -20,7 +20,7 @@
         "dynamodb:GetItem",
         "dynamodb:UpdateItem"
       ],
-      "Resource": "${dynamodb_table_arn}"
+      "Resource": "*"
     },
     {
       "Sid": "S3ConfigAccess",
@@ -29,7 +29,7 @@
         "s3:GetObject",
         "s3:GetObjectVersion"
       ],
-      "Resource": "${flink_config_bucket_arn}/*"
+      "Resource": "*"
     },
     {
       "Sid": "CloudWatchLogsAccess",
@@ -37,7 +37,7 @@
       "Action": [
         "logs:PutLogEvents"
       ],
-      "Resource": "${cloudwatch_log_group_arn}:*"
+      "Resource": "*"
     },
     {
       "Sid": "CloudWatchMetricsAccess",

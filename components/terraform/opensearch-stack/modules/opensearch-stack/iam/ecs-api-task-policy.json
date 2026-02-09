@@ -21,7 +21,7 @@
         "dynamodb:Query",
         "dynamodb:Scan"
       ],
-      "Resource": "${dynamodb_table_arn}"
+      "Resource": "*"
     },
     {
       "Sid": "SQSAccess",
@@ -32,10 +32,7 @@
         "sqs:DeleteMessage",
         "sqs:GetQueueAttributes"
       ],
-      "Resource": [
-        "${sqs_export_queue_arn}",
-        "${sqs_export_dlq_arn}"
-      ]
+      "Resource": "*"
     },
     {
       "Sid": "S3ExportAccess",
@@ -45,7 +42,7 @@
         "s3:GetObject",
         "s3:DeleteObject"
       ],
-      "Resource": "${records_export_bucket_arn}/*"
+      "Resource": "*"
     },
     {
       "Sid": "S3ListBucket",
@@ -53,7 +50,7 @@
       "Action": [
         "s3:ListBucket"
       ],
-      "Resource": "${records_export_bucket_arn}"
+      "Resource": "*"
     }
   ]
 }

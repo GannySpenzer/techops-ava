@@ -11,7 +11,7 @@ resource "aws_subnet" "private" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-subnet-private-${count.index + 1}-dev"
+      Name = var.subnet_private_name_prefix
       Type = "private"
     }
   )
@@ -27,7 +27,7 @@ resource "aws_subnet" "public" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-subnet-public-${count.index + 1}-dev"
+      Name = var.subnet_public_name_prefix
       Type = "public"
     }
   )
@@ -39,7 +39,7 @@ resource "aws_route_table" "private" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-rt-private-dev"
+      Name = var.route_table_private_name
     }
   )
 }

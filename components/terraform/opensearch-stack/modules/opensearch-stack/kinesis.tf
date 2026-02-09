@@ -1,7 +1,7 @@
 resource "aws_kinesis_stream" "main" {
-  name             = "kinesis-${var.name}-stream-${module.this.stage}"
-  shard_count      = var.kinesis_shard_count
+  name             = var.kinesis_stream_name
   retention_period = var.kinesis_retention_period
+  shard_count      = var.kinesis_stream_mode == "PROVISIONED" ? var.kinesis_shard_count : null
 
   shard_level_metrics = [
     "IncomingBytes",
@@ -11,7 +11,7 @@ resource "aws_kinesis_stream" "main" {
   ]
 
   stream_mode_details {
-    stream_mode = "PROVISIONED"
+    stream_mode = var.kinesis_stream_mode
   }
 
   tags = merge(

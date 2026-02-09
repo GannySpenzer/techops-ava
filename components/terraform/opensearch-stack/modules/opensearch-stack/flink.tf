@@ -17,7 +17,7 @@ resource "null_resource" "upload_placeholder_jar" {
 resource "aws_kinesisanalyticsv2_application" "flink" {
   count = var.enable_flink_application ? 1 : 0
   
-  name                   = "opx-eus1-flink-app-${module.this.stage}"
+  name                   = var.flink_application_name
   runtime_environment    = var.flink_runtime_environment
   service_execution_role = module.iam_flink["flink"].role_arn
 
@@ -72,7 +72,7 @@ resource "aws_kinesisanalyticsv2_application" "flink" {
   tags = merge(
     var.tags,
     {
-      Name = "opx-eus1-flink-app"
+      Name = var.flink_application_name
     }
   )
 }
