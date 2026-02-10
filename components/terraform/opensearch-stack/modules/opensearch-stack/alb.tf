@@ -103,8 +103,29 @@ resource "aws_lb_listener" "internal_http" {
   tags = var.tags
 }
 
+resource "aws_lb_listener" "internal_https" {
+  count = var.enable_https ? 1 : 0
+
+  load_balancer_arn = aws_lb.internal.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-TLS-1-2-2017-01"
+  certificate_arn   = var.acm_certificate_arn
+
+  default_action {
+    type = "fixed-response"
+    fixed_response {
+      content_type = "text/plain"
+      message_body = "Not Found"
+      status_code  = "404"
+    }
+  }
+
+  tags = var.tags
+}
+
 resource "aws_lb_listener_rule" "search_api" {
-  listener_arn = aws_lb_listener.internal_http.arn
+  listener_arn = var.enable_https ? aws_lb_listener.internal_https[0].arn : aws_lb_listener.internal_http.arn
   priority     = 100
 
   action {
@@ -122,7 +143,7 @@ resource "aws_lb_listener_rule" "search_api" {
 }
 
 resource "aws_lb_listener_rule" "export_websocket" {
-  listener_arn = aws_lb_listener.internal_http.arn
+  listener_arn = var.enable_https ? aws_lb_listener.internal_https[0].arn : aws_lb_listener.internal_http.arn
   priority     = 200
 
   action {
@@ -147,7 +168,7 @@ resource "aws_lb_listener_rule" "export_websocket" {
 }
 
 resource "aws_lb_listener_rule" "export_http" {
-  listener_arn = aws_lb_listener.internal_http.arn
+  listener_arn = var.enable_https ? aws_lb_listener.internal_https[0].arn : aws_lb_listener.internal_http.arn
   priority     = 201
 
   action {

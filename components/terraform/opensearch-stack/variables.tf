@@ -432,6 +432,26 @@ variable "log_retention_days" {
   default = 7
 }
 
+variable "allowed_cidr_blocks" {
+  type    = list(string)
+  default = ["0.0.0.0/0"]
+}
+
+variable "enable_https" {
+  type    = bool
+  default = false
+}
+
+variable "acm_certificate_arn" {
+  type    = string
+  default = ""
+}
+
+variable "custom_domain_name" {
+  type    = string
+  default = ""
+}
+
 variable "flink_config_bucket_name" {
   type    = string
   default = "flink-config"

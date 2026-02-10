@@ -106,6 +106,11 @@ module "opensearch_stack" {
 
   log_retention_days = var.log_retention_days
 
+  allowed_cidr_blocks    = var.allowed_cidr_blocks
+  enable_https           = var.enable_https
+  acm_certificate_arn    = var.acm_certificate_arn
+  custom_domain_name     = var.custom_domain_name
+
   flink_config_bucket_name = var.flink_config_bucket_name
   rds_script_bucket_name   = var.rds_script_bucket_name
 

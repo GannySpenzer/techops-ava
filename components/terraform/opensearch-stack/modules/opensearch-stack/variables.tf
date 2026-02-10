@@ -404,6 +404,29 @@ variable "background_job_health_check_path" {
   default     = "/health"
 }
 
+variable "allowed_cidr_blocks" {
+  description = "Allowed CIDR blocks"
+  type        = list(string)
+}
+
+variable "enable_https" {
+  description = "Enable HTTPS listener on ALB"
+  type        = bool
+  default     = false
+}
+
+variable "acm_certificate_arn" {
+  description = "ACM certificate ARN for HTTPS listener"
+  type        = string
+  default     = ""
+}
+
+variable "custom_domain_name" {
+  description = "Custom domain name for the ALB"
+  type        = string
+  default     = ""
+}
+
 variable "log_retention_days" {
   description = "Log retention days"
   type        = number
