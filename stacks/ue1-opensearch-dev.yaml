@@ -17,7 +17,6 @@ components:
         
         tags:
           app: opensearch
-          ifsenvironment: "development"
         
         vpc_id: vpc-09282777707751d2f
         nat_gateway_id: nat-054c491eda8ed654b7
@@ -75,7 +74,7 @@ components:
         search_api_image: "nginx:latest"
         search_api_cpu: 256
         search_api_memory: 1024
-        search_api_desired_count: 2
+        search_api_desired_count: 1
         
         background_job_image: "nginx:latest"
         background_job_cpu: 256
@@ -125,8 +124,9 @@ components:
         cloudwatch_alarm_search_api_cpu_period: 300
         
         allowed_cidr_blocks: ["0.0.0.0/0"]
-        enable_https: false
-        acm_certificate_arn: ""
+        enable_https: true
+        acm_certificate_arn: "arn:aws:acm:us-east-1:630232151802:certificate/bb919097-f07e-4380-8d65-b8fcca67d0cc"
+        custom_domain_name: "search.app.private.mobiletechtool.com"
         
         log_retention_days: 7
         
