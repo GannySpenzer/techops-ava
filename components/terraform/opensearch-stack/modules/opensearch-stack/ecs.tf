@@ -93,11 +93,12 @@ resource "aws_ecs_task_definition" "debezium" {
 }
 
 resource "aws_ecs_service" "debezium" {
-  name            = var.ecs_service_debezium_name
-  cluster         = aws_ecs_cluster.debezium.id
-  task_definition = aws_ecs_task_definition.debezium.arn
-  desired_count   = var.debezium_desired_count
-  launch_type     = "FARGATE"
+  name             = var.ecs_service_debezium_name
+  cluster          = aws_ecs_cluster.debezium.id
+  task_definition  = aws_ecs_task_definition.debezium.arn
+  desired_count    = var.debezium_desired_count
+  launch_type      = "FARGATE"
+  platform_version = "1.4.0"
 
   network_configuration {
     subnets          = aws_subnet.private[*].id
@@ -181,11 +182,12 @@ resource "aws_ecs_task_definition" "search_api" {
 }
 
 resource "aws_ecs_service" "search_api" {
-  name            = var.ecs_service_search_api_name
-  cluster         = aws_ecs_cluster.search_api.id
-  task_definition = aws_ecs_task_definition.search_api.arn
-  desired_count   = var.search_api_desired_count
-  launch_type     = "FARGATE"
+  name             = var.ecs_service_search_api_name
+  cluster          = aws_ecs_cluster.search_api.id
+  task_definition  = aws_ecs_task_definition.search_api.arn
+  desired_count    = var.search_api_desired_count
+  launch_type      = "FARGATE"
+  platform_version = "1.4.0"
 
   network_configuration {
     subnets          = aws_subnet.private[*].id
@@ -283,11 +285,12 @@ resource "aws_ecs_task_definition" "background_job" {
 }
 
 resource "aws_ecs_service" "background_job" {
-  name            = var.ecs_service_background_job_name
-  cluster         = aws_ecs_cluster.search_api.id
-  task_definition = aws_ecs_task_definition.background_job.arn
-  desired_count   = var.background_job_desired_count
-  launch_type     = "FARGATE"
+  name             = var.ecs_service_background_job_name
+  cluster          = aws_ecs_cluster.search_api.id
+  task_definition  = aws_ecs_task_definition.background_job.arn
+  desired_count    = var.background_job_desired_count
+  launch_type      = "FARGATE"
+  platform_version = "1.4.0"
 
   network_configuration {
     subnets          = aws_subnet.private[*].id

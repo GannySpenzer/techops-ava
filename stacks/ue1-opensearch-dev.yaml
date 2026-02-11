@@ -19,19 +19,19 @@ components:
           app: opensearch
         
         vpc_id: vpc-09282777707751d2f
-        nat_gateway_id: nat-054c491eda8ed654b7
+        nat_gateway_id: nat-054c91eda8ed654b7
         availability_zones:
           - us-east-1a
           - us-east-1b
         
         private_subnet_cidrs:
-          - "11.0.10.0/23"
-          - "11.0.12.0/23"
+          - "11.0.10.0/24"
+          - "11.0.11.0/24"
         public_subnet_cidrs:
-          - "11.0.20.0/23"
-          - "11.0.22.0/23"
+          - "11.0.24.0/24"
+          - "11.0.25.0/24"
         
-        opensearch_version: "OpenSearch_2.11"
+        opensearch_version: "OpenSearch_2.19"
         opensearch_instance_type: "t3.small.search"
         opensearch_instance_count: 1
         opensearch_ebs_volume_size: 75
@@ -61,7 +61,7 @@ components:
         kinesis_stream_mode: "ON_DEMAND"
         kinesis_retention_period: 24
         
-        flink_runtime_environment: "FLINK-1_18"
+        flink_runtime_environment: "FLINK-1_20"
         flink_parallelism: 1
         flink_parallelism_per_kpu: 1
         enable_flink_application: true
@@ -81,8 +81,8 @@ components:
         background_job_memory: 1024
         background_job_desired_count: 1
         
-        rds_endpoint: "dev-zeb1.cm3seudj1z.us-east-1.rds.amazonaws.com:3306"
-        rds_security_group_id: "sg-06145ed82429bd672"
+        rds_endpoint: "dev-zeb1.cnn35eudg1iz.us-east-1.rds.amazonaws.com:3306"
+        rds_security_group_id: "sg-06145ed92429b8e72"
         rds_database_name: "dev-zeb1"
         
         alb_health_check_path: "/health"
