@@ -776,3 +776,9 @@ variable "vpc_endpoint_security_group_name" {
   description = "Security group name for VPC endpoints"
   type        = string
 }
+
+variable "flink_jar_filename" {
+  description = "Flink application JAR filename in S3"
+  type        = string
+  default     = "operix-extraction-layer-1.0.0.jar"
+}

@@ -10,7 +10,7 @@
         "es:ESHttpPut",
         "es:ESHttpDelete"
       ],
-      "Resource": "${opensearch_domain_arn}/*"
+      "Resource": "*"
     },
     {
       "Sid": "DynamoDBAccess",

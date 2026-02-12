@@ -21,7 +21,7 @@ output "kinesis_stream_name" {
 
 output "flink_application_name" {
   description = "Flink application name"
-  value       = var.enable_flink_application ? aws_kinesisanalyticsv2_application.flink[0].name : null
+  value       = aws_kinesisanalyticsv2_application.flink.name
 }
 
 output "debezium_ecs_cluster_name" {
@@ -47,11 +47,6 @@ output "internal_alb_arn" {
 output "private_subnet_ids" {
   description = "Private subnet IDs"
   value       = aws_subnet.private[*].id
-}
-
-output "public_subnet_ids" {
-  description = "Public subnet IDs"
-  value       = aws_subnet.public[*].id
 }
 
 output "sqs_export_queue_url" {

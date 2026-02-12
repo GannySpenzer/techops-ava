@@ -1,34 +1,20 @@
-resource "null_resource" "upload_placeholder_jar" {
-  triggers = {
-    bucket_id = aws_s3_bucket.flink_config.id
-  }
-
-  provisioner "local-exec" {
-    command = <<-EOT
-      echo "PK" > flink-app-placeholder.jar
-      aws s3 cp flink-app-placeholder.jar s3://${aws_s3_bucket.flink_config.id}/flink-app.jar
-      rm flink-app-placeholder.jar
-    EOT
-  }
-
-  depends_on = [aws_s3_bucket.flink_config]
-}
-
 resource "aws_kinesisanalyticsv2_application" "flink" {
-  count = var.enable_flink_application ? 1 : 0
-  
   name                   = var.flink_application_name
   runtime_environment    = var.flink_runtime_environment
   service_execution_role = module.iam_flink["flink"].role_arn
 
-  depends_on = [null_resource.upload_placeholder_jar]
+  lifecycle {
+    ignore_changes = [
+      application_configuration[0].application_code_configuration[0].code_content[0].s3_content_location[0].object_version
+    ]
+  }
 
   application_configuration {
     application_code_configuration {
       code_content {
         s3_content_location {
           bucket_arn = aws_s3_bucket.flink_config.arn
-          file_key   = "flink-app.jar"
+          file_key   = var.flink_jar_filename
         }
       }
       code_content_type = "ZIPFILE"

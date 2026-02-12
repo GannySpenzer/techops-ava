@@ -17,21 +17,7 @@ resource "aws_subnet" "private" {
   )
 }
 
-resource "aws_subnet" "public" {
-  count                   = length(var.public_subnet_cidrs)
-  vpc_id                  = var.vpc_id
-  cidr_block              = var.public_subnet_cidrs[count.index]
-  availability_zone       = length(var.availability_zones) > count.index ? var.availability_zones[count.index] : var.availability_zones[0]
-  map_public_ip_on_launch = true
 
-  tags = merge(
-    var.tags,
-    {
-      Name = var.subnet_public_name_prefix
-      Type = "public"
-    }
-  )
-}
 
 resource "aws_route_table" "private" {
   vpc_id = var.vpc_id

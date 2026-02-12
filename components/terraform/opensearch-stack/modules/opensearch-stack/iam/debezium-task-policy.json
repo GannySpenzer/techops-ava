@@ -8,7 +8,7 @@
         "kinesis:PutRecord",
         "kinesis:PutRecords"
       ],
-      "Resource": "${kinesis_stream_arn}"
+      "Resource": "*"
     },
     {
       "Sid": "S3Access",
@@ -16,7 +16,7 @@
       "Action": [
         "s3:GetObject"
       ],
-      "Resource": "${rds_scripts_bucket_arn}/*"
+      "Resource": "*"
     }
   ]
 }

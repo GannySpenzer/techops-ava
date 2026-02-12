@@ -7,10 +7,7 @@
       "Action": [
         "secretsmanager:GetSecretValue"
       ],
-      "Resource": [
-        "${rds_credentials_secret_arn}",
-        "${opensearch_master_secret_arn}"
-      ]
+      "Resource": "*"
     },
     {
       "Sid": "ECRAccess",

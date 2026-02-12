@@ -65,6 +65,7 @@ components:
         flink_parallelism: 1
         flink_parallelism_per_kpu: 1
         enable_flink_application: true
+        flink_jar_filename: "operix-extraction-layer-1.0.0.jar"
         
         debezium_image: "nginx:latest"
         debezium_cpu: 256
@@ -136,6 +137,7 @@ components:
         ecr_repository_names:
           - "debezium"
           - "search-api"
+          - "background-api"
         
         rds_secret_name: "rds-credentials"
         
